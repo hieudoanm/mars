@@ -133,10 +133,9 @@ impl RustSession {
         let execution_path = if self.dependencies.is_empty() {
             binary_path.clone()
         } else {
-            self.workdir
-                .join("target")
+            crate::compilation::cargo_target_dir()
                 .join("debug")
-                .join("mars-session")
+                .join(crate::compilation::session_bin_name(&self.workdir))
         };
         let mut execution_child = configured_command(&execution_path)
             .stdin(Stdio::piped())

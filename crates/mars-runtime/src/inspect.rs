@@ -161,11 +161,9 @@ fn run_program(
     let execution_path = if session.dependencies.is_empty() {
         binary_path
     } else {
-        session
-            .workdir
-            .join("target")
+        crate::compilation::cargo_target_dir()
             .join("debug")
-            .join("mars-session")
+            .join(crate::compilation::session_bin_name(&session.workdir))
     };
     configured_command(&execution_path)
         .stdin(Stdio::null())
