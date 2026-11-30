@@ -113,7 +113,7 @@ const series = [
       'machine-learning-library-lightgbm-vs-lightgbm',
       'machine-learning-library-catboost-vs-catboost-rs',
       'machine-learning-library-jax-vs-dfdx',
-      'machine-learning-library-transformers-vs-rust-bert',
+      'machine-learning-library-transformers-vs-candle',
       'machine-learning-library-opencv-vs-opencv',
     ],
   },
