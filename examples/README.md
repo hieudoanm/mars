@@ -34,9 +34,7 @@ mars/
 | `rust/03-plotting/plotting.mars`                 | Rust     | Vector plotting with plotters, rendered as SVG image output like matplotlib in Jupyter                                      |
 | `cpp/02-machine-learning/machine-learning.mars`  | C++      | C++ machine learning walkthrough with Eigen (not yet executable — no C++ backend)                                           |
 
-Comprehensive language tours covering the basics of Rust, Python, R, Julia, and
-C++ live in the blog posts under `packages/landing/mars/posts/languages/` —
-each post is a runnable `.mars` notebook. |
+Comprehensive language tours covering the basics of Rust, Python, R, Julia, and C++ live in the blog posts under `packages/landing/mars/posts/languages/` — each post is a runnable `.mars` notebook. |
 
 ### Running Project Mars Examples
 
@@ -49,8 +47,7 @@ cd mars
 
 This discovers every `.mars` notebook recursively, executes them in sorted order, and displays their outputs.
 
-**Note:** The `cpp/` notebook is documentation only — Project Mars has no C++
-runtime backend yet.
+**Note:** The `cpp/` notebook is documentation only — Project Mars has no C++ runtime backend yet.
 
 #### Running individually
 

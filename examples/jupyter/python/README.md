@@ -40,7 +40,8 @@ make run
 make clean
 ```
 
-**Note:** 
+**Note:**
+
 - `make execute` modifies the notebook in-place, saving execution outputs directly to `notebook.ipynb`
 - `make execute-output` creates a separate `notebook_executed.ipynb` file, keeping the original notebook clean
 

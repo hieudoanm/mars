@@ -1,7 +1,6 @@
 # mars-runtime-cpp — C++ Execution Backend
 
-Executes C++ code interactively with shared state across cells. Depends on
-`mars-core` and `mars-runtime`.
+Executes C++ code interactively with shared state across cells. Depends on `mars-core` and `mars-runtime`.
 
 ## Architecture
 
@@ -24,8 +23,7 @@ Executes C++ code interactively with shared state across cells. Depends on
 
 ## Compiler Resolution
 
-`MARS_CPP_COMPILER` env var wins; otherwise probes `clang++`, `g++` with
-`--version`. Prefers `clang++` for better error messages and diagnostics.
+`MARS_CPP_COMPILER` env var wins; otherwise probes `clang++`, `g++` with `--version`. Prefers `clang++` for better error messages and diagnostics.
 
 ## Key modules
 

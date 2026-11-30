@@ -1,9 +1,6 @@
-
 # VS Code companion
 
-The Project Mars extension provides a notebook editor for `.mars` files in VS Code,
-with Rust and Markdown cell editing, rich output rendering, and CLI-backed
-execution and export.
+The Project Mars extension provides a notebook editor for `.mars` files in VS Code, with Rust and Markdown cell editing, rich output rendering, and CLI-backed execution and export.
 
 ## Features
 
@@ -28,16 +25,13 @@ Install the extension together with the CLI from the repository root:
 ./scripts/install.sh --cli --vscode
 ```
 
-To rebuild and reinstall only the extension while keeping an existing `mars` on
-`PATH`:
+To rebuild and reinstall only the extension while keeping an existing `mars` on `PATH`:
 
 ```bash
 ./scripts/install.sh --vscode
 ```
 
-The install script builds the CLI from source, installs `mars` to
-`~/.local/bin`, rebuilds the extension from scratch, and installs it into VS
-Code. Make sure `~/.local/bin` is on your `PATH`:
+The install script builds the CLI from source, installs `mars` to `~/.local/bin`, rebuilds the extension from scratch, and installs it into VS Code. Make sure `~/.local/bin` is on your `PATH`:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
@@ -50,16 +44,11 @@ export PATH="$HOME/.local/bin:$PATH"
 3. Use the **+** button to add Markdown or Rust cells.
 4. Reorder or delete cells with the notebook controls.
 
-The extension runs cells through `mars kernel serve --notebook <file>` so the
-kernel loads that notebook's declared Cargo dependencies and lockfile. Switching
-to a different notebook restarts the kernel.
+The extension runs cells through `mars kernel serve --notebook <file>` so the kernel loads that notebook's declared Cargo dependencies and lockfile. Switching to a different notebook restarts the kernel.
 
 ## Runtime support
 
-The VS Code extension supports Rust, Python, R, Julia, and C++ cells through
-the kernel's `Execute.language` field; Rust remains the default when no
-language metadata is present. Set
-`mars.runtime` to `replay` (default) or `evcxr` (experimental):
+The VS Code extension supports Rust, Python, R, Julia, and C++ cells through the kernel's `Execute.language` field; Rust remains the default when no language metadata is present. Set `mars.runtime` to `replay` (default) or `evcxr` (experimental):
 
 ```json
 {
@@ -67,29 +56,19 @@ language metadata is present. Set
 }
 ```
 
-Evcxr is experimental and requires a Project Mars CLI built with
-`--features experimental-evcxr`.
+Evcxr is experimental and requires a Project Mars CLI built with `--features experimental-evcxr`.
 
-Each code cell's `languageId` (or its `language` metadata) selects the kernel
-language, falling back to the notebook's `metadata.language`. Additional
-runtimes require the corresponding backend available to the `mars` CLI.
+Each code cell's `languageId` (or its `language` metadata) selects the kernel language, falling back to the notebook's `metadata.language`. Additional runtimes require the corresponding backend available to the `mars` CLI.
 
 ## Export
 
-Run **Project Mars: Export Notebook to HTML** or **Project Mars: Export Notebook to Markdown**
-from the Command Palette or the notebook toolbar.
+Run **Project Mars: Export Notebook to HTML** or **Project Mars: Export Notebook to Markdown** from the Command Palette or the notebook toolbar.
 
-For Markdown export, the output is written next to the notebook. It preserves
-Markdown cells, fences Rust code, and converts tables, LaTeX, images, and
-offline charts into portable Markdown. The file opens automatically when
-`mars.previewAfterExport` is enabled.
+For Markdown export, the output is written next to the notebook. It preserves Markdown cells, fences Rust code, and converts tables, LaTeX, images, and offline charts into portable Markdown. The file opens automatically when `mars.previewAfterExport` is enabled.
 
 ## Rich output
 
-The built-in notebook renderer displays `image/svg+xml`, PNG, JPEG, and GIF
-output. SVG and HTML output are only rendered while the workspace is trusted;
-otherwise VS Code falls back to the `text/plain` alternative. Use **Workspaces:
-Manage Workspace Trust** to trust the folder if figures show as text.
+The built-in notebook renderer displays `image/svg+xml`, PNG, JPEG, and GIF output. SVG and HTML output are only rendered while the workspace is trusted; otherwise VS Code falls back to the `text/plain` alternative. Use **Workspaces: Manage Workspace Trust** to trust the folder if figures show as text.
 
 ## Keyboard shortcuts
 
@@ -114,13 +93,13 @@ Manage Workspace Trust** to trust the folder if figures show as text.
 
 ### Settings
 
-| Setting                   | Default    | Description                               |
-| ------------------------- | ---------- | ----------------------------------------- |
-| `mars.cliPath`            | `"mars"`   | Path to the Project Mars CLI executable           |
+| Setting                   | Default    | Description                                        |
+| ------------------------- | ---------- | -------------------------------------------------- |
+| `mars.cliPath`            | `"mars"`   | Path to the Project Mars CLI executable            |
 | `mars.runArguments`       | `[]`       | Additional arguments passed to `mars notebook run` |
-| `mars.previewAfterExport` | `true`     | Automatically open the exported file      |
-| `mars.executionTimeout`   | `30000`    | Execution timeout in milliseconds         |
-| `mars.runtime`            | `"replay"` | Runtime backend: `"replay"` or `"evcxr"`  |
+| `mars.previewAfterExport` | `true`     | Automatically open the exported file               |
+| `mars.executionTimeout`   | `30000`    | Execution timeout in milliseconds                  |
+| `mars.runtime`            | `"replay"` | Runtime backend: `"replay"` or `"evcxr"`           |
 
 ## Troubleshooting
 
@@ -158,5 +137,4 @@ The replay runtime recompiles accumulated code for each cell. This is expected b
 
 ### Language support
 
-The VS Code extension is currently scoped to Rust execution. For Python or R
-notebooks, use the desktop application which supports all three languages.
+The VS Code extension is currently scoped to Rust execution. For Python or R notebooks, use the desktop application which supports all three languages.

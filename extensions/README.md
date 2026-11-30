@@ -105,8 +105,7 @@ cd extensions/zed
 
 ### Current Status
 
-⚠️ Grammar, language config, and MCP integration implemented
-❌ Notebook cell execution is not available — Zed has no notebook UI API, and `mars kernel serve` speaks the Project Mars kernel protocol rather than LSP
+⚠️ Grammar, language config, and MCP integration implemented ❌ Notebook cell execution is not available — Zed has no notebook UI API, and `mars kernel serve` speaks the Project Mars kernel protocol rather than LSP
 
 ### MCP context server
 
@@ -151,8 +150,7 @@ Then install the zip via **Settings → Plugins → ⚙ → Install Plugin from 
 
 ### Current Status
 
-✅ Functional plugin — file type, kernel protocol client, cell execution, tool window, and CLI-backed actions
-⚠️ JetBrains IDEs have no notebook-cell editor API: cells are edited as raw JSON, and execution results appear in the tool window rather than inline outputs
+✅ Functional plugin — file type, kernel protocol client, cell execution, tool window, and CLI-backed actions ⚠️ JetBrains IDEs have no notebook-cell editor API: cells are edited as raw JSON, and execution results appear in the tool window rather than inline outputs
 
 ### Supported IDEs
 
@@ -166,16 +164,14 @@ See [extensions/jetbrains/README.md](./jetbrains/README.md) for development stat
 
 ### Features
 
-The browser extension (`extensions/browsers`) renders `.mars` notebooks on
-GitHub the way Jupyter notebooks get a preview:
+The browser extension (`extensions/browsers`) renders `.mars` notebooks on GitHub the way Jupyter notebooks get a preview:
 
 - **GitHub blob pages** — `github.com/<owner>/<repo>/blob/.../*.mars` shows a
   rendered notebook view in place of the raw JSON viewer
 - **Raw URLs** — `raw.githubusercontent.com/.../*.mars` renders the notebook
   directly
 - **Markdown cells** rendered via `marked` (sanitized); **code cells** show
-  language, execution count, source, and stored outputs (text, images, HTML,
-  errors)
+  language, execution count, source, and stored outputs (text, images, HTML, errors)
 - Ships as **MV3** (`dist/v3`, Chrome/Edge/Firefox ≥ 109) and **MV2**
   (`dist/v2`, legacy browsers) builds; packaged as `.zip`, `.xpi`, and a self-signed `.crx` (MV3)
 
@@ -187,9 +183,7 @@ From a release (`extension-browser-mars-v3.zip` / `-v3.crx` / `-v2.zip` / `-v3.x
 ./scripts/install.sh --browser --release   # downloads and unpacks the MV3 zip
 ```
 
-Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer
-mode → **Load unpacked** → `extensions/browsers/dist/v3`; Firefox:
-`about:debugging` → **Load Temporary Add-on** → `dist/v3/manifest.json`.
+Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer mode → **Load unpacked** → `extensions/browsers/dist/v3`; Firefox: `about:debugging` → **Load Temporary Add-on** → `dist/v3/manifest.json`.
 
 ### Current Status
 
@@ -197,9 +191,7 @@ mode → **Load unpacked** → `extensions/browsers/dist/v3`; Firefox:
 
 ### Documentation
 
-See [extensions/browsers/README.md](./browsers/README.md) for build and test
-instructions, and [extensions/browsers/AGENTS.md](./browsers/AGENTS.md) for
-development rules.
+See [extensions/browsers/README.md](./browsers/README.md) for build and test instructions, and [extensions/browsers/AGENTS.md](./browsers/AGENTS.md) for development rules.
 
 ## Common Requirements
 

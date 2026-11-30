@@ -1,17 +1,12 @@
 # Mars Notebooks for VS Code
 
-Mars Notebooks adds native `.mars` notebook support to Visual Studio Code. It
-uses VS Code's Notebook API for editing and delegates multi-language execution,
-exports, and kernel lifecycle to the Project Mars CLI, so the extension does not
-implement a second runtime or notebook format.
+Mars Notebooks adds native `.mars` notebook support to Visual Studio Code. It uses VS Code's Notebook API for editing and delegates multi-language execution, exports, and kernel lifecycle to the Project Mars CLI, so the extension does not implement a second runtime or notebook format.
 
 ## Features
 
 - Open `.mars` files in a notebook editor with code and Markdown cells.
 - Execute Rust, Python, R, Julia, and C++ cells through `mars kernel serve`:
-  each cell's `languageId` (or its `language` metadata) is sent as
-  `Execute.language`, falling back to the notebook's `metadata.language`
-  (default `rust`).
+  each cell's `languageId` (or its `language` metadata) is sent as `Execute.language`, falling back to the notebook's `metadata.language` (default `rust`).
 - Preserve Project Mars cell IDs, metadata, execution counts, notebook metadata, Cargo
   dependencies, lockfile data, and rich outputs on round trip.
 - Run selected cells or a whole notebook through `mars kernel serve` with a
@@ -34,8 +29,7 @@ implement a second runtime or notebook format.
 - Suggest live kernel session variables and Rust keywords as completions inside
   code cells (rust-analyzer does not index notebook cell documents).
 
-The default `replay` runtime is supplied by the Project Mars CLI. `evcxr` is optional
-and requires a CLI built with the `experimental-evcxr` feature.
+The default `replay` runtime is supplied by the Project Mars CLI. `evcxr` is optional and requires a CLI built with the `experimental-evcxr` feature.
 
 ## Requirements
 
@@ -58,12 +52,9 @@ cargo install --path crates/mars-cli
 2. Add Markdown or code cells and use the standard notebook run controls.
 3. Run **Project Mars: Restart Kernel** if the execution state should be discarded.
 4. Run **Project Mars: Export Notebook to HTML** or **Project Mars: Export Notebook to
-   Markdown** from the Command Palette to create a portable export beside the
-   notebook.
+   Markdown** from the Command Palette to create a portable export beside the notebook.
 
-The extension starts the CLI with `mars kernel serve --notebook <file>`, so
-declared notebook dependencies and embedded Cargo lockfiles are available to
-the kernel.
+The extension starts the CLI with `mars kernel serve --notebook <file>`, so declared notebook dependencies and embedded Cargo lockfiles are available to the kernel.
 
 ### Settings
 
@@ -77,18 +68,9 @@ the kernel.
 }
 ```
 
-Set `mars.runtime` to `evcxr` only when using an appropriately feature-enabled
-CLI. For images and rich output, trust the workspace: VS Code intentionally
-falls back to text for potentially unsafe HTML or SVG in untrusted workspaces.
-This is a display-layer fallback — the underlying MIME data is preserved when
-the notebook is saved. Per-notebook trust granularity like the desktop app is
-not exposed by the VS Code notebook API.
+Set `mars.runtime` to `evcxr` only when using an appropriately feature-enabled CLI. For images and rich output, trust the workspace: VS Code intentionally falls back to text for potentially unsafe HTML or SVG in untrusted workspaces. This is a display-layer fallback — the underlying MIME data is preserved when the notebook is saved. Per-notebook trust granularity like the desktop app is not exposed by the VS Code notebook API.
 
-Cell editing uses VS Code's standard notebook commands and shortcuts
-(`Shift+Enter`, `Ctrl/Cmd+Enter`, `Alt+Enter`, insert/delete/move via the cell
-toolbar). Every `mars.*` command can be rebound in `keybindings.json`; Jupyter-
-style single-letter command mode is not feasible because cell editors hold
-text focus, so letter keys would conflict with typing.
+Cell editing uses VS Code's standard notebook commands and shortcuts (`Shift+Enter`, `Ctrl/Cmd+Enter`, `Alt+Enter`, insert/delete/move via the cell toolbar). Every `mars.*` command can be rebound in `keybindings.json`; Jupyter- style single-letter command mode is not feasible because cell editors hold text focus, so letter keys would conflict with typing.
 
 ## Commands and shortcuts
 
@@ -108,9 +90,7 @@ text focus, so letter keys would conflict with typing.
 | `Project Mars: Preview Notebook`            | Export and open the HTML preview       |
 | `Project Mars: Go to Cell`                  | Navigate to a cell in text-editor mode |
 
-`Ctrl/Cmd+Shift+N` creates a notebook while a notebook editor is not focused.
-Standard VS Code notebook shortcuts such as `Shift+Enter`, `Ctrl/Cmd+Enter`,
-and `Alt+Enter` run cells.
+`Ctrl/Cmd+Shift+N` creates a notebook while a notebook editor is not focused. Standard VS Code notebook shortcuts such as `Shift+Enter`, `Ctrl/Cmd+Enter`, and `Alt+Enter` run cells.
 
 ## Development and packaging
 
@@ -122,6 +102,4 @@ pnpm --filter mars-vscode build
 pnpm --filter mars-vscode package
 ```
 
-Compilation writes the extension to `out/`; packaging writes
-`vsix/mars-vscode.vsix`. These are generated artifacts and are not committed.
-See [AGENTS.md](AGENTS.md) for notebook conversion and extension-host rules.
+Compilation writes the extension to `out/`; packaging writes `vsix/mars-vscode.vsix`. These are generated artifacts and are not committed. See [AGENTS.md](AGENTS.md) for notebook conversion and extension-host rules.

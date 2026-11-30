@@ -25,5 +25,4 @@ cargo clippy -p mars-runtime-evcxr --all-targets -- -D warnings
 cargo run -p mars-runtime-evcxr --bin benchmark   # benchmark binary
 ```
 
-Line and function coverage must stay at or above 80% — verify with `cargo llvm-cov -p mars-runtime-evcxr --tests` (workspace gate: `make coverage`).
-Enable via `--features experimental-evcxr` on `mars-kernel`/`mars-cli`, or `MARS_EXPERIMENTAL_RUNTIME=evcxr`.
+Line and function coverage must stay at or above 80% — verify with `cargo llvm-cov -p mars-runtime-evcxr --tests` (workspace gate: `make coverage`). Enable via `--features experimental-evcxr` on `mars-kernel`/`mars-cli`, or `MARS_EXPERIMENTAL_RUNTIME=evcxr`.

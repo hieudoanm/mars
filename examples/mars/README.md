@@ -12,9 +12,7 @@ Each example lives in its own directory alongside generated exports.
 | `rust/03-plotting/plotting.mars`                 | Rust     | Vector plotting with plotters, rendered as an SVG image output like matplotlib in Jupyter                                   |
 | `cpp/02-machine-learning/machine-learning.mars`  | C++      | C++ machine learning walkthrough with Eigen — **not yet executable** (no C++ runtime backend)                               |
 
-Language tours covering the basics of Rust, Python, R, Julia, and C++ live in
-the blog posts under `packages/landing/mars/posts/languages/` — each post is a
-runnable `.mars` notebook.
+Language tours covering the basics of Rust, Python, R, Julia, and C++ live in the blog posts under `packages/landing/mars/posts/languages/` — each post is a runnable `.mars` notebook.
 
 ## Running the Examples
 
@@ -24,8 +22,7 @@ runnable `.mars` notebook.
 ./run.sh
 ```
 
-This discovers every `.mars` notebook recursively, executes them in sorted
-order, and displays their outputs.
+This discovers every `.mars` notebook recursively, executes them in sorted order, and displays their outputs.
 
 ### Running individually
 

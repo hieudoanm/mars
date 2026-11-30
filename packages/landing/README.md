@@ -1,8 +1,6 @@
 # Project Mars landing site
 
-The Project Mars landing site is a static Next.js application for project discovery,
-downloads, documentation, and blog posts. It is designed to deploy to GitHub
-Pages or any static host—no Node.js server is required at runtime.
+The Project Mars landing site is a static Next.js application for project discovery, downloads, documentation, and blog posts. It is designed to deploy to GitHub Pages or any static host—no Node.js server is required at runtime.
 
 ## Features
 
@@ -17,8 +15,7 @@ Pages or any static host—no Node.js server is required at runtime.
 
 ## Requirements
 
-Use the workspace's Corepack-managed pnpm version and a supported Node.js
-release. Install dependencies from the repository root:
+Use the workspace's Corepack-managed pnpm version and a supported Node.js release. Install dependencies from the repository root:
 
 ```bash
 corepack enable
@@ -33,8 +30,7 @@ Start the local development server:
 pnpm --filter @mars/landing dev
 ```
 
-The site is available at `http://localhost:3000` by default. For package-local
-development, run the same scripts from this directory with `pnpm`.
+The site is available at `http://localhost:3000` by default. For package-local development, run the same scripts from this directory with `pnpm`.
 
 ## Content and routes
 
@@ -47,18 +43,13 @@ development, run the same scripts from this directory with `pnpm`.
 | `md/posts/`       | Blog post source files                                              |
 | `public/`         | Public logos, social image, PWA metadata, crawler files, and worker |
 
-Documentation and blog source is Markdown. Keep the existing front matter and
-filenames stable when possible, because they define route slugs, sort order,
-navigation, and metadata. Build content transformations in `src/lib/`, not in
-React components.
+Documentation and blog source is Markdown. Keep the existing front matter and filenames stable when possible, because they define route slugs, sort order, navigation, and metadata. Build content transformations in `src/lib/`, not in React components.
 
 ## Static deployment
 
-`next.config.ts` enables `output: 'export'`, trailing slashes, and a production
-base path of `/mars`. The production build writes static files to `out/`.
+`next.config.ts` enables `output: 'export'`, trailing slashes, and a production base path of `/mars`. The production build writes static files to `out/`.
 
-Set `NEXT_PUBLIC_SITE_URL` to the deployed origin when building metadata that
-uses absolute URLs:
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin when building metadata that uses absolute URLs:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://example.com pnpm --filter @mars/landing build
@@ -70,8 +61,7 @@ Preview the generated site locally:
 pnpm --filter @mars/landing serve
 ```
 
-If the deployment base path changes, update `next.config.ts`, route metadata,
-the sitemap, and public-asset links together.
+If the deployment base path changes, update `next.config.ts`, route metadata, the sitemap, and public-asset links together.
 
 ## Validation
 
@@ -82,6 +72,4 @@ pnpm --filter @mars/landing test
 pnpm --filter @mars/landing build
 ```
 
-Do not commit generated `.next/`, `out/`, coverage output, or TypeScript build
-information. See [AGENTS.md](AGENTS.md) for component, Markdown, asset, and
-accessibility conventions.
+Do not commit generated `.next/`, `out/`, coverage output, or TypeScript build information. See [AGENTS.md](AGENTS.md) for component, Markdown, asset, and accessibility conventions.

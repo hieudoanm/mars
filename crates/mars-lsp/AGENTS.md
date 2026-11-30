@@ -1,7 +1,6 @@
 # mars-lsp — LSP Client for Project Mars
 
-Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on
-`mars-runtime`.
+Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on `mars-runtime`.
 
 ## Architecture
 
@@ -44,5 +43,4 @@ Line and function coverage must stay at or above 80% — verify with `cargo llvm
 
 ## Integration
 
-The LSP client is used by the Project Mars desktop application to provide Rust code
-editing features. It is not exposed as a standalone CLI tool.
+The LSP client is used by the Project Mars desktop application to provide Rust code editing features. It is not exposed as a standalone CLI tool.

@@ -1,7 +1,6 @@
 # Project Mars Browser Preview
 
-A browser extension that renders `.mars` notebooks on GitHub as readable
-markdown — the same way Jupyter notebooks get a rendered preview on GitHub.
+A browser extension that renders `.mars` notebooks on GitHub as readable markdown — the same way Jupyter notebooks get a rendered preview on GitHub.
 
 ## What it does
 
@@ -10,8 +9,7 @@ markdown — the same way Jupyter notebooks get a rendered preview on GitHub.
 - On `raw.githubusercontent.com/.../*.mars` pages, replaces the raw JSON with
   the rendered notebook.
 - Markdown cells render through `marked` (sanitized); code cells show the
-  language, execution count, source, and stored outputs (text, images, HTML,
-  errors).
+  language, execution count, source, and stored outputs (text, images, HTML, errors).
 
 ## Build
 
@@ -21,8 +19,7 @@ pnpm --filter @mars/browser build    # tsc typecheck + esbuild bundle + dist/
 pnpm --filter @mars/browser package  # also produces download/*.zip + *.xpi
 ```
 
-`dist/v3/` is the Manifest V3 build (Chrome, Edge, Firefox ≥ 109). `dist/v2/` is
-the Manifest V2 build for older browsers.
+`dist/v3/` is the Manifest V3 build (Chrome, Edge, Firefox ≥ 109). `dist/v2/` is the Manifest V2 build for older browsers.
 
 ## Install (development)
 

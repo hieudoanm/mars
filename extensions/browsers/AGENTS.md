@@ -7,11 +7,9 @@ Scope: `extensions/browsers/**`. Follow the repository-level `AGENTS.md` first.
 - `src/mars.ts` — `.mars` JSON parsing (`parseNotebook`) and cell/source
   accessors. The format is untrusted input: validate before use, never `any`.
 - `src/github.ts` — URL detection (`isMarsUrl`) and raw-content resolution
-  (`rawContentUrl`) for `github.com` blob/raw pages and
-  `raw.githubusercontent.com`.
+  (`rawContentUrl`) for `github.com` blob/raw pages and `raw.githubusercontent.com`.
 - `src/render.ts` — notebook → HTML string via `marked`, plus `sanitizeHtml`
-  which must run on every piece of rendered or stored HTML (markdown cells and
-  `text/html` outputs) before injection.
+  which must run on every piece of rendered or stored HTML (markdown cells and `text/html` outputs) before injection.
 - `src/styles.ts` — injected stylesheet using GitHub CSS variables with
   fallbacks so it works in light and dark themes.
 - `src/content.ts` — entry point only: fetch the raw `.mars`, render, inject,
@@ -20,11 +18,9 @@ Scope: `extensions/browsers/**`. Follow the repository-level `AGENTS.md` first.
 ## Contracts
 
 - Manifests live in `public/manifest/v2|v3/`; the Makefile assembles `dist/v2`
-  and `dist/v3` with the bundled `content.js`. Keep both manifests in sync
-  (matches, name, version, `browser_specific_settings.gecko.id`).
+  and `dist/v3` with the bundled `content.js`. Keep both manifests in sync (matches, name, version, `browser_specific_settings.gecko.id`).
 - Packaged artifact names are fixed: `extension-browser-mars-v2|v3.{zip,xpi}`
-  plus the self-signed `extension-browser-mars-v3.crx` in `download/` — CI and
-  install scripts depend on them.
+  plus the self-signed `extension-browser-mars-v3.crx` in `download/` — CI and install scripts depend on them.
 - The extension must not execute notebook code or load remote scripts; it is a
   static renderer only.
 
@@ -38,5 +34,4 @@ pnpm --filter @mars/browser build
 pnpm --filter @mars/browser package   # when touching manifests/packaging
 ```
 
-Keep test coverage at or above 80%. Do not commit `dist/`, `.build/`,
-`download/`, or `coverage/` output.
+Keep test coverage at or above 80%. Do not commit `dist/`, `.build/`, `download/`, or `coverage/` output.
