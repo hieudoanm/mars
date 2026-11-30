@@ -36,7 +36,7 @@ compatibility, plus `--language <lang>` and two content sources:
   markdown introductions and runnable code cells.
 - `--example <name>` — copy one of the example notebooks shipped in
   `examples/mars/`. Names are repository-relative paths without the `.mars`
-  extension (e.g. `rust/01-getting-started/getting-started`); run
+  extension (e.g. `rust/02-machine-learning/machine-learning`); run
   `mars notebook templates` to list them. Examples are discovered from the
   current directory upward, or from `MARS_EXAMPLES_DIR` when set.
 

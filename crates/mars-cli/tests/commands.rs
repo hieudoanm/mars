@@ -729,7 +729,7 @@ fn new_with_template_and_example() {
             "--template",
             "rust",
             "--example",
-            "rust/01-getting-started/getting-started",
+            "rust/02-machine-learning/machine-learning",
         ]))
         .is_err()
     );
@@ -741,7 +741,7 @@ fn new_with_template_and_example() {
         "new",
         &example_path.to_string_lossy(),
         "--example",
-        "rust/01-getting-started/getting-started",
+        "rust/02-machine-learning/machine-learning",
     ]))
     .expect("new --example");
     let example = load(&example_path).expect("load example");
@@ -1118,14 +1118,14 @@ fn doctor_reads_cell_level_language_metadata() {
 fn new_example_ambiguous_name_is_an_error() {
     let dir = temp_dir("example-ambiguous");
     let path = dir.join("ambiguous.mars");
-    // `getting-started` exists under rust/, python/, r/, julia/, cpp/.
+    // `machine-learning` exists under rust/ and cpp/.
     assert!(
         run_cli(args(&[
             "notebook",
             "new",
             &path.to_string_lossy(),
             "--example",
-            "getting-started",
+            "machine-learning",
         ]))
         .is_err()
     );

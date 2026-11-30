@@ -28,7 +28,7 @@ The `mars` binary. Depends on all other crates; thin orchestration layer — no 
 ```bash
 cargo test -p mars
 cargo clippy -p mars --all-targets -- -D warnings
-cargo run -p mars -- notebook run examples/getting-started.mars
+cargo run -p mars -- notebook run examples/mars/rust/02-machine-learning/machine-learning.mars
 ```
 
 Line and function coverage must stay at or above 80% — verify with `cargo llvm-cov -p mars --tests` (workspace gate: `make coverage`).

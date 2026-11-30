@@ -25,6 +25,7 @@ A comprehensive Python data science workflow demonstrating:
 - Visualization with matplotlib (confusion matrix, feature importance)
 
 **Libraries used:**
+
 - pandas — Data frames and manipulation
 - numpy — Numerical computing
 - matplotlib — Visualization
@@ -92,14 +93,14 @@ Convert Project Mars notebooks to Jupyter format:
 
 ```bash
 # Export to Jupyter
-mars notebook export mars/python/01-getting-started/getting-started.mars ipynb notebook.ipynb
+mars notebook export mars/rust/02-machine-learning/machine-learning.mars ipynb notebook.ipynb
 ```
 
 ## Import/Export Compatibility
 
 Project Mars supports Jupyter import/export with the following mappings:
 
-| Jupyter Feature   | Project Mars Equivalent                |
+| Jupyter Feature   | Project Mars Equivalent        |
 | ----------------- | ------------------------------ |
 | Code cells        | Code cells                     |
 | Markdown cells    | Markdown cells                 |
@@ -125,16 +126,19 @@ Project Mars supports Jupyter import/export with the following mappings:
 ### From Jupyter to Project Mars
 
 1. **Install Project Mars CLI**
+
    ```bash
    cargo install --path crates/mars-cli
    ```
 
 2. **Import your notebook**
+
    ```bash
    mars notebook import my-notebook.ipynb my-notebook.mars
    ```
 
 3. **Run in Project Mars**
+
    ```bash
    mars notebook run my-notebook.mars
    ```
@@ -146,13 +150,13 @@ Project Mars supports Jupyter import/export with the following mappings:
 
 ### Key Differences
 
-| Feature               | Jupyter      | Project Mars                               |
+| Feature               | Jupyter      | Project Mars                       |
 | --------------------- | ------------ | ---------------------------------- |
 | Native format         | `.ipynb`     | `.mars`                            |
 | Primary language      | Python       | Rust (with multi-language support) |
 | Dependency management | pip / conda  | Cargo (Rust), pip (Python), etc.   |
 | Kernel persistence    | Per-language | Per-language persistent sessions   |
-| VS Code support       | Native       | Via Project Mars extension                 |
+| VS Code support       | Native       | Via Project Mars extension         |
 | Desktop app           | None         | Native Tauri app                   |
 
 ## Python → Project Mars Translation
@@ -160,6 +164,7 @@ Project Mars supports Jupyter import/export with the following mappings:
 ### Cell structure
 
 **Jupyter:**
+
 ```python
 # In [1]
 import pandas as pd
@@ -167,6 +172,7 @@ df = pd.DataFrame({"A": [1, 2, 3]})
 ```
 
 **Project Mars:**
+
 ```python
 # Cell 1
 import pandas as pd
@@ -176,12 +182,14 @@ df = pd.DataFrame({"A": [1, 2, 3]})
 ### Magic commands
 
 **Jupyter:**
+
 ```python
 %pip install numpy
 !ls -la
 ```
 
 **Project Mars:**
+
 ```python
 %pip install numpy  # Supported
 !ls -la              # Supported
@@ -190,12 +198,14 @@ df = pd.DataFrame({"A": [1, 2, 3]})
 ### Display
 
 **Jupyter:**
+
 ```python
 from IPython.display import display, HTML
 display(HTML("<b>Bold</b>"))
 ```
 
 **Project Mars:**
+
 ```python
 from IPython.display import display, HTML
 display(HTML("<b>Bold</b>"))  # Same syntax
@@ -298,6 +308,7 @@ npm run tauri dev
 ```
 
 The desktop app provides features not available in Jupyter:
+
 - Multi-language notebooks in a single file
 - Rust-first architecture with performance benefits
 - Native multi-notebook workspace

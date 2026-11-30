@@ -161,7 +161,7 @@ fn example_roots() -> Vec<PathBuf> {
 
 /// Discover example notebooks as `(name, path)` pairs. `name` is the
 /// repo-relative path without the `.mars` extension, e.g.
-/// `rust/01-getting-started/getting-started`.
+/// `rust/02-machine-learning/machine-learning`.
 pub fn list_examples() -> Vec<(String, PathBuf)> {
     let mut examples = Vec::new();
     for root in example_roots() {

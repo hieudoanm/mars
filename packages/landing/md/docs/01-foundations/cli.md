@@ -195,7 +195,7 @@ The `--runtime` flag selects the execution backend:
 Run a notebook without changing it:
 
 ```bash
-mars notebook run examples/mars/rust/01-getting-started/getting-started.mars --no-save --report
+mars notebook run examples/mars/rust/02-machine-learning/machine-learning.mars --no-save --report
 ```
 
 Run a dependency-backed notebook using only its stored resolution:

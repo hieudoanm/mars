@@ -52,8 +52,8 @@ Open it in the desktop app, VS Code, or edit the JSON directly.
 You can also start from an existing example:
 
 ```bash
-# Copy the getting-started example
-cp examples/mars/rust/01-getting-started/getting-started.mars my-notebook.mars
+# Copy an example notebook
+cp examples/mars/rust/02-machine-learning/machine-learning.mars my-notebook.mars
 ```
 
 ## Run a notebook
@@ -157,17 +157,16 @@ pnpm --filter @mars/desktop dev
 
 The repository includes example notebooks demonstrating different aspects of Project Mars:
 
-| Example                                                                                                       | Description                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [01-getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/01-getting-started)       | A 57-cell tour of basic Rust: variables, types, control flow, collections, structs, enums, traits, closures, and more |
-| [02-machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/02-machine-learning)     | Machine learning workflow using Rust libraries (polars, ndarray, linfa)                                               |
-| [03-plotting](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/03-plotting)                     | Vector plotting with plotters, rendered as SVG image output                                                           |
-| [r-intro.mars](https://github.com/hieudoanm/mars/tree/main/examples/mars/r)                                   | R language introduction with plot capture                                                                             |
-| [julia-intro.mars](https://github.com/hieudoanm/mars/tree/main/examples/mars/julia)                           | Julia language introduction with MIME bundle output                                                                   |
-| [python getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/python/01-getting-started) | Comprehensive Python tour: types, collections, functions, exceptions, classes, and stdlib tools                       |
-| [julia getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/julia/01-getting-started)   | Comprehensive Julia tour: arrays, broadcasting, dispatch, structs, and stdlib tools                                   |
-| [r getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/r/01-getting-started)           | Comprehensive R tour: vectors, data frames, apply family, environments, and statistics                                |
-| [cpp getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/cpp/01-getting-started)       | C++ curriculum documentation (not yet executable — no C++ backend)                                                    |
+| Example                                                                                                   | Description                                                                       |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [02-machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/02-machine-learning) | Machine learning workflow using Rust libraries (polars, ndarray, linfa)           |
+| [03-plotting](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/03-plotting)                 | Vector plotting with plotters, rendered as SVG image output                       |
+| [cpp machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/cpp/02-machine-learning) | C++ machine learning walkthrough with Eigen (not yet executable — no C++ backend) |
+
+Comprehensive language tours covering the basics of Rust, Python, R, Julia, and
+C++ live in the blog posts under
+[`packages/landing/mars/posts/languages/`](https://github.com/hieudoanm/mars/tree/main/packages/landing/mars/posts/languages)
+— each post is a runnable `.mars` notebook.
 
 Run all Project Mars examples from the examples directory:
 
@@ -179,7 +178,7 @@ cd examples/mars
 Or run a single example:
 
 ```bash
-mars notebook run examples/mars/rust/01-getting-started/getting-started.mars --report
+mars notebook run examples/mars/rust/02-machine-learning/machine-learning.mars --report
 ```
 
 ## Runtime helpers

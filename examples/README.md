@@ -18,32 +18,25 @@ Native Project Mars notebook examples demonstrating multi-language support and v
 ```text
 mars/
 ├── rust/              # Rust notebook examples
-│   ├── 01-getting-started/
 │   ├── 02-machine-learning/
 │   └── 03-plotting/
-├── python/            # Python notebook examples
-│   └── 01-getting-started/
-├── r/                 # R notebook examples
-│   └── 01-getting-started/
-├── julia/             # Julia notebook examples
-│   └── 01-getting-started/
-├── cpp/               # C++ notebook examples
-│   └── 01-getting-started/
+└── cpp/               # C++ notebook examples
+    └── 02-machine-learning/
 ├── run.sh             # Script to run all examples
 └── README.md          # This file
 ```
 
 ### Available Examples
 
-| Example                                          | Language | Description                                                                                                                                                                                  |
-| ------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rust/01-getting-started/getting-started.mars`   | Rust     | Basic Rust tour: variables, types, operators, control flow, loops, functions, collections, structs, enums, traits, closures, Option/Result, summary statistics, and least-squares regression |
-| `rust/02-machine-learning/machine-learning.mars` | Rust     | Machine learning workflow using Rust libraries (polars, ndarray, linfa) similar to Python's pandas, numpy, and scikit-learn                                                                  |
-| `rust/03-plotting/plotting.mars`                 | Rust     | Vector plotting with plotters, rendered as SVG image output like matplotlib in Jupyter                                                                                                       |
-| `python/01-getting-started/getting-started.mars` | Python   | Comprehensive Python tour: types, collections, control flow, functions, exceptions, classes, modules, and stdlib tools                                                                       |
-| `r/01-getting-started/getting-started.mars`      | R        | Comprehensive R tour: vectors, factors, matrices, data frames, apply family, functions, environments, statistics, and packages                                                               |
-| `julia/01-getting-started/getting-started.mars`  | Julia    | Comprehensive Julia tour: values, arrays, broadcasting, tuples, dicts, dispatch, structs, exceptions, and stdlib tools                                                                       |
-| `cpp/01-getting-started/getting-started.mars`    | C++      | C++ basics: types, containers, classes, templates, exceptions, and STL tools                                                                                                                 |
+| Example                                          | Language | Description                                                                                                                 |
+| ------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `rust/02-machine-learning/machine-learning.mars` | Rust     | Machine learning workflow using Rust libraries (polars, ndarray, linfa) similar to Python's pandas, numpy, and scikit-learn |
+| `rust/03-plotting/plotting.mars`                 | Rust     | Vector plotting with plotters, rendered as SVG image output like matplotlib in Jupyter                                      |
+| `cpp/02-machine-learning/machine-learning.mars`  | C++      | C++ machine learning walkthrough with Eigen (not yet executable — no C++ backend)                                           |
+
+Comprehensive language tours covering the basics of Rust, Python, R, Julia, and
+C++ live in the blog posts under `packages/landing/mars/posts/languages/` —
+each post is a runnable `.mars` notebook. |
 
 ### Running Project Mars Examples
 
@@ -56,17 +49,14 @@ cd mars
 
 This discovers every `.mars` notebook recursively, executes them in sorted order, and displays their outputs.
 
-**Note:** The `r/` and `julia/` notebooks require the corresponding interpreters to be installed:
-
-- R + `jsonlite` for R notebooks
-- Julia for Julia notebooks
-- C++ runtime is implemented for C++ notebooks
+**Note:** The `cpp/` notebook is documentation only — Project Mars has no C++
+runtime backend yet.
 
 #### Running individually
 
 ```bash
 cd mars
-mars notebook run rust/01-getting-started/getting-started.mars --report
+mars notebook run rust/02-machine-learning/machine-learning.mars --report
 ```
 
 Or without the `--report` flag for default output.
@@ -77,7 +67,7 @@ After editing an example, regenerate its export:
 
 ```bash
 cd mars
-mars notebook export rust/01-getting-started/getting-started.mars md rust/01-getting-started/getting-started.md
+mars notebook export rust/02-machine-learning/machine-learning.mars md rust/02-machine-learning/machine-learning.md
 ```
 
 ### Requirements
@@ -176,7 +166,7 @@ mars notebook run mars-python.mars
 Convert Project Mars notebooks to Jupyter format:
 
 ```bash
-mars notebook export mars/python/01-getting-started/getting-started.mars ipynb notebook.ipynb
+mars notebook export mars/rust/02-machine-learning/machine-learning.mars ipynb notebook.ipynb
 ```
 
 ## Common Features Across Examples
