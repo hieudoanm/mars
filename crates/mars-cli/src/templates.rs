@@ -1,7 +1,7 @@
 //! Notebook templates and example discovery for `mars notebook new`.
 //!
 //! Built-in templates are small starter notebooks generated programmatically.
-//! Examples are the `.mars` files shipped under `examples/mars/` in the
+//! Examples are `.mars` files discovered under `examples/mars/` directories
 //! repository; they are discovered by walking up from the current directory
 //! (or via `MARS_EXAMPLES_DIR`) so `--example` works both in the repo and
 //! for source checkouts.

@@ -21,7 +21,7 @@ Create and inspect notebooks:
 ```bash
 mars notebook new analysis.mars
 mars notebook new analysis.mars --template python
-mars notebook new analysis.mars --example rust/02-machine-learning/machine-learning
+mars notebook new analysis.mars --example my-examples/demo
 mars notebook inspect analysis.mars
 mars notebook inspect analysis.mars --json
 ```
@@ -30,8 +30,7 @@ mars notebook inspect analysis.mars --json
 
 - `--template rust|python|ml|dashboard` — built-in starter notebooks with
   markdown introductions and runnable code cells.
-- `--example <name>` — copy one of the example notebooks shipped in
-  `examples/mars/`. Names are repository-relative paths without the `.mars` extension (e.g. `rust/02-machine-learning/machine-learning`); run `mars notebook templates` to list them. Examples are discovered from the current directory upward, or from `MARS_EXAMPLES_DIR` when set.
+- `--example <name>` — copy an example notebook discovered on disk. Names are paths relative to the examples root without the `.mars` extension; run `mars notebook templates` to list them. Examples are discovered from `examples/mars/` directories in the current directory's ancestors, or from `MARS_EXAMPLES_DIR` when set.
 
 `--template` and `--example` are mutually exclusive; an explicit language flag overrides the template/example default.
 
@@ -127,7 +126,7 @@ See [18-mcp.md](./mcp.md) for the protocol, tool catalogue, and client setup.
 Run a notebook without changing it:
 
 ```bash
-mars notebook run examples/getting-started.mars --no-save --report
+mars notebook run demo.mars --no-save --report
 ```
 
 Run a dependency-backed notebook using only its stored resolution:

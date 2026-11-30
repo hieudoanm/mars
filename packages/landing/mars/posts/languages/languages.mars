@@ -99,7 +99,7 @@
     {
       "id": "cell-8",
       "cell_type": "markdown",
-      "source": "## Get Started\n\nExplore these languages in Project Mars:\n\n- [Getting started guide](/docs/getting-started)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n- [Language-specific runtime docs](/docs/02-platform/runtime-rust.md)\n- [Examples](https://github.com/hieudoanm/mars/tree/main/examples)\n\nEach language has its own strengths, and Project Mars brings them all together in a unified notebook environment.",
+      "source": "## Get Started\n\nExplore these languages in Project Mars:\n\n- [Getting started guide](/docs/getting-started)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n- [Language-specific runtime docs](/docs/02-platform/runtime-rust.md)\n- [Example projects](https://hieudoanm.github.io/mars/blog/machine-learning-projects/)\n\nEach language has its own strengths, and Project Mars brings them all together in a unified notebook environment.",
       "metadata": {},
       "outputs": []
     }

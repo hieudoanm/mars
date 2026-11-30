@@ -131,7 +131,7 @@ Credit Card Fraud Detection, Movie Recommendation
 ## Get started
 
 - [Getting started guide](/docs/getting-started)
-- [Machine learning examples](https://github.com/hieudoanm/mars/tree/main/examples/mars/02-machine-learning)
+- [Machine learning projects series](https://hieudoanm.github.io/mars/blog/machine-learning-projects/)
 - [Runtime documentation](/docs/02-platform/runtime.md)
 
 Each project includes complete code, explanations, and results you can run

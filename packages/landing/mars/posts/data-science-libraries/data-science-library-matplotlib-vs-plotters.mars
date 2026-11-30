@@ -331,7 +331,7 @@
     {
       "id": "cell-24",
       "cell_type": "markdown",
-      "source": "## How Project Mars supports both\n\nProject Mars supports both Matplotlib and plotters in their respective language runtimes:\n\n- **Python cells** can use Matplotlib with automatic figure capture to PNG\n- **Rust cells** can use plotters via Cargo dependencies with SVG/PNG output\n- Both can coexist in the same `.mars` notebook\n- Chart outputs render as rich MIME bundles in the notebook\n\nStart with the [getting started guide](/docs/getting-started) and the [plotting example](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/03-plotting) to explore Matplotlib and plotters in Project Mars notebooks.",
+      "source": "## How Project Mars supports both\n\nProject Mars supports both Matplotlib and plotters in their respective language runtimes:\n\n- **Python cells** can use Matplotlib with automatic figure capture to PNG\n- **Rust cells** can use plotters via Cargo dependencies with SVG/PNG output\n- Both can coexist in the same `.mars` notebook\n- Chart outputs render as rich MIME bundles in the notebook\n\nStart with the [getting started guide](/docs/getting-started) and the [data science projects series](https://hieudoanm.github.io/mars/blog/data-science-projects/) to explore Matplotlib and plotters in Project Mars notebooks.",
       "metadata": {},
       "outputs": []
     }

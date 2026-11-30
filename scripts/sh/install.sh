@@ -538,9 +538,21 @@ if [[ "$INSTALL_ZED" -eq 1 ]]; then
 
   if [[ "$RELEASE_MODE" -eq 1 ]]; then
     ZED_TMP="$(mktemp -d)"
-    WASM="$ZED_TMP/extension.wasm"
-    download_asset "extension-zed-mars.wasm" "$WASM"
-    info "Downloaded extension wasm: $WASM ($(human_size "$WASM"))"
+    ZED_TARBALL="$ZED_TMP/extension-zed-mars.tar.gz"
+    download_asset "extension-zed-mars.tar.gz" "$ZED_TARBALL"
+    info "Downloaded extension source package: $ZED_TARBALL ($(human_size "$ZED_TARBALL"))"
+
+    # The published Zed package is a source tarball (crate + languages/ +
+    # grammars/) — Zed compiles the WASM itself — so stage it where
+    # `zed: install dev extension` can pick it up.
+    ZED_INSTALL_DIR="$HOME/.local/share/mars/zed-extension/mars"
+    rm -rf "$ZED_INSTALL_DIR"
+    mkdir -p "$(dirname "$ZED_INSTALL_DIR")"
+    tar -xzf "$ZED_TARBALL" -C "$ZED_INSTALL_DIR"
+    success "Zed extension source staged at $ZED_INSTALL_DIR"
+    warn "Zed builds extensions from source — in Zed run 'zed: install dev extension'"
+    warn "and select: $ZED_INSTALL_DIR"
+    finish_step "Zed extension staged"
   else
     cd "$REPO_ROOT"
     if command -v rustup >/dev/null 2>&1; then
@@ -551,42 +563,42 @@ if [[ "$INSTALL_ZED" -eq 1 ]]; then
     run cargo build --release --target wasm32-wasip1 -p mars-zed
 
     WASM="$REPO_ROOT/target/wasm32-wasip1/release/mars_zed.wasm"
+
+    if [ ! -f "$WASM" ]; then
+      error "Expected Zed extension wasm but it does not exist."
+      exit 1
+    fi
+
+    # Stage the installed-extension layout: extension.toml + extension.wasm +
+    # languages/ + grammars/. Zed compiles the Tree-sitter grammar itself.
+    STAGE="$(mktemp -d)/mars"
+    mkdir -p "$STAGE"
+    cp "$ZED_DIR/extension.toml" "$STAGE/"
+    cp "$WASM" "$STAGE/extension.wasm"
+    cp -R "$ZED_DIR/languages" "$STAGE/"
+    cp -R "$ZED_DIR/grammars" "$STAGE/"
+
+    case "$(uname -s)" in
+      Darwin) ZED_EXT_ROOT="$HOME/Library/Application Support/Zed/extensions/installed" ;;
+      Linux)  ZED_EXT_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/zed/extensions/installed" ;;
+      *)      ZED_EXT_ROOT="" ;;
+    esac
+
+    if [ -z "$ZED_EXT_ROOT" ]; then
+      warn "Unsupported platform for automatic Zed install ($(uname -s))"
+      warn "Extension staged at $STAGE — copy it into Zed's extensions/installed/mars directory manually"
+    else
+      ZED_INSTALL_DIR="$ZED_EXT_ROOT/mars"
+      info "Installing to $ZED_INSTALL_DIR"
+      rm -rf "$ZED_INSTALL_DIR"
+      mkdir -p "$ZED_EXT_ROOT"
+      cp -R "$STAGE" "$ZED_INSTALL_DIR"
+      rm -rf "$(dirname "$STAGE")"
+      success "Zed extension installed to $ZED_INSTALL_DIR"
+      warn "Restart Zed (or run 'zed: install dev extension' once) for the extension to load"
+    fi
+    finish_step "Zed extension installed"
   fi
-
-  if [ ! -f "$WASM" ]; then
-    error "Expected Zed extension wasm but it does not exist."
-    exit 1
-  fi
-
-  # Stage the installed-extension layout: extension.toml + extension.wasm +
-  # languages/ + grammars/. Zed compiles the Tree-sitter grammar itself.
-  STAGE="$(mktemp -d)/mars"
-  mkdir -p "$STAGE"
-  cp "$ZED_DIR/extension.toml" "$STAGE/"
-  cp "$WASM" "$STAGE/extension.wasm"
-  cp -R "$ZED_DIR/languages" "$STAGE/"
-  cp -R "$ZED_DIR/grammars" "$STAGE/"
-
-  case "$(uname -s)" in
-    Darwin) ZED_EXT_ROOT="$HOME/Library/Application Support/Zed/extensions/installed" ;;
-    Linux)  ZED_EXT_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/zed/extensions/installed" ;;
-    *)      ZED_EXT_ROOT="" ;;
-  esac
-
-  if [ -z "$ZED_EXT_ROOT" ]; then
-    warn "Unsupported platform for automatic Zed install ($(uname -s))"
-    warn "Extension staged at $STAGE — copy it into Zed's extensions/installed/mars directory manually"
-  else
-    ZED_INSTALL_DIR="$ZED_EXT_ROOT/mars"
-    info "Installing to $ZED_INSTALL_DIR"
-    rm -rf "$ZED_INSTALL_DIR"
-    mkdir -p "$ZED_EXT_ROOT"
-    cp -R "$STAGE" "$ZED_INSTALL_DIR"
-    rm -rf "$(dirname "$STAGE")"
-    success "Zed extension installed to $ZED_INSTALL_DIR"
-    warn "Restart Zed (or run 'zed: install dev extension' once) for the extension to load"
-  fi
-  finish_step "Zed extension installed"
 else
   log "Skipping Zed extension install (--zed not selected)"
 fi

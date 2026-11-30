@@ -15,7 +15,7 @@ Requirements are the workspace Rust toolchain, Cargo, and the `rust-src` compone
 ```sh
 rustup component add rust-src
 cargo build -p mars --features experimental-evcxr
-cargo run -p mars --features experimental-evcxr -- run examples/valid-notebook.mars --runtime evcxr
+cargo run -p mars --features experimental-evcxr -- run demo.mars --runtime evcxr
 ```
 
 For the persistent JSONL kernel endpoint:

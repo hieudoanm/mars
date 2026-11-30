@@ -36,15 +36,15 @@ mars notebook new analysis.mars rust    # Rust (default)
 mars notebook new analysis.mars python  # Python
 mars notebook new analysis.mars r       # R
 mars notebook new analysis.mars --template ml
-mars notebook new analysis.mars --example rust/02-machine-learning/machine-learning
+mars notebook new analysis.mars --example my-examples/demo
 mars notebook inspect analysis.mars
 mars notebook inspect analysis.mars --json
 ```
 
 `mars notebook new` creates a `.mars` document — a starter Markdown cell by
 default, or a full template with `--template rust|python|ml|dashboard`, or a
-copy of a shipped example with `--example <name>` (`mars notebook templates`
-lists them). `mars notebook inspect` prints a summary of the notebook's
+copy of an example notebook with `--example <name>` (`mars notebook templates`
+lists the ones discovered on disk). `mars notebook inspect` prints a summary of the notebook's
 metadata, cells, and stored outputs without executing it; `--json` emits a
 machine-readable summary for scripts and CI.
 
@@ -195,7 +195,7 @@ The `--runtime` flag selects the execution backend:
 Run a notebook without changing it:
 
 ```bash
-mars notebook run examples/mars/rust/02-machine-learning/machine-learning.mars --no-save --report
+mars notebook run demo.mars --no-save --report
 ```
 
 Run a dependency-backed notebook using only its stored resolution:
@@ -210,13 +210,6 @@ Generate default output paths:
 mars notebook export analysis.mars html
 mars notebook export analysis.mars ipynb
 mars notebook export analysis.mars md
-```
-
-Run all examples:
-
-```bash
-cd examples/mars
-./run.sh
 ```
 
 ## Diff, reports, and publishing

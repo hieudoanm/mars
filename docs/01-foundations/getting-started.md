@@ -48,11 +48,10 @@ mars notebook new analysis.mars r       # R
 
 Open it in the desktop app, VS Code, or edit the JSON directly.
 
-You can also start from an existing example:
+You can also scaffold a starter notebook with a built-in template:
 
 ```bash
-# Copy an example notebook
-cp examples/mars/rust/02-machine-learning/machine-learning.mars my-notebook.mars
+mars notebook new my-notebook.mars --template ml
 ```
 
 ## Run a notebook
@@ -147,30 +146,37 @@ Or from the workspace:
 pnpm --filter @mars/desktop dev
 ```
 
-## Explore examples
+## Explore example projects
 
-The repository includes example notebooks demonstrating different aspects of Project Mars:
+The blog publishes fully executed `.mars` notebooks — real projects you can read, run, and export. Every post embeds its recorded outputs, so you can see the results without installing anything. Series overviews: [10 Machine Learning Projects](https://hieudoanm.github.io/mars/blog/machine-learning-projects/) and [10 Data Science Projects](https://hieudoanm.github.io/mars/blog/data-science-projects/).
 
-| Example                                                                                                   | Description                                                                       |
-| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [02-machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/02-machine-learning) | Machine learning workflow using Rust libraries (polars, ndarray, linfa)           |
-| [03-plotting](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/03-plotting)                 | Vector plotting with plotters, rendered as SVG image output                       |
-| [cpp machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/cpp/02-machine-learning) | C++ machine learning walkthrough with Eigen (not yet executable — no C++ backend) |
+### Machine learning projects
 
-Comprehensive language tours covering the basics of Rust, Python, R, Julia, and C++ live in the blog posts under [`packages/landing/mars/posts/languages/`](https://github.com/hieudoanm/mars/tree/main/packages/landing/mars/posts/languages) — each post is a runnable `.mars` notebook.
+- [Iris Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-iris-classification/)
+- [k-NN Digit Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-knn-digit-classification/)
+- [MNIST Digit Recognition](https://hieudoanm.github.io/mars/blog/machine-learning-project-mnist-digit-recognition/)
+- [Spam Classifier](https://hieudoanm.github.io/mars/blog/machine-learning-project-spam-classifier/)
+- [Sentiment Analysis](https://hieudoanm.github.io/mars/blog/machine-learning-project-sentiment-analysis/)
+- [House Price Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-house-price-prediction/)
+- [Customer Churn Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-customer-churn-prediction/)
+- [Credit Card Fraud Detection](https://hieudoanm.github.io/mars/blog/machine-learning-project-credit-card-fraud-detection/)
+- [Movie Recommendation](https://hieudoanm.github.io/mars/blog/machine-learning-project-movie-recommendation/)
+- [Demand Forecasting](https://hieudoanm.github.io/mars/blog/machine-learning-project-demand-forecasting/)
 
-Run all Project Mars examples from the examples directory:
+### Data science projects
 
-```bash
-cd examples/mars
-./run.sh
-```
+- [Descriptive Statistics Dashboard](https://hieudoanm.github.io/mars/blog/data-science-project-descriptive-statistics/)
+- [Data Cleaning Pipeline](https://hieudoanm.github.io/mars/blog/data-science-project-data-cleaning/)
+- [EDA & Correlation Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-eda-correlations/)
+- [Time Series Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-time-series-analysis/)
+- [RFM Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-rfm-analysis/)
+- [A/B Test Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-ab-test-analysis/)
+- [Anomaly Detection](https://hieudoanm.github.io/mars/blog/data-science-project-anomaly-detection/)
+- [Web Analytics Funnel](https://hieudoanm.github.io/mars/blog/data-science-project-web-analytics-funnel/)
+- [Stock Returns Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/)
+- [Network Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/)
 
-Or run a single example:
-
-```bash
-mars notebook run examples/mars/rust/02-machine-learning/machine-learning.mars --report
-```
+Language tours covering the basics of Rust, Python, R, Julia, and C++ live in the blog posts under [`packages/landing/mars/posts/languages/`](https://github.com/hieudoanm/mars/tree/main/packages/landing/mars/posts/languages) — each post is a runnable `.mars` notebook.
 
 ## Runtime helpers
 

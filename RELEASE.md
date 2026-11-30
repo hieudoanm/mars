@@ -40,6 +40,22 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/mars/master/scripts/sh/in
 
 The CLI is a single static-ish binary — no runtime dependencies beyond the language tools you actually use (`python3`, `Rscript`, `julia`, `clang++`/`g++`). Run `mars notebook doctor` to probe them.
 
+Copy-paste downloads (`curl -fLO` saves the file under its release name):
+
+```sh
+# Linux x86_64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-unknown-linux-gnu
+
+# macOS — Apple Silicon
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-apple-darwin
+
+# macOS — Intel
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-apple-darwin
+
+# Windows x64 (in PowerShell use: curl.exe -fLO <url>)
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-pc-windows-msvc.exe
+```
+
 ### Desktop app
 
 | Platform            | Assets                                            |
@@ -51,15 +67,68 @@ The CLI is a single static-ish binary — no runtime dependencies beyond the lan
 
 The desktop app embeds the kernel — no separate CLI install needed. It hosts both products: Notebook (editor, LSP diagnostics, variable inspector, slides export) and Lab (dataset → train → ONNX).
 
+Copy-paste downloads:
+
+```sh
+# macOS — Apple Silicon
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.dmg
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.app.zip
+
+# macOS — Intel
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.dmg
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.app.zip
+
+# Linux x86_64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.deb
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.rpm
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.AppImage
+
+# Windows x64 (in PowerShell use: curl.exe -fLO <url>)
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc.msi
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc-setup.exe
+```
+
 ### Extensions
 
 | Extension          | Assets                                                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| VS Code            | [.vsix][vsix] — or install from the Marketplace                                                                                         |
+| VS Code            | [.vsix][vsix] — install via _Extensions → Install from VSIX_                                                                            |
 | Zed                | [.tar.gz][wasm] — WASM extension package                                                                                                |
 | JetBrains          | [plugin zip][release] — install via _Settings → Plugins → Install from disk_                                                            |
-| Browser (Chromium) | [Chrome/Edge zip (.zip)][browser-v3] — MV3; load unpacked via `chrome://extensions`                                                     |
+| Browser (Chromium) | [Chrome/Edge zip (.zip)][browser-v3] or [.crx][browser-crx] — MV3; load unpacked via `chrome://extensions` or drag the `.crx` onto it   |
 | Browser (Firefox)  | [Firefox (.xpi)][browser-xpi] — MV3 for Firefox ≥ 109; [legacy MV2 (.zip)][browser-v2] and [v2 .xpi][browser-xpi-v2] for older versions |
+
+Copy-paste downloads:
+
+```sh
+# VS Code
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-vscode-mars.vsix
+
+# Zed (source package — Zed compiles the extension; stage it and run 'zed: install dev extension')
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-zed-mars.tar.gz
+
+# JetBrains (asset name embeds the plugin version — resolved via the API)
+curl -fLO "$(curl -fsSL https://api.github.com/repos/hieudoanm/mars/releases/latest \
+  | grep -o '"browser_download_url": *"[^"]*extension-jetbrains-mars-[^"]*\.zip"' \
+  | head -n 1 | sed 's/.*: *"//; s/"$//')"
+
+# Browser — Chromium MV3 (Chrome/Edge ≥ 120)
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.zip
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.crx
+
+# Browser — Firefox MV3 (Firefox ≥ 109)
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.xpi
+
+# Browser — legacy MV2 fallbacks
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v2.zip
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v2.xpi
+```
+
+Or install everything with one command:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/mars/master/scripts/sh/install.sh | bash -s -- --release --all
+```
 
 ## Quick start
 
@@ -74,7 +143,7 @@ mars lab export --job-id <uuid> --output model.onnx
 mars mcp serve               # MCP server for AI assistants (stdio)
 ```
 
-Try the shipped examples: `mars notebook templates` lists built-ins, and `examples/` in the repo has per-language `.mars` notebooks.
+Scaffold a starter with `mars notebook new demo.mars --template ml`, and browse the [blog](https://hieudoanm.github.io/mars/blog/) — it publishes 20+ executed `.mars` project notebooks across Rust, Python, and data science.
 
 ## Requirements
 
@@ -83,6 +152,8 @@ Try the shipped examples: `mars notebook templates` lists built-ins, and `exampl
 - **Mars Lab:** CSV datasets only; ONNX export needs no extra tooling.
 
 ## Known limitations
+
+Project Mars is pre-1.0 (`0.0.1`) — APIs and formats may change between releases.
 
 - macOS desktop builds are unsigned (Gatekeeper workaround above).
 - Rust execution uses a replay engine — side effects re-run for `variables` inspection; an opt-in Evcxr backend exists but is experimental.
@@ -120,5 +191,6 @@ Try the shipped examples: `mars notebook templates` lists built-ins, and `exampl
 [browser-v2]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v2.zip
 [browser-xpi]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.xpi
 [browser-xpi-v2]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v2.xpi
+[browser-crx]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.crx
 [readme]: https://github.com/hieudoanm/mars#readme
 [docs]: https://github.com/hieudoanm/mars/tree/master/docs

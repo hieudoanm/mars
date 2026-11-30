@@ -9,6 +9,7 @@
 **Explore ideas. Execute code. Discover possibilities.**
 
 - [Live demo](https://hieudoanm.github.io/mars/)
+- [Blog & projects](https://hieudoanm.github.io/mars/blog/)
 - [Install](#installation)
 - [Releases](https://github.com/hieudoanm/mars/releases)
 - [Support Mars](#support-mars)
@@ -33,7 +34,7 @@ An interactive notebook environment for code, Markdown, mathematics, tables, cha
   rust-analyzer diagnostics over LSP, cell comments, run-from-cell, and slides export.
 - **Automation:** `mars notebook …` works fully headless — create, run,
   inspect, diff, export — plus `mars kernel serve` (JSONL over stdio/TCP) and an MCP server for AI assistants.
-- **Ecosystem:** VS Code, Zed, and JetBrains extensions.
+- **Ecosystem:** VS Code, Zed, JetBrains, and Chromium/Firefox browser extensions.
 
 ### Mars Lab
 
@@ -152,7 +153,7 @@ cargo install --path crates/mars-cli        # installs the `mars` binary
 
 mars notebook new analysis.mars             # verify the install
 mars notebook run analysis.mars
-mars notebook templates                     # built-in templates + examples
+mars notebook templates                     # built-in starter templates
 mars lab algorithms --task classification   # Mars Lab catalogue
 ```
 
@@ -163,11 +164,11 @@ Download the installer for your OS from [Releases](https://github.com/hieudoanm/
 > **macOS note:** desktop builds are unsigned — right-click → **Open** on first
 > launch, or `xattr -dr com.apple.quarantine /Applications/Project\ Mars.app`.
 
-To build from source instead, prerequisites are Rust, Node.js **26.13.1** (pinned in `.nvmrc`), pnpm **12.21.0** (pinned via `packageManager`), and the Tauri platform prerequisites for your OS (see [`docs/05-development/development.md`](docs/05-development/development.md)).
+To build from source instead, prerequisites are Rust, Node.js **26.13.1** (pinned in `.nvmrc`), pnpm **12.23.0** (pinned via `packageManager`), and the Tauri platform prerequisites for your OS (see [`docs/05-development/development.md`](docs/05-development/development.md)).
 
 ```bash
 corepack enable
-corepack prepare pnpm@12.21.0 --activate
+corepack prepare pnpm@12.23.0 --activate
 pnpm install
 pnpm --filter @mars/desktop dev              # dev server + Tauri shell
 # or: ./scripts/sh/install-local.sh --desktop  (release build + install)
@@ -182,9 +183,9 @@ See [Contributing](#contributing) and [`docs/05-development/development.md`](doc
 | Tool                 | Version                               |
 | -------------------- | ------------------------------------- |
 | Rust (MSRV)          | 1.85 (`rust-version` in `Cargo.toml`) |
-| Rust (dev toolchain) | 1.100.0 (`rust-toolchain.toml`)       |
+| Rust (dev toolchain) | 1.100.1 (`rust-toolchain.toml`)       |
 | Node.js              | 26.13.1 (`.nvmrc`, `engines`)         |
-| pnpm                 | 12.21.0 (`packageManager`)            |
+| pnpm                 | 12.23.0 (`packageManager`)            |
 | JDK                  | 17+ (JetBrains extension only)        |
 
 ```bash
@@ -212,20 +213,114 @@ Full docs are grouped into numbered chapters — index at [`docs/README.md`](doc
 - [Development](docs/05-development/development.md) ·
   [Release process](docs/05-development/release.md)
 
-The same content is published on the [landing site](https://hieudoanm.github.io/mars/docs/) with a blog.
+The same content is published on the [landing site](https://hieudoanm.github.io/mars/docs/). The [blog](https://hieudoanm.github.io/mars/blog/) goes further — 50+ fully executed `.mars` notebooks across language tours, Jupyter kernels, data science and ML library comparisons, and two hands-on project series ([10 machine learning projects](https://hieudoanm.github.io/mars/blog/machine-learning-projects/), [10 data science projects](https://hieudoanm.github.io/mars/blog/data-science-projects/)) — every post embeds its recorded outputs, so you can see real results without installing anything.
 
 ---
 
+## Example projects
+
+### Machine learning
+
+1. [Iris Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-iris-classification/)
+2. [k-NN Digit Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-knn-digit-classification/)
+3. [MNIST Digit Recognition](https://hieudoanm.github.io/mars/blog/machine-learning-project-mnist-digit-recognition/)
+4. [Spam Classifier](https://hieudoanm.github.io/mars/blog/machine-learning-project-spam-classifier/)
+5. [Sentiment Analysis](https://hieudoanm.github.io/mars/blog/machine-learning-project-sentiment-analysis/)
+6. [House Price Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-house-price-prediction/)
+7. [Customer Churn Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-customer-churn-prediction/)
+8. [Credit Card Fraud Detection](https://hieudoanm.github.io/mars/blog/machine-learning-project-credit-card-fraud-detection/)
+9. [Movie Recommendation](https://hieudoanm.github.io/mars/blog/machine-learning-project-movie-recommendation/)
+10. [Demand Forecasting](https://hieudoanm.github.io/mars/blog/machine-learning-project-demand-forecasting/)
+
+### Data science
+
+1. [Descriptive Statistics Dashboard](https://hieudoanm.github.io/mars/blog/data-science-project-descriptive-statistics/)
+2. [Data Cleaning Pipeline](https://hieudoanm.github.io/mars/blog/data-science-project-data-cleaning/)
+3. [EDA & Correlation Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-eda-correlations/)
+4. [Time Series Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-time-series-analysis/)
+5. [RFM Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-rfm-analysis/)
+6. [A/B Test Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-ab-test-analysis/)
+7. [Anomaly Detection](https://hieudoanm.github.io/mars/blog/data-science-project-anomaly-detection/)
+8. [Web Analytics Funnel](https://hieudoanm.github.io/mars/blog/data-science-project-web-analytics-funnel/)
+9. [Stock Returns Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/)
+10. [Network Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/)
+
 ## Project status
 
-- **Working today:** the `mars` CLI (notebook + lab + kernel serve + MCP),
-  the Tauri desktop app, all six language runtimes, Jupyter import/export, HTML/Markdown/slides/PDF export, editor extensions, and Mars Lab's full train→ONNX pipeline.
-- **In progress:** the first tagged release (pipeline exists, no published
-  binaries yet), WebSocket/remote kernel transport, real-time collaboration.
-- **Known limitations:** Rust execution replays accumulated cells (side
-  effects re-run for `variables` inspection); the Evcxr backend is opt-in and experimental; desktop e2e automation is Linux/Windows-only.
+**Shipped and working today**
 
-CI runs format, clippy, workspace tests, coverage gates, desktop checks, landing build, extension builds, and the Tauri e2e suite on every push/PR.
+_Mars Notebook_
+
+- Native `.mars` format — versioned JSON, stable cell IDs, atomic saves,
+  migrations, Jupyter `.ipynb` import/export.
+- Six language runtimes — Rust (replay + opt-in Evcxr), Python, R, Julia,
+  C++, and in-process SQL — with persistent sessions and rich outputs
+  (text, errors, sanitized HTML, images, tables, LaTeX, charts).
+- `mars` CLI — fully headless: create, run, cell-aware `diff`,
+  `--changed-only`/`--since`/`--watch` execution, `--report`/`--json-report`,
+  and export to HTML, Markdown, slides, PDF, or `.ipynb`.
+- Tauri 2 desktop app — multi-notebook tabs, file explorer, checkpoints
+  with diff, variable inspector, problems panel, CodeMirror 6 + rust-analyzer
+  LSP diagnostics.
+- `mars kernel serve` (JSONL over stdio/TCP) and `mars mcp serve` — notebook
+  operations for external tools and AI assistants.
+- VS Code, Zed, JetBrains, and Chromium/Firefox extensions — including a
+  browser extension that renders `.mars` notebooks on GitHub.
+
+_Mars Lab_
+
+- 83 algorithms across six task types — classification, regression,
+  semi-supervised learning, clustering, anomaly detection, offline RL.
+- CSV → profiling → column mapping → training → metrics/charts → ONNX
+  export, via both the `mars lab` CLI and the desktop Lab view.
+- SQLite persistence for datasets, jobs, metrics, and artefacts.
+
+_Platform_
+
+- Prebuilt releases on GitHub — CLI binaries and desktop installers for
+  macOS, Linux, and Windows, plus all extensions.
+- CI on every push/PR — format, clippy, workspace tests, 80% coverage gate,
+  desktop checks, landing build+deploy, extension builds, Tauri e2e.
+- Docs site with search, 50+ executed blog notebooks, and this README.
+
+**In progress** — WebSocket/remote kernel transport, real-time
+collaboration, training-depth improvements in Mars Lab (hyperparameter
+sweeps, model versioning, richer charts).
+
+---
+
+## Known limitations
+
+Project Mars is pre-1.0 (`0.0.1`) — expect rough edges and breaking changes
+between releases.
+
+**Execution**
+
+- Rust cells use a replay engine: the accumulated cell history is re-executed
+  to rebuild session state, so notebooks with many cells or heavy dependencies
+  get slower over time. `--changed-only` and `--since <ref>` re-run only what
+  changed; an opt-in Evcxr backend (`experimental-evcxr` feature) keeps a live
+  session but is experimental.
+- Python, R, Julia, and C++ cells require those runtimes installed on the host
+  (`mars notebook doctor` reports what is missing). SQL is in-process SQLite
+  and needs nothing extra.
+- `mars kernel serve --tcp` binds loopback only and has no authentication —
+  remote kernel access is not supported yet (WebSocket transport is planned).
+
+**Mars Lab**
+
+- CSV datasets only; training reports stage-level progress, not per-epoch
+  metrics; some task types still render raw-JSON charts rather than plots.
+
+**Distribution**
+
+- macOS desktop builds are unsigned and not notarized (right-click → Open, or
+  `xattr -dr com.apple.quarantine`). Windows SmartScreen shows a similar
+  first-run warning.
+- Editor and browser extensions install from release assets (`.vsix`, `.zip`,
+  `.xpi`, `.crx`) — store listings are not published yet.
+- Desktop e2e automation covers Linux/Windows only; macOS relies on
+  unit/integration tests.
 
 ---
 

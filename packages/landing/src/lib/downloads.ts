@@ -115,11 +115,12 @@ export const extensionDownloads: DownloadItem[] = [
   },
   {
     platform: 'Zed',
-    description: 'Syntax highlighting, grammar support, and MCP integration',
+    description:
+      'Syntax highlighting and grammar support (source package — Zed builds the extension)',
     links: [
       {
-        label: 'Direct .wasm',
-        href: releaseDownloadUrl('extension-zed-mars.wasm'),
+        label: 'Source package (.tar.gz)',
+        href: releaseDownloadUrl('extension-zed-mars.tar.gz'),
       },
     ],
   },

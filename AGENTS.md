@@ -59,7 +59,6 @@ mars/
 │   ├── desktop/             # Tauri 2 + React desktop app (Notebook + Lab)
 │   └── landing/             # Next.js static site + blog + docs
 ├── extensions/              # VS Code, Zed, JetBrains integrations
-├── examples/                # Sample .mars notebooks per language
 ├── vendor/onnx-protobuf/    # Vendored patch (protobuf 3.7.x compat)
 └── docs/                    # Canonical documentation (numbered chapters)
 ```

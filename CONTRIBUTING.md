@@ -4,11 +4,11 @@ Thank you for contributing to Project Mars. The project is intentionally split b
 
 ## Development setup
 
-Install the latest stable Rust toolchain, Node.js 26.13.1 (pinned in `.nvmrc` and `package.json` `engines`), and pnpm 12.21.0 (pinned via `packageManager`). From the repository root:
+Install the latest stable Rust toolchain, Node.js 26.13.1 (pinned in `.nvmrc` and `package.json` `engines`), and pnpm 12.23.0 (pinned via `packageManager`). From the repository root:
 
 ```bash
 corepack enable
-corepack prepare pnpm@12.21.0 --activate
+corepack prepare pnpm@12.23.0 --activate
 pnpm install
 ```
 

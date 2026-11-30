@@ -82,7 +82,7 @@
     {
       "id": "363846c8-e5ca-44cb-a6f1-61a73c38a2d2",
       "cell_type": "markdown",
-      "source": "## Learning path\n\nThese projects are organised by difficulty:\n\n**Beginner** — Iris Classification, MNIST Digit Recognition, Spam\nClassifier, House Price Prediction, k-NN Digit Classification\n\n**Intermediate** — Sentiment Analysis, Customer Churn Prediction,\nCredit Card Fraud Detection, Movie Recommendation\n\n**Advanced** — Demand Forecasting\n\n## Get started\n\n- [Getting started guide](/docs/getting-started)\n- [Machine learning examples](https://github.com/hieudoanm/mars/tree/main/examples/mars/02-machine-learning)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n\nEach project includes complete code, explanations, and results you can run\ninteractively in Project Mars.",
+      "source": "## Learning path\n\nThese projects are organised by difficulty:\n\n**Beginner** — Iris Classification, MNIST Digit Recognition, Spam\nClassifier, House Price Prediction, k-NN Digit Classification\n\n**Intermediate** — Sentiment Analysis, Customer Churn Prediction,\nCredit Card Fraud Detection, Movie Recommendation\n\n**Advanced** — Demand Forecasting\n\n## Get started\n\n- [Getting started guide](/docs/getting-started)\n- [Machine learning projects series](https://hieudoanm.github.io/mars/blog/machine-learning-projects/)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n\nEach project includes complete code, explanations, and results you can run\ninteractively in Project Mars.",
       "metadata": {}
     },
     {

@@ -238,8 +238,4 @@ should use the desktop application for full functionality.
 
 ## Example Notebook
 
-A Julia introduction example is available at `examples/mars/julia/julia-intro.mars`:
-
-```bash
-mars notebook run examples/mars/julia/julia-intro.mars --report
-```
+A Julia introduction notebook is published as a runnable blog post: [Julia for interactive computing](https://hieudoanm.github.io/mars/blog/language-julia/).
