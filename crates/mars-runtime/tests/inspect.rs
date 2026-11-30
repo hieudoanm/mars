@@ -35,6 +35,13 @@ fn let_bindings_handles_edge_cases() {
 }
 
 #[test]
+fn let_bindings_tolerates_multibyte_characters() {
+    // Regression: byte-wise scanning used to panic slicing inside '—'.
+    let cells = vec!["// a — dash\nlet value = 1;\nlet café = 2;".to_owned()];
+    assert_eq!(let_bindings(&cells), vec!["value", "café"]);
+}
+
+#[test]
 fn renders_type_only_inspect_lines() {
     let program = render_inspect_program(&["let x = 1;".to_owned()], &["x".to_owned()], false);
     assert!(program.contains("std::any::type_name_of_val(&x)"));
