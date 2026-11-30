@@ -1,9 +1,10 @@
 'use client';
 
-import type { FC } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { repositoryUrl } from '../../lib/site';
 import marsLogo from '@/assets/svg/mars-logo.svg';
+import { motion, useReducedMotion } from 'motion/react';
+import Image from 'next/image';
+import type { FC } from 'react';
+import { repositoryUrl } from '../../lib/site';
 
 const sectionShell = 'mx-auto w-full max-w-shell px-6 max-sm-nav:px-4';
 const eyebrow =
@@ -77,16 +78,24 @@ const Hero: FC = () => {
               animate: { opacity: 1, scale: 1, y: 0 },
               transition: { duration: 0.8, delay: 0.12, ease },
             })}>
-        <img
+        <Image
           className='max-sm-nav:h-62 max-sm-nav:w-62 pointer-events-none absolute h-90 w-90 opacity-80'
           src='/icons/mars-orbit.svg'
           alt=''
+          width={360}
+          height={360}
           aria-hidden='true'
         />
         <div className='border-orange/25 max-sm-nav:w-90 absolute h-48 w-132 -rotate-25 rounded-full border' />
         <div className='max-sm-nav:w-75 absolute h-35 w-112 rotate-36 rounded-full border border-slate-400/20' />
         <div className='animate-float drop-shadow-hero max-sm-nav:h-55 max-sm-nav:w-55 relative z-10 h-75 w-75'>
-          <img className='h-full w-full' src={marsLogo.src} alt='Project Mars logo' />
+          <Image
+            className='h-full w-full'
+            src={marsLogo.src}
+            alt='Project Mars logo'
+            width={512}
+            height={512}
+          />
         </div>
         <motion.div
           className='border-line-8 bg-surface-5 shadow-code max-sm-nav:top-6 max-sm-nav:-right-2 max-sm-nav:text-2xs absolute top-18 right-0 z-20 rounded-lg border px-4 py-3.5 font-mono text-xs leading-relaxed'

@@ -131,7 +131,7 @@ const series = [
       'machine-learning-project-customer-churn-prediction',
       'machine-learning-project-credit-card-fraud-detection',
       'machine-learning-project-movie-recommendation',
-      'machine-learning-project-image-classification',
+      'machine-learning-project-knn-digit-classification',
       'machine-learning-project-demand-forecasting',
     ],
   },

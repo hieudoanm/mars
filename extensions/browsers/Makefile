@@ -22,9 +22,10 @@ build: typecheck
 
 package: build
 	mkdir -p $(ARTIFACTS)
-	rm -f $(ARTIFACTS)/extension-browser-mars-v2.zip $(ARTIFACTS)/extension-browser-mars-v3.zip
+	rm -f $(ARTIFACTS)/extension-browser-mars-v2.zip $(ARTIFACTS)/extension-browser-mars-v3.zip $(ARTIFACTS)/extension-browser-mars-v3.crx
 	cd $(V2) && zip -r $(CURDIR)/$(ARTIFACTS)/extension-browser-mars-v2.zip .
 	cd $(V3) && zip -r $(CURDIR)/$(ARTIFACTS)/extension-browser-mars-v3.zip .
+	python3 scripts/make-crx.py $(V3) $(CURDIR)/$(ARTIFACTS)/extension-browser-mars-v3.crx $(CURDIR)/$(BUILD)/crx-key.pem
 	web-ext build --source-dir $(V2) --artifacts-dir $(ARTIFACTS) --filename extension-browser-mars-v2.xpi --overwrite-dest
 	web-ext build --source-dir $(V3) --artifacts-dir $(ARTIFACTS) --filename extension-browser-mars-v3.xpi --overwrite-dest
 

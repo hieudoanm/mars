@@ -177,11 +177,11 @@ GitHub the way Jupyter notebooks get a preview:
   language, execution count, source, and stored outputs (text, images, HTML,
   errors)
 - Ships as **MV3** (`dist/v3`, Chrome/Edge/Firefox ≥ 109) and **MV2**
-  (`dist/v2`, legacy browsers) builds; packaged as `.zip` and `.xpi`
+  (`dist/v2`, legacy browsers) builds; packaged as `.zip`, `.xpi`, and a self-signed `.crx` (MV3)
 
 ### Installation
 
-From a release (`extension-browser-mars-v3.zip` / `-v2.zip` / `-v3.xpi`):
+From a release (`extension-browser-mars-v3.zip` / `-v3.crx` / `-v2.zip` / `-v3.xpi`):
 
 ```bash
 ./scripts/install.sh --browser --release   # downloads and unpacks the MV3 zip

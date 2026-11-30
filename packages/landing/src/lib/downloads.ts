@@ -111,10 +111,6 @@ export const extensionDownloads: DownloadItem[] = [
         label: 'Direct .vsix',
         href: releaseDownloadUrl('extension-vscode-mars.vsix'),
       },
-      {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/vscode`,
-      },
     ],
   },
   {
@@ -125,42 +121,41 @@ export const extensionDownloads: DownloadItem[] = [
         label: 'Direct .wasm',
         href: releaseDownloadUrl('extension-zed-mars.wasm'),
       },
-      {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/zed`,
-      },
     ],
   },
   {
     platform: 'JetBrains',
     description: 'File type, cell execution, and kernel tool window',
+    links: [{ label: 'Plugin zip', href: releasePageUrl }],
+  },
+];
+
+export const browserExtensionDownloads: DownloadItem[] = [
+  {
+    platform: 'Chromium',
+    description: 'Chrome, Edge, Brave and other Chromium browsers — Manifest V3',
     links: [
-      { label: 'Plugin zip', href: releasePageUrl },
       {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/jetbrains`,
+        label: 'Chrome (.crx)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.crx'),
+      },
+      {
+        label: 'Zip (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.zip'),
       },
     ],
   },
   {
-    platform: 'Browser',
-    description: 'Preview .mars notebooks on GitHub as readable markdown',
+    platform: 'Firefox',
+    description: 'Mozilla Firefox (Gecko) — MV3 recommended, MV2 for legacy',
     links: [
-      {
-        label: 'Chrome/Edge/Firefox (.zip)',
-        href: releaseDownloadUrl('extension-browser-mars-v3.zip'),
-      },
-      {
-        label: 'Legacy MV2 (.zip)',
-        href: releaseDownloadUrl('extension-browser-mars-v2.zip'),
-      },
       {
         label: 'Firefox (.xpi)',
         href: releaseDownloadUrl('extension-browser-mars-v3.xpi'),
       },
       {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/browsers`,
+        label: 'MV2 (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v2.zip'),
       },
     ],
   },

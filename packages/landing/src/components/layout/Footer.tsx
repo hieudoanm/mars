@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import marsLogo from '@/assets/svg/mars-logo.svg';
 
 const sectionShell = 'mx-auto w-full max-w-shell px-6 max-sm-nav:px-4';
@@ -16,7 +17,7 @@ const Footer: FC<FooterProps> = ({
       <Link
         className='text-lg-plus font-bold-plus tracking-brand text-ink-3 inline-flex items-center gap-2.5'
         href='/'>
-        <img className='h-6 w-6 rounded-lg' src={marsLogo.src} alt='' />
+        <Image className='h-6 w-6 rounded-lg' src={marsLogo.src} alt='' width={512} height={512} />
         <span>Project Mars</span>
       </Link>
       <span>Explore ideas. Execute code. Discover possibilities.</span>

@@ -15,10 +15,7 @@ type BlogLayoutProps = Readonly<{ children: ReactNode }>;
 const BlogLayout: FC<BlogLayoutProps> = ({ children }) => {
   return (
     <div className='flex min-h-screen flex-col'>
-      <Navbar
-        className='max-w-header max-sm-nav:px-4 max-sm-nav:py-5 relative z-20 mx-auto flex w-full items-center justify-between px-6 py-7'
-        showHome
-      />
+      <Navbar className='max-w-header max-sm-nav:px-4 max-sm-nav:py-5 bg-bg/90 sticky top-0 z-20 mx-auto flex w-full items-center justify-between px-6 py-7 backdrop-blur-md' />
 
       <main className={`${sectionShell} max-lg-nav:py-8 max-lg-nav:pb-18 flex-1 py-14 pb-22`}>
         <div className='border-line bg-panel/80 rounded-2.5xl max-lg-nav:px-5.5 max-lg-nav:py-7 min-w-0 border px-12 py-10'>

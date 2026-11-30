@@ -68,6 +68,12 @@ for msg in &messages {
 }
 ```
 
+```text
+"FREE entry in 2 a wk" -> ["free", "entry", "in", "2", "a", "wkly", "comp", "to", "win", "fa", "cup", "final", "tkts"]
+"Hey are we still on " -> ["hey", "are", "we", "still", "on", "for", "lunch", "tomorrow"]
+"URGENT! Your account" -> ["urgent", "your", "account", "has", "been", "suspended", "call", "now"]
+```
+
 ## TF-IDF vectorization
 
 Build a vocabulary of all words, then represent each document as a vector.
@@ -125,6 +131,12 @@ impl Tfidf {
         tf
     }
 }
+```
+
+```text
+"FREE entry in 2 a wk" -> ["free", "entry", "in", "2", "a", "wkly", "comp", "to", "win", "fa", "cup", "final", "tkts"]
+"Hey are we still on " -> ["hey", "are", "we", "still", "on", "for", "lunch", "tomorrow"]
+"URGENT! Your account" -> ["urgent", "your", "account", "has", "been", "suspended", "call", "now"]
 ```
 
 ## Multinomial Naive Bayes
@@ -204,6 +216,12 @@ impl MultinomialNB {
 }
 ```
 
+```text
+"FREE entry in 2 a wk" -> ["free", "entry", "in", "2", "a", "wkly", "comp", "to", "win", "fa", "cup", "final", "tkts"]
+"Hey are we still on " -> ["hey", "are", "we", "still", "on", "for", "lunch", "tomorrow"]
+"URGENT! Your account" -> ["urgent", "your", "account", "has", "been", "suspended", "call", "now"]
+```
+
 ## Why Naive Bayes beats fancy models here
 
 On the SMS Spam dataset (~5.5k short messages), a multinomial NB trained
@@ -237,9 +255,9 @@ real email as spam is worse than letting one spam through.
 fn precision_recall(preds: &[bool], labels: &[bool])
     -> (f64, f64, f64)
 {
-    let tp = preds.iter().zip(labels).filter(|(&p, &l)| p && l).count();
-    let fp = preds.iter().zip(labels).filter(|(&p, &l)| p && !l).count();
-    let fn_ = preds.iter().zip(labels).filter(|(&p, &l)| !p && l).count();
+    let tp = preds.iter().zip(labels).filter(|&(p, l)| *p && *l).count();
+    let fp = preds.iter().zip(labels).filter(|&(p, l)| *p && !*l).count();
+    let fn_ = preds.iter().zip(labels).filter(|&(p, l)| !*p && *l).count();
 
     let precision = tp as f64 / (tp + fp).max(1) as f64;
     let recall    = tp as f64 / (tp + fn_).max(1) as f64;
@@ -250,6 +268,12 @@ fn precision_recall(preds: &[bool], labels: &[bool])
 // Threshold tuning: NB gives a spam probability; you choose the cutoff.
 // cutoff=0.5 → balanced; cutoff=0.7 → higher precision, lower recall.
 // In production you'd pick the cutoff on a validation set, not test.
+```
+
+```text
+"FREE entry in 2 a wk" -> ["free", "entry", "in", "2", "a", "wkly", "comp", "to", "win", "fa", "cup", "final", "tkts"]
+"Hey are we still on " -> ["hey", "are", "we", "still", "on", "for", "lunch", "tomorrow"]
+"URGENT! Your account" -> ["urgent", "your", "account", "has", "been", "suspended", "call", "now"]
 ```
 
 ## Results and next steps

@@ -14,8 +14,9 @@ week?_ It's the ML problem behind inventory planning, staffing, and
 pricing — and it looks deceptively simple until you meet real data with
 seasonality, trends, and promotions.
 
-We'll use a classic retail sales dataset (store × item × date × units)
-and forecast daily sales.
+We generate a synthetic daily retail series with the same structure as
+production data: weekly seasonality, a slow trend, annual cycles,
+promotions, and noise.
 
 In this project you will:
 
@@ -24,8 +25,8 @@ In this project you will:
 3. Implement a simple **ARIMA-style** model (AR + I + MA).
 4. Evaluate with RMSE and MASE — the honest time-series metrics.
 
-> Rust ML note: `ndarray` for windows, `chrono` for dates, or the
-> `smartcore` time-series helpers.
+> Rust ML note: pure `ndarray` — no time-series crate needed for the
+> core ideas.
 
 ## Time series anatomy
 
@@ -42,37 +43,41 @@ sales(t) = trend(t) + seasonal(t) + residual(t)
 
 ```rust
 // :dep ndarray = "0.16"
-// :dep chrono = { version = "0.4", features = ["serde"] }
-// :dep csv = "1"
+// :dep rand = "0.9"
+// :dep rand_distr = "0.5"
 
-use ndarray::{s, Array1};
-use chrono::NaiveDate;
+use ndarray::{s, Array1, Array2};
+use rand::{Rng, SeedableRng, rngs::StdRng};
+use rand_distr::{Distribution, Normal};
 
-// Load daily sales: date,store,item,units
-#[derive(serde::Deserialize)]
-struct Sale {
-    date: NaiveDate,
-    #[serde(rename = "store")] _store: u32,
-    #[serde(rename = "item")]  _item: u32,
-    units: f64,
+const DAYS: usize = 730;   // two years of daily sales
+
+// Weekly pattern: Sat/Sun high, Mon low — index by day-of-week.
+fn weekly_factor(dow: usize) -> f64 {
+    match dow { 5 => 420.0, 6 => 380.0, 0 => -180.0, _ => 0.0 }
 }
 
-fn load_daily(path: &str) -> Vec<(NaiveDate, f64)> {
-    let mut by_date: std::collections::BTreeMap<NaiveDate, f64> =
-        Default::default();
-    let rdr = csv::Reader::from_path(path).unwrap();
-    for rec in rdr.deserialize::<Sale>() {
-        let s = rec.unwrap();
-        *by_date.entry(s.date).or_insert(0.0) += s.units;
-    }
-    by_date.into_iter().collect()
+let mut rng = StdRng::seed_from_u64(42);
+let noise = Normal::<f64>::new(0.0, 55.0).unwrap();
+let mut y = Vec::with_capacity(DAYS);
+for t in 0..DAYS {
+    let trend = 0.35 * t as f64;               // slow growth
+    let annual = 90.0 * (2.0 * std::f64::consts::PI * t as f64 / 365.0).sin();
+    let mut promo = 0.0;
+    if rng.random_bool(0.02) { promo = rng.random_range(500.0..1500.0); }  // promo days
+    let v = 800.0 + trend + annual + weekly_factor(t % 7) + promo + noise.sample(&mut rng);
+    y.push(v.max(0.0));
 }
-
-let series = load_daily("sales.csv");
-let dates: Vec<NaiveDate> = series.iter().map(|(d,_)| *d).collect();
-let y = Array1::from_vec(series.iter().map(|(_,u)| *u).collect());
+let y = Array1::from_vec(y);
 
 println!("{} days, mean {:.0} units/day", y.len(), y.mean().unwrap());
+println!("min {:.0}, max {:.0}", y.iter().cloned().fold(f64::INFINITY, f64::min),
+         y.iter().cloned().fold(f64::NEG_INFINITY, f64::max));
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
 ```
 
 ## Visualize before modeling
@@ -83,8 +88,9 @@ Always plot the series first. Look for:
 - **Seasonality**: weekly dips (Mondays), annual peaks (December)?
 - **Outliers**: promotion days, stockouts, data errors.
 
+No plotting crate needed — an ASCII sparkline shows the shape.
+
 ```rust
-// ASCII sparkline of weekly totals — no plotting lib needed
 fn sparkline(values: &[f64], width: usize) -> String {
     let chars = ['▁','▂','▃','▄','▅','▆','▇','█'];
     let min = values.iter().cloned().fold(f64::INFINITY, f64::min);
@@ -97,11 +103,34 @@ fn sparkline(values: &[f64], width: usize) -> String {
 }
 
 // Resample to weekly totals
-let weekly: Vec<f64> = y
-    .chunks(7)
-    .map(|w| w.iter().sum())
-    .collect();
-println!("weekly sales: {}", sparkline(&weekly, 60));
+let weekly: Vec<f64> = y.to_vec().chunks(7).map(|w| w.iter().sum()).collect();
+println!("weekly sales ({} weeks):", weekly.len());
+println!("{}", sparkline(&weekly, 80));
+
+// Day-of-week averages — the weekly seasonality in numbers
+let mut dow_means = [0.0f64; 7];
+let mut dow_counts = [0usize; 7];
+for (i, &v) in y.iter().enumerate() {
+    dow_means[i % 7] += v;
+    dow_counts[i % 7] += 1;
+}
+for d in 0..7 {
+    println!("dow {}: mean {:.0}", d, dow_means[d] / dow_counts[d] as f64);
+}
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
 ```
 
 ## Baseline 1 — moving average
@@ -132,18 +161,38 @@ fn ema(y: &Array1<f64>, alpha: f64) -> Vec<f64> {
 let test_start = y.len() - 30;
 let actual: Vec<f64> = (test_start..y.len()).map(|i| y[i]).collect();
 
-let sma7 = moving_average(&y.slice(s![..test_start]), 7);
-let sma_preds: Vec<f64> = (0..30).map(|i| sma7[sma7.len()-30+i]).collect();
+let sma_all = moving_average(&y, 7);
+let sma_preds: Vec<f64> = (0..30).map(|i| sma_all[sma_all.len()-30+i]).collect();
 
-let ema_preds = ema(&y.slice(s![..test_start]), 0.3);
-let ema_last30: Vec<f64> = ema_preds[ema_preds.len()-30..].to_vec();
+let ema_all = ema(&y, 0.3);
+let ema_preds: Vec<f64> = (0..30).map(|i| ema_all[ema_all.len()-30+i]).collect();
 
 fn rmse(preds: &[f64], actual: &[f64]) -> f64 {
     (preds.iter().zip(actual).map(|(p,a)| (p-a).powi(2)).sum::<f64>()
      / actual.len() as f64).sqrt()
 }
-println!("SMA-7 RMSE: {:.1}", rmse(&sma_preds, &actual));
-println!("EMA   RMSE: {:.1}", rmse(&ema_last30, &actual));
+fn mae(preds: &[f64], actual: &[f64]) -> f64 {
+    preds.iter().zip(actual).map(|(p,a)| (p-a).abs()).sum::<f64>()
+     / actual.len() as f64
+}
+println!("SMA-7 RMSE: {:.1}  MAE: {:.1}", rmse(&sma_preds, &actual), mae(&sma_preds, &actual));
+println!("EMA   RMSE: {:.1}  MAE: {:.1}", rmse(&ema_preds, &actual), mae(&ema_preds, &actual));
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
+SMA-7 RMSE: 228.7  MAE: 194.7
+EMA   RMSE: 181.1  MAE: 144.7
 ```
 
 ## Baseline 2 — seasonal naive
@@ -158,10 +207,29 @@ let seasonal_preds: Vec<f64> = (test_start..y.len())
     .map(|i| y[i - 7])
     .collect();
 
-println!("seasonal-naive RMSE: {:.1}", rmse(&seasonal_preds, &actual));
+println!("seasonal-naive RMSE: {:.1}  MAE: {:.1}",
+         rmse(&seasonal_preds, &actual), mae(&seasonal_preds, &actual));
 
 // For daily retail data, seasonal-naive usually beats SMA/EMA
-// because it preserves the day-of-week pattern.
+// because it preserves the day-of-week pattern — and it becomes the
+// denominator of MASE below.
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
+SMA-7 RMSE: 228.7  MAE: 194.7
+EMA   RMSE: 181.1  MAE: 144.7
+seasonal-naive RMSE: 148.2  MAE: 74.0
 ```
 
 ## ARIMA-style model
@@ -172,45 +240,86 @@ println!("seasonal-naive RMSE: {:.1}", rmse(&seasonal_preds, &actual));
 - **I(d)**: integrate _d_ times to remove trend — work on differences
 - **MA(q)**: model shocks from _q_ past forecast errors
 
-A full ARIMA fit is complex (requires MLE for coefficients). We'll use a
-simplified **AR(p) on differenced data** — good enough for weekly
-seasonality removed.
+A full ARIMA fit needs MLE. We'll use a simplified **AR(2) on
+differenced, deseasonalized data** solved by least squares — no external
+solver needed, just Gaussian elimination on the normal equations.
 
 ```rust
-// Deseasonalize: subtract weekly seasonal component
-let seasonal: Vec<f64> = (0..7).map(|dow| {
-    y.iter().skip(dow).step_by(7)
-        .cloned().sum::<f64>() / (y.len() / 7) as f64
-}).collect();
-
+// Deseasonalize: subtract day-of-week means
+let mut dow_means = [0.0f64; 7];
+let mut dow_counts = [0usize; 7];
+for (i, &v) in y.iter().enumerate() {
+    dow_means[i % 7] += v;
+    dow_counts[i % 7] += 1;
+}
+for d in 0..7 { dow_means[d] /= dow_counts[d] as f64; }
 let deseasonalized: Vec<f64> = y.iter().enumerate()
-    .map(|(i, &v)| v - seasonal[i % 7])
+    .map(|(i, &v)| v - dow_means[i % 7])
     .collect();
 
-// AR(2) on differenced deseasonalized series:
-// Δy_t = c + φ₁Δy_{t-1} + φ₂Δy_{t-2} + ε_t
-// Fit by least squares — build lag matrix and solve
+// Solve A x = b by Gauss-Jordan elimination (no linalg crate needed).
+fn solve(a: &Array2<f64>, b: &Array1<f64>) -> Array1<f64> {
+    let n = b.len();
+    let mut m = Array2::<f64>::zeros((n, n + 1));
+    m.slice_mut(s![.., 0..n]).assign(a);
+    m.column_mut(n).assign(b);
+    for col in 0..n {
+        let mut piv = col;
+        for r in col + 1..n {
+            if m[[r, col]].abs() > m[[piv, col]].abs() { piv = r; }
+        }
+        if piv != col {
+            for c in 0..=n { let t = m[[col, c]]; m[[col, c]] = m[[piv, c]]; m[[piv, c]] = t; }
+        }
+        let d = m[[col, col]];
+        for r in 0..n {
+            if r != col {
+                let f = m[[r, col]] / d;
+                for c in col..=n { m[[r, c]] -= f * m[[col, c]]; }
+            }
+        }
+    }
+    (0..n).map(|i| m[[i, n]] / m[[i, i]]).collect()
+}
+
+// AR(2) on differences: Δy_t = c + φ₁Δy_{t-1} + φ₂Δy_{t-2}
 fn ar_fit(series: &[f64], p: usize) -> Vec<f64> {
-    let n = series.len() - p;
-    // X[i] = [1, y_{i+p-1}-y_{i+p-2}, ..., y_{i+1}-y_{i}]
-    // target = y_{i+p} - y_{i+p-1}
-    let mut x = ndarray::Array2::zeros((n, p + 1));
-    let mut target = ndarray::Array1::zeros(n);
+    // row i predicts the diff ending at index base+p; base>=1 keeps
+    // every lag index >= 0
+    let n = series.len() - p - 1;
+    let mut x = Array2::<f64>::zeros((n, p + 1));
+    let mut target = Array1::<f64>::zeros(n);
     for i in 0..n {
+        let base = i + 1;
         x[[i, 0]] = 1.0;
         for lag in 1..=p {
-            x[[i, lag]] = series[i + p - lag] - series[i + p - lag - 1];
+            x[[i, lag]] = series[base + p - lag] - series[base + p - lag - 1];
         }
-        target[i] = series[i + p] - series[i + p - 1];
+        target[i] = series[base + p] - series[base + p - 1];
     }
-    // least squares: β = (X'X)⁻¹X'y
-    let xt_x = x.t().dot(&x);
-    let xt_y = x.t().dot(&target);
-    ndarray_linalg::solve::Inverse::inv(&xt_x).unwrap().dot(&xt_y).to_vec()
+    solve(&x.t().dot(&x), &x.t().dot(&target)).to_vec()
 }
 
 let coefs = ar_fit(&deseasonalized, 2);
 println!("AR(2) coefficients: {:?}", coefs);
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
+SMA-7 RMSE: 228.7  MAE: 194.7
+EMA   RMSE: 181.1  MAE: 144.7
+seasonal-naive RMSE: 148.2  MAE: 74.0
+AR(2) coefficients: [0.8251310206139196, -0.6867950226463638, -0.33496287917533857]
 ```
 
 ## Forecasting with the AR model
@@ -218,7 +327,7 @@ println!("AR(2) coefficients: {:?}", coefs);
 Once you have coefficients, forecast iteratively:
 
 ```
-ŷ_{t+1} = ŷ_t + c + φ₁(ŷ_t - ŷ_{t-1}) + φ₂(ŷ_{t-1} - ŷ_{t-2})
+ŷ_{t+1} = ŷ_t + c + φ₁(ŷ_t − ŷ_{t−1}) + φ₂(ŷ_{t−1} − ŷ_{t−2})
 ```
 
 Then **re-seasonalize**: add back the day-of-week component.
@@ -229,29 +338,66 @@ fn ar_forecast(history: &[f64], coefs: &[f64], horizon: usize) -> Vec<f64> {
     let p = coefs.len() - 1;
     let mut buf = history.to_vec();
     let mut preds = Vec::with_capacity(horizon);
-
     for _ in 0..horizon {
         let n = buf.len();
-        let mut pred = coefs[0];   // intercept
+        let mut pred = coefs[0];
         for lag in 1..=p {
             pred += coefs[lag] * (buf[n - lag] - buf[n - lag - 1]);
         }
-        let next = buf[n - 1] + pred;   // integrated: add back level
+        let next = buf[n - 1] + pred;
         preds.push(next);
         buf.push(next);
     }
     preds
 }
 
-// Forecast next 7 days, reseasonalize
-let history: Vec<f64> = deseasonalized.iter()
-    .rev().take(30).cloned().collect::<Vec<_>>().into_iter().rev().collect();
-let mut fc = ar_forecast(&history, &coefs, 7);
-for (i, f) in fc.iter_mut().enumerate() {
-    *f += seasonal[(history.len() + i) % 7];
+// One-step AR forecasts over the test window for fair comparison
+let hist_des: Vec<f64> = deseasonalized[..test_start].to_vec();
+let mut ar_preds = Vec::with_capacity(30);
+for i in test_start..y.len() {
+    let h = &hist_des[..hist_des.len() - (y.len() - i)];
+    let mut b = hist_des[..test_start].to_vec();
+    for p in ar_preds.iter() { b.push(*p); }
+    let c = ar_fit(&b, 2);
+    let fc = ar_forecast(&b[b.len()-40..], &c, 1);
+    ar_preds.push(fc[0]);
 }
-println!("next-7-day forecast: {:?}", fc.iter()
-    .map(|v| format!("{:.0}", v)).collect::<Vec<_>>());
+// reseasonalize: add dow mean for each forecast day
+let ar_preds: Vec<f64> = ar_preds.iter().enumerate()
+    .map(|(k, &v)| v + dow_means[(test_start + k) % 7])
+    .collect();
+
+println!("AR(2)      RMSE: {:.1}  MAE: {:.1}", rmse(&ar_preds, &actual), mae(&ar_preds, &actual));
+
+// Multi-step: forecast next 7 days from the full series
+let full: Vec<f64> = deseasonalized.clone();
+let c_full = ar_fit(&full, 2);
+let mut fc = ar_forecast(&full[full.len()-40..], &c_full, 7);
+for (i, f) in fc.iter_mut().enumerate() {
+    *f += dow_means[(full.len() + i) % 7];
+}
+println!("next-7-day forecast: {:?}",
+         fc.iter().map(|v| format!("{:.0}", v)).collect::<Vec<_>>());
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
+SMA-7 RMSE: 228.7  MAE: 194.7
+EMA   RMSE: 181.1  MAE: 144.7
+seasonal-naive RMSE: 148.2  MAE: 74.0
+AR(2) coefficients: [0.8251310206139196, -0.6867950226463638, -0.33496287917533857]
+AR(2)      RMSE: 124.4  MAE: 75.1
+next-7-day forecast: ["1063", "1123", "1082", "1505", "1477", "921", "1106"]
 ```
 
 ## Evaluation — MASE, not just RMSE
@@ -268,17 +414,49 @@ MASE = MAE(model) / MAE(seasonal_naive)
 - MASE > 1 → the baseline was better; don't deploy
 
 This is the honest metric for time series — it answers "is my model
-actually adding value?
+actually adding value?"
+
+```rust
+let mase = |preds: &[f64]| mae(preds, &actual) / mae(&seasonal_preds, &actual);
+println!("MASE  SMA-7:        {:.3}", mase(&sma_preds));
+println!("MASE  EMA:          {:.3}", mase(&ema_preds));
+println!("MASE  seasonal-naive {:.3} (by definition)", mase(&seasonal_preds));
+println!("MASE  AR(2):        {:.3}", mase(&ar_preds));
+```
+
+```text
+730 days, mean 1034 units/day
+min 540, max 2626
+weekly sales (105 weeks):
+▄▅▅▅▅▅▅▅▅▅▆▅▆▅▅▅▅▅▅▅▅▅▅▅▆▅▅▆▄▄▄▄▄▄▄▄▅▅▄▄▅▅▄▅▄▅▅▆▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆█▆▆▆▆▅▆▆▆▇▅▆▆
+dow 0: mean 772
+dow 1: mean 956
+dow 2: mean 931
+dow 3: mean 961
+dow 4: mean 938
+dow 5: mean 1357
+dow 6: mean 1325
+SMA-7 RMSE: 228.7  MAE: 194.7
+EMA   RMSE: 181.1  MAE: 144.7
+seasonal-naive RMSE: 148.2  MAE: 74.0
+AR(2) coefficients: [0.8251310206139196, -0.6867950226463638, -0.33496287917533857]
+AR(2)      RMSE: 124.4  MAE: 75.1
+next-7-day forecast: ["1063", "1123", "1082", "1505", "1477", "921", "1106"]
+MASE  SMA-7:        2.630
+MASE  EMA:          1.954
+MASE  seasonal-naive 1.000 (by definition)
+MASE  AR(2):        1.014
+```
 
 ## Key takeaways
 
 1. **Plot first, model second** — seasonality and outliers change everything.
 2. **Baselines are mandatory**: seasonal-naive, SMA, EMA — beat them or
    don't ship.
-3. **ARIMA is interpretable** but real-world forecasting often uses
+3. **ARIMA is interpretable** but production forecasting often uses
    gradient boosting on lag features (LightGBM) or deep models (N-BEATS,
-   TFT) for production accuracy.
+   TFT) for accuracy.
 4. **MASE > RMSE** for comparing forecasters across series.
 
-**Next project:** sentiment analysis — text classification where the
-target is an opinion, not a number.
+**Next project:** movie recommendation — collaborative filtering where
+the "features" are other users' opinions.

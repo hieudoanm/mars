@@ -3,8 +3,10 @@ import type { NextPage } from 'next';
 import type { Metadata } from 'next';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
+import { DownloadMenu } from '@/components/downloads/DownloadMenu';
 import { repositoryUrl, siteUrl } from '@/lib/site';
 import {
+  browserExtensionDownloads,
   cliDownloads,
   desktopDownloads,
   extensionDownloads,
@@ -17,7 +19,8 @@ import {
   PiCode,
   PiTerminal,
   PiToolbox,
-  PiGlobe,
+  PiBrowser,
+  PiFire,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
@@ -54,7 +57,11 @@ const extensionIcons: Record<string, FC> = {
   'VS Code': PiCode,
   Zed: PiTerminal,
   JetBrains: PiToolbox,
-  Browser: PiGlobe,
+};
+
+const browserExtensionIcons: Record<string, FC> = {
+  Chromium: PiBrowser,
+  Firefox: PiFire,
 };
 
 const cliIcons: Record<string, FC> = {
@@ -63,24 +70,37 @@ const cliIcons: Record<string, FC> = {
   'Windows x64': PiWindowsLogo,
 };
 
-function DownloadCard({ item, icon }: { item: DownloadItem; icon: FC }) {
+function DownloadCard({
+  item,
+  icon,
+  collapsibleLinks = false,
+}: {
+  item: DownloadItem;
+  icon: FC;
+  collapsibleLinks?: boolean;
+}) {
   const Icon = icon;
+  const collapsible = collapsibleLinks && item.links.length > 1;
   return (
     <article className='border-line-2 bg-feature-card rounded-xl border p-7'>
       <div className='mb-6 text-3xl'>
         <Icon />
       </div>
       <h3 className='tracking-tight-plus mb-2 text-xl'>{item.platform}</h3>
-      <p className='text-sm-plus text-muted-2 mb-6'>{item.description}</p>
+      <p className='text-sm-plus text-muted-2 mb-6 truncate'>{item.description}</p>
       <div className='flex flex-col gap-2'>
-        {item.links.map((link) => (
-          <a
-            key={link.label}
-            className='border-orange bg-orange text-sm-plus font-bold-plus text-ink-4 shadow-btn-orange inline-flex items-center gap-3.5 rounded-lg border px-4.5 py-3.5 transition-transform duration-200 hover:-translate-y-0.5'
-            href={link.href}>
-            {link.label} <span aria-hidden='true'>↗</span>
-          </a>
-        ))}
+        {collapsible ? (
+          <DownloadMenu links={item.links} />
+        ) : (
+          item.links.map((link) => (
+            <a
+              key={link.label}
+              className='border-orange bg-orange text-sm-plus font-bold-plus text-ink-4 shadow-btn-orange inline-flex items-center gap-3.5 rounded-lg border px-4.5 py-3.5 transition-transform duration-200 hover:-translate-y-0.5'
+              href={link.href}>
+              {link.label} <span aria-hidden='true'>↗</span>
+            </a>
+          ))
+        )}
       </div>
     </article>
   );
@@ -90,17 +110,24 @@ function DownloadGrid({
   title,
   items,
   icons,
+  collapsibleLinks = false,
 }: {
   title: string;
   items: DownloadItem[];
   icons: Record<string, FC>;
+  collapsibleLinks?: boolean;
 }) {
   return (
     <div className='mb-12'>
       <h2 className='font-semibold-plus tracking-tight-plus mb-6 text-xl'>{title}</h2>
       <div className='max-md-nav:grid-cols-1 grid grid-cols-3 gap-4'>
         {items.map((item) => (
-          <DownloadCard key={item.platform} item={item} icon={icons[item.platform]!} />
+          <DownloadCard
+            key={item.platform}
+            item={item}
+            icon={icons[item.platform]!}
+            collapsibleLinks={collapsibleLinks}
+          />
         ))}
       </div>
     </div>
@@ -133,10 +160,7 @@ const DownloadsPage: FC & NextPage = () => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Navbar
-        className='max-w-shell max-sm-nav:px-4 mx-auto flex w-full items-center justify-between px-6 py-7'
-        showHome
-      />
+      <Navbar className='bg-bg/90 max-w-shell max-sm-nav:px-4 sticky top-0 z-20 mx-auto flex w-full items-center justify-between px-6 py-7 backdrop-blur-md' />
 
       <main>
         <section className={`${sectionShell} max-sm-nav:py-15 py-20`}>
@@ -153,7 +177,12 @@ const DownloadsPage: FC & NextPage = () => {
             </p>
           </div>
 
-          <DownloadGrid title='Desktop Application' items={desktopDownloads} icons={desktopIcons} />
+          <DownloadGrid
+            title='Desktop Application'
+            items={desktopDownloads}
+            icons={desktopIcons}
+            collapsibleLinks
+          />
 
           <div className='border-line-2 bg-panel-3 mb-12 rounded-xl border p-7'>
             <h2 className='mb-2 text-lg'>macOS: unsigned app workaround</h2>
@@ -167,12 +196,19 @@ const DownloadsPage: FC & NextPage = () => {
             </code>
           </div>
 
-          <DownloadGrid title='CLI' items={cliDownloads} icons={cliIcons} />
+          <DownloadGrid title='CLI' items={cliDownloads} icons={cliIcons} collapsibleLinks />
 
           <DownloadGrid
             title='Editor Extensions'
             items={extensionDownloads}
             icons={extensionIcons}
+          />
+
+          <DownloadGrid
+            title='Browser Extensions'
+            items={browserExtensionDownloads}
+            icons={browserExtensionIcons}
+            collapsibleLinks
           />
 
           <div className='border-line-2 bg-panel-3 mt-12 rounded-xl border p-7'>

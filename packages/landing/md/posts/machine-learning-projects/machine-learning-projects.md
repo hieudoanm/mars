@@ -26,7 +26,7 @@ algorithms — all in Rust, inside `.mars` notebooks.
 | 6   | [Customer Churn Prediction](/blog/machine-learning-project-customer-churn-prediction)     | Classification      | Intermediate | Imbalanced data, ensembles, business metrics          |
 | 7   | [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fraud-detection) | Anomaly Detection   | Intermediate | Imbalanced learning, precision-recall, fraud          |
 | 8   | [Movie Recommendation](/blog/machine-learning-project-movie-recommendation)               | Recommender Systems | Intermediate | Collaborative filtering, matrix factorization         |
-| 9   | [Image Classification](/blog/machine-learning-project-image-classification)               | Computer Vision     | Intermediate | CNNs, transfer learning, augmentation                 |
+| 9   | [k-NN Digit Classification](/blog/machine-learning-project-knn-digit-classification)      | Computer Vision     | Intermediate | CNNs, transfer learning, augmentation                 |
 | 10  | [Demand Forecasting](/blog/machine-learning-project-demand-forecasting)                   | Time Series         | Advanced     | Time series analysis, forecasting, seasonality        |
 
 ## How to use this series
@@ -100,13 +100,13 @@ Build a movie recommendation system using collaborative filtering and matrix fac
 
 See [Movie Recommendation](/blog/machine-learning-project-movie-recommendation) for the full tutorial.
 
-## 9. Image Classification
+## 9. k-NN Digit Classification
 
-Classify images into categories using convolutional neural networks and transfer learning.
+Classify handwritten digits with k-nearest neighbors — no training, just distance.
 
-**Skills learned:** CNNs, transfer learning, image augmentation
+**Skills learned:** distance metrics, instance-based learning, MNIST
 
-See [Image Classification](/blog/machine-learning-project-image-classification) for the full tutorial.
+See [k-NN Digit Classification](/blog/machine-learning-project-knn-digit-classification) for the full tutorial.
 
 ## 10. Demand Forecasting
 
@@ -121,10 +121,10 @@ See [Demand Forecasting](/blog/machine-learning-project-demand-forecasting) for 
 These projects are organised by difficulty:
 
 **Beginner** — Iris Classification, MNIST Digit Recognition, Spam
-Classifier, House Price Prediction
+Classifier, House Price Prediction, k-NN Digit Classification
 
 **Intermediate** — Sentiment Analysis, Customer Churn Prediction,
-Credit Card Fraud Detection, Movie Recommendation, Image Classification
+Credit Card Fraud Detection, Movie Recommendation
 
 **Advanced** — Demand Forecasting
 
