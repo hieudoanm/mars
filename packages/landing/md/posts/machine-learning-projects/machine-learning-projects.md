@@ -9,22 +9,32 @@ tags: ['machine-learning', 'projects', 'beginner', 'tutorial', 'mars']
 
 # 10 Machine Learning Projects Every Beginner Should Know
 
-Machine learning projects are the best way to learn by doing. These 10 projects cover fundamental concepts from classification to recommendation systems, providing practical experience with real-world datasets and algorithms.
+Machine learning projects are the best way to learn by doing. These 10
+projects cover fundamental concepts from classification to recommendation
+systems, providing practical experience with real-world datasets and
+algorithms — all in Rust, inside `.mars` notebooks.
 
-## Project Overview
+## Project overview
 
-| #   | Project                     | Category               | Difficulty   | Key Concepts                                                       |
-| --- | --------------------------- | ---------------------- | ------------ | ------------------------------------------------------------------ |
-| 1   | Iris Classification         | Classification         | Beginner     | Supervised learning, feature scaling, model evaluation             |
-| 2   | MNIST Digit Recognition     | Computer Vision        | Beginner     | Neural networks, image preprocessing, CNNs                         |
-| 3   | Spam Classifier             | NLP                    | Beginner     | Text preprocessing, bag-of-words, logistic regression              |
-| 4   | Sentiment Analysis          | NLP                    | Intermediate | Text classification, sentiment scoring, NLP pipelines              |
-| 5   | House Price Prediction      | Regression             | Beginner     | Linear regression, feature engineering, model validation           |
-| 6   | Customer Churn Prediction   | Classification         | Intermediate | Imbalanced datasets, ensemble methods, business metrics            |
-| 7   | Credit Card Fraud Detection | Anomaly Detection      | Intermediate | Imbalanced learning, precision-recall trade-offs, fraud detection  |
-| 8   | Movie Recommendation        | Recommendation Systems | Intermediate | Collaborative filtering, matrix factorization, recommender systems |
-| 9   | Image Classification        | Computer Vision        | Intermediate | CNNs, transfer learning, image augmentation                        |
-| 10  | Demand Forecasting          | Time Series            | Advanced     | Time series analysis, forecasting, seasonal patterns               |
+| #   | Project                                                                                   | Category            | Difficulty   | Key concepts                                          |
+| --- | ----------------------------------------------------------------------------------------- | ------------------- | ------------ | ----------------------------------------------------- |
+| 1   | [Iris Classification](/blog/machine-learning-project-iris-classification)                 | Classification      | Beginner     | Supervised learning, feature scaling, evaluation      |
+| 2   | [MNIST Digit Recognition](/blog/machine-learning-project-mnist-digit-recognition)         | Computer Vision     | Beginner     | Neural networks, image preprocessing, CNNs            |
+| 3   | [Spam Classifier](/blog/machine-learning-project-spam-classifier)                         | NLP                 | Beginner     | Text preprocessing, bag-of-words, logistic regression |
+| 4   | [Sentiment Analysis](/blog/machine-learning-project-sentiment-analysis)                   | NLP                 | Intermediate | Text classification, sentiment scoring, NLP pipelines |
+| 5   | [House Price Prediction](/blog/machine-learning-project-house-price-prediction)           | Regression          | Beginner     | Linear regression, feature engineering, validation    |
+| 6   | [Customer Churn Prediction](/blog/machine-learning-project-customer-churn-prediction)     | Classification      | Intermediate | Imbalanced data, ensembles, business metrics          |
+| 7   | [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fraud-detection) | Anomaly Detection   | Intermediate | Imbalanced learning, precision-recall, fraud          |
+| 8   | [Movie Recommendation](/blog/machine-learning-project-movie-recommendation)               | Recommender Systems | Intermediate | Collaborative filtering, matrix factorization         |
+| 9   | [Image Classification](/blog/machine-learning-project-image-classification)               | Computer Vision     | Intermediate | CNNs, transfer learning, augmentation                 |
+| 10  | [Demand Forecasting](/blog/machine-learning-project-demand-forecasting)                   | Time Series         | Advanced     | Time series analysis, forecasting, seasonality        |
+
+## How to use this series
+
+Start with Iris — it introduces the train/test split, feature scaling, and
+evaluation metrics that every later project reuses. Each notebook is
+self-contained Rust: `ndarray` for arrays, `linfa` and friends for models,
+with scikit-learn equivalents noted for readers coming from Python.
 
 ## 1. Iris Classification
 
@@ -76,9 +86,9 @@ See [Customer Churn Prediction](/blog/machine-learning-project-customer-churn-pr
 
 ## 7. Credit Card Fraud Detection
 
-Detect fraudulent credit card transactions using anomaly detection techniques.
+Detect fraudulent credit card transactions using anomaly detection and classification techniques.
 
-**Skills learned:** Anomaly detection, imbalanced learning, precision-recall trade-offs, fraud prevention
+**Skills learned:** Imbalanced learning, precision-recall trade-offs, fraud detection
 
 See [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fraud-detection) for the full tutorial.
 
@@ -86,7 +96,7 @@ See [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fra
 
 Build a movie recommendation system using collaborative filtering and matrix factorization.
 
-**Skills learned:** Collaborative filtering, matrix factorization, recommender systems, user-item interactions
+**Skills learned:** Collaborative filtering, matrix factorization, recommender systems
 
 See [Movie Recommendation](/blog/machine-learning-project-movie-recommendation) for the full tutorial.
 
@@ -94,55 +104,51 @@ See [Movie Recommendation](/blog/machine-learning-project-movie-recommendation) 
 
 Classify images into categories using convolutional neural networks and transfer learning.
 
-**Skills learned:** CNNs, transfer learning, image augmentation, computer vision
+**Skills learned:** CNNs, transfer learning, image augmentation
 
 See [Image Classification](/blog/machine-learning-project-image-classification) for the full tutorial.
 
 ## 10. Demand Forecasting
 
-Forecast future demand for products or services using time series analysis.
+Forecast product demand over time using time series analysis and forecasting models.
 
-**Skills learned:** Time series analysis, forecasting, seasonal patterns, trend analysis
+**Skills learned:** Time series analysis, forecasting, seasonal patterns
 
 See [Demand Forecasting](/blog/machine-learning-project-demand-forecasting) for the full tutorial.
 
-## Learning Path
+## Learning path
 
-These projects are organized by difficulty level:
+These projects are organised by difficulty:
 
-**Beginner (Projects 1-3, 5):**
+**Beginner** — Iris Classification, MNIST Digit Recognition, Spam
+Classifier, House Price Prediction
 
-- Iris Classification
-- MNIST Digit Recognition
-- Spam Classifier
-- House Price Prediction
+**Intermediate** — Sentiment Analysis, Customer Churn Prediction,
+Credit Card Fraud Detection, Movie Recommendation, Image Classification
 
-**Intermediate (Projects 4, 6-9):**
+**Advanced** — Demand Forecasting
 
-- Sentiment Analysis
-- Customer Churn Prediction
-- Credit Card Fraud Detection
-- Movie Recommendation
-- Image Classification
-
-**Advanced (Project 10):**
-
-- Demand Forecasting
-
-## How to Use These Projects
-
-1. **Start with beginner projects** to build fundamental skills
-2. **Progress to intermediate projects** to tackle real-world challenges
-3. **Attempt advanced projects** to master complex ML concepts
-4. **Use Project Mars notebooks** to experiment interactively with each project
-5. **Modify and extend** projects to explore different approaches
-
-## Get Started
-
-Explore these projects in Project Mars notebooks:
+## Get started
 
 - [Getting started guide](/docs/getting-started)
 - [Machine learning examples](https://github.com/hieudoanm/mars/tree/main/examples/mars/02-machine-learning)
 - [Runtime documentation](/docs/02-platform/runtime.md)
 
-Each project includes complete code, explanations, and results you can run interactively in Project Mars.
+Each project includes complete code, explanations, and results you can run
+interactively in Project Mars.
+
+## Try it in Project Mars
+
+```bash
+mars notebook run machine-learning-project-iris-classification.mars
+```
+
+Cell-level `// :dep` directives declare crate dependencies inline; the
+desktop app collects them into the notebook's dependency set automatically.
+
+## Companion series
+
+- [Data Science Projects](/blog/data-science-projects) — the analysis-side
+  counterpart (profiling, cleaning, EDA, A/B tests, funnels)
+- [Machine Learning Libraries](/blog/machine-learning-libraries) — the
+  crate-by-crate tour of the Rust ML ecosystem

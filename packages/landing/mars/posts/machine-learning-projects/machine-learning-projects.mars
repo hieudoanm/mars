@@ -1,0 +1,103 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "10 Machine Learning Projects Every Beginner Should Know",
+    "language": "rust"
+  },
+  "cells": [
+    {
+      "id": "cell-f79f5054-3bf6-4dbc-b9da-41700c0e51d1",
+      "cell_type": "markdown",
+      "source": "# 10 Machine Learning Projects Every Beginner Should Know\n\nMachine learning projects are the best way to learn by doing. These 10\nprojects cover fundamental concepts from classification to recommendation\nsystems, providing practical experience with real-world datasets and\nalgorithms — all in Rust, inside `.mars` notebooks.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-955e18fb-67a5-4917-bad1-f1ecddd1ddb6",
+      "cell_type": "markdown",
+      "source": "## Project overview\n\n| # | Project | Category | Difficulty | Key concepts |\n| - | ------- | -------- | ---------- | ------------ |\n| 1 | [Iris Classification](/blog/machine-learning-project-iris-classification) | Classification | Beginner | Supervised learning, feature scaling, evaluation |\n| 2 | [MNIST Digit Recognition](/blog/machine-learning-project-mnist-digit-recognition) | Computer Vision | Beginner | Neural networks, image preprocessing, CNNs |\n| 3 | [Spam Classifier](/blog/machine-learning-project-spam-classifier) | NLP | Beginner | Text preprocessing, bag-of-words, logistic regression |\n| 4 | [Sentiment Analysis](/blog/machine-learning-project-sentiment-analysis) | NLP | Intermediate | Text classification, sentiment scoring, NLP pipelines |\n| 5 | [House Price Prediction](/blog/machine-learning-project-house-price-prediction) | Regression | Beginner | Linear regression, feature engineering, validation |\n| 6 | [Customer Churn Prediction](/blog/machine-learning-project-customer-churn-prediction) | Classification | Intermediate | Imbalanced data, ensembles, business metrics |\n| 7 | [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fraud-detection) | Anomaly Detection | Intermediate | Imbalanced learning, precision-recall, fraud |\n| 8 | [Movie Recommendation](/blog/machine-learning-project-movie-recommendation) | Recommender Systems | Intermediate | Collaborative filtering, matrix factorization |\n| 9 | [Image Classification](/blog/machine-learning-project-image-classification) | Computer Vision | Intermediate | CNNs, transfer learning, augmentation |\n| 10 | [Demand Forecasting](/blog/machine-learning-project-demand-forecasting) | Time Series | Advanced | Time series analysis, forecasting, seasonality |\n\n## How to use this series\n\nStart with Iris — it introduces the train/test split, feature scaling, and\nevaluation metrics that every later project reuses. Each notebook is\nself-contained Rust: `ndarray` for arrays, `linfa` and friends for models,\nwith scikit-learn equivalents noted for readers coming from Python.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "8c7bb0d7-4a9b-48b6-800f-11ed610acaed",
+      "cell_type": "markdown",
+      "source": "## 1. Iris Classification\n\nThe classic beginner project for supervised learning. Classify iris flowers into three species based on petal and sepal measurements.\n\n**Skills learned:** Data preprocessing, train-test splitting, classification algorithms, model evaluation metrics\n\nSee [Iris Classification](/blog/machine-learning-project-iris-classification) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "491e07a7-1e20-471e-aae4-5696c78ba7b2",
+      "cell_type": "markdown",
+      "source": "## 2. MNIST Digit Recognition\n\nRecognize handwritten digits using the MNIST dataset. A foundational project for computer vision and neural networks.\n\n**Skills learned:** Image preprocessing, neural network architectures, CNNs, deep learning fundamentals\n\nSee [MNIST Digit Recognition](/blog/machine-learning-project-mnist-digit-recognition) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "a88023a4-5a07-4010-ac48-5fe1cfaf8d8c",
+      "cell_type": "markdown",
+      "source": "## 3. Spam Classifier\n\nBuild a spam email classifier using text preprocessing and machine learning algorithms.\n\n**Skills learned:** Text preprocessing, bag-of-words, TF-IDF, logistic regression, text classification\n\nSee [Spam Classifier](/blog/machine-learning-project-spam-classifier) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "bbe82786-07ab-44c6-a66a-2a0b50c53fa8",
+      "cell_type": "markdown",
+      "source": "## 4. Sentiment Analysis\n\nAnalyze sentiment in text data (reviews, tweets, etc.) to determine positive, negative, or neutral sentiment.\n\n**Skills learned:** NLP pipelines, sentiment scoring, text classification, feature extraction\n\nSee [Sentiment Analysis](/blog/machine-learning-project-sentiment-analysis) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "69c50e71-72be-473e-b04e-4ccc4d1b23cb",
+      "cell_type": "markdown",
+      "source": "## 5. House Price Prediction\n\nPredict house prices based on features like size, location, and amenities using regression techniques.\n\n**Skills learned:** Linear regression, feature engineering, model validation, real estate analytics\n\nSee [House Price Prediction](/blog/machine-learning-project-house-price-prediction) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "890350ae-27fb-4a55-a827-a30df8df4116",
+      "cell_type": "markdown",
+      "source": "## 6. Customer Churn Prediction\n\nPredict which customers are likely to cancel their subscription or stop using a service.\n\n**Skills learned:** Imbalanced datasets, ensemble methods, business metrics, customer analytics\n\nSee [Customer Churn Prediction](/blog/machine-learning-project-customer-churn-prediction) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "32017fe6-bbce-4f18-9561-3d253ae7450e",
+      "cell_type": "markdown",
+      "source": "## 7. Credit Card Fraud Detection\n\nDetect fraudulent credit card transactions using anomaly detection and classification techniques.\n\n**Skills learned:** Imbalanced learning, precision-recall trade-offs, fraud detection\n\nSee [Credit Card Fraud Detection](/blog/machine-learning-project-credit-card-fraud-detection) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "2c1fb563-f05b-4d84-a846-b0b0b6e8fe05",
+      "cell_type": "markdown",
+      "source": "## 8. Movie Recommendation\n\nBuild a movie recommendation system using collaborative filtering and matrix factorization.\n\n**Skills learned:** Collaborative filtering, matrix factorization, recommender systems\n\nSee [Movie Recommendation](/blog/machine-learning-project-movie-recommendation) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "beb72cc7-1343-4983-bed3-ab3da21e1b96",
+      "cell_type": "markdown",
+      "source": "## 9. Image Classification\n\nClassify images into categories using convolutional neural networks and transfer learning.\n\n**Skills learned:** CNNs, transfer learning, image augmentation\n\nSee [Image Classification](/blog/machine-learning-project-image-classification) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "9f0bad56-1532-4ab7-b4a6-194d54f09568",
+      "cell_type": "markdown",
+      "source": "## 10. Demand Forecasting\n\nForecast product demand over time using time series analysis and forecasting models.\n\n**Skills learned:** Time series analysis, forecasting, seasonal patterns\n\nSee [Demand Forecasting](/blog/machine-learning-project-demand-forecasting) for the full tutorial.",
+      "metadata": {}
+    },
+    {
+      "id": "363846c8-e5ca-44cb-a6f1-61a73c38a2d2",
+      "cell_type": "markdown",
+      "source": "## Learning path\n\nThese projects are organised by difficulty:\n\n**Beginner** — Iris Classification, MNIST Digit Recognition, Spam\nClassifier, House Price Prediction\n\n**Intermediate** — Sentiment Analysis, Customer Churn Prediction,\nCredit Card Fraud Detection, Movie Recommendation, Image Classification\n\n**Advanced** — Demand Forecasting\n\n## Get started\n\n- [Getting started guide](/docs/getting-started)\n- [Machine learning examples](https://github.com/hieudoanm/mars/tree/main/examples/mars/02-machine-learning)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n\nEach project includes complete code, explanations, and results you can run\ninteractively in Project Mars.",
+      "metadata": {}
+    },
+    {
+      "id": "cell-f8c0cbd6-0966-4521-8636-227da4a1c3a3",
+      "cell_type": "markdown",
+      "source": "## Try it in Project Mars\n\n```bash\nmars notebook run machine-learning-project-iris-classification.mars\n```\n\nCell-level `// :dep` directives declare crate dependencies inline; the\ndesktop app collects them into the notebook's dependency set automatically.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-99e93519-67f8-4d21-8bca-c334a13d0070",
+      "cell_type": "markdown",
+      "source": "## Companion series\n\n- [Data Science Projects](/blog/data-science-projects) — the analysis-side\n  counterpart (profiling, cleaning, EDA, A/B tests, funnels)\n- [Machine Learning Libraries](/blog/machine-learning-libraries) — the\n  crate-by-crate tour of the Rust ML ecosystem",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}
