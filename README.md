@@ -245,6 +245,15 @@ The same content is published on the [landing site](https://hieudoanm.github.io/
 9. [Stock Returns Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/)
 10. [Network Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/)
 
+## Projects built with Mars
+
+Mars notebooks already power the analysis write-ups on several sites across the ecosystem — each `.mars` file is executed headlessly and exported to Markdown for the blog:
+
+1. [Chess.com hub](https://hieudoanm.github.io/chess.com/posts/) — paired Python and Rust notebooks behind the interactive mini-apps (stalkers, rivalries, versus-masters, insights), hitting the public chess.com API.
+2. [Linguae](https://hieudoanm.github.io/linguae/blog/) — dataset-explorer and character-encoding notebooks documenting the language-identification model's training data.
+3. [Neuro Imagers](https://hieudoanm.github.io/neuro.imagers/posts/) — ten neuroimaging projects in pure Rust: EEG decoding and artifact removal, fMRI contrast decoding and brain fingerprinting on the Brainomics dataset, fNIRS block design, MEG dipole localization, and sleep-spindle detection.
+4. [Soccers](https://hieudoanm.github.io/soccers/blog/) — hundreds of notebooks analysing ~300k football matches and event-level stats, grouped into series like _A look back_ and _Match analysis_.
+
 ## Project status
 
 **Shipped and working today**
