@@ -23,7 +23,7 @@ Machine learning in Python benefits from a rich, familiar set of libraries. Rust
 | LightGBM       | `lightgbm`      | Fast gradient boosting for tabular data                              |
 | CatBoost       | `catboost-rs`   | Gradient boosting with strong categorical handling                   |
 | JAX            | `dfdx`          | Composable array/tensor transformations and autodiff-style workflows |
-| Transformers   | `rust-bert`     | Pretrained transformer models for NLP tasks                          |
+| Transformers   | `candle`        | Pretrained transformer models for NLP tasks                          |
 | OpenCV         | `opencv`        | Computer vision, image processing, and video I/O                     |
 
 ## 1. scikit-learn → `linfa`
@@ -74,11 +74,11 @@ JAX combines array programming with composable transformations. **`dfdx`** offer
 
 See [JAX vs dfdx](/blog/machine-learning-library-jax-vs-dfdx) for a detailed comparison.
 
-## 9. Transformers → `rust-bert`
+## 9. Transformers → `candle`
 
-The Python Transformers ecosystem made pretrained NLP models widely accessible. **`rust-bert`** provides Rust implementations and bindings for transformer-based models, enabling tasks like classification, embeddings, and generation in Rust applications and notebooks.
+The Python Transformers ecosystem made pretrained NLP models widely accessible. **`candle`** provides Rust implementations and bindings for transformer-based models, enabling tasks like classification, embeddings, and generation in Rust applications and notebooks.
 
-See [Transformers vs rust-bert](/blog/machine-learning-library-transformers-vs-rust-bert) for a detailed comparison.
+See [Transformers vs candle](/blog/machine-learning-library-transformers-vs-candle) for a detailed comparison.
 
 ## 10. OpenCV → `opencv`
 
@@ -88,7 +88,7 @@ See [OpenCV Python vs Rust](/blog/machine-learning-library-opencv-vs-opencv) for
 
 ## Try it in Project Mars
 
-Both runtimes share one `.mars` document: Python cells run in a persistent interpreter, Rust cells on the replay runtime with `// :dep` Cargo dependencies — and state stays inside each language's own session.
+Both runtimes share one `.mars` document: Python cells run in a persistent interpreter, Rust cells on the replay runtime with Cargo dependencies declared in notebook metadata — and state stays inside each language's own session.
 
 The same task — fit a tiny model and score it — once per ecosystem:
 
@@ -105,10 +105,17 @@ model = LogisticRegression(max_iter=200).fit(X_train, y_train)
 model.score(X_test, y_test)
 ```
 
-```rust
-// :dep ndarray = "0.16"
-// :dep rand = "0.8"
+```text
+1.0
+```
 
+```text
+[stderr]
+/opt/homebrew/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:451: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(
+```
+
+```rust
 use ndarray::{s, Array2};
 use rand::Rng;
 
@@ -131,13 +138,17 @@ let baseline = y_train.iter().sum::<f64>() / y_train.len() as f64;
 println!("train mean: {baseline:.3}");
 ```
 
+```text
+train mean: 0.500
+```
+
 ## How Project Mars supports both ecosystems
 
 Project Mars is built to make ML development in Python, Rust, Julia, and C++ interactive, reproducible, and practical:
 
 - **Persistent sessions.** Train, evaluate, and iterate across notebook cells while keeping variables and intermediate results available in your preferred language.
 - **Notebook-native workflow.** Combine code, Markdown explanations, equations, tables, and rich outputs in a single `.mars` document.
-- **Rust ecosystem.** Use Rust crates such as `linfa`, `tch-rs`, `tensorflow`, `burn`, `xgboost-rs`, `lightgbm`, `catboost-rs`, `dfdx`, `rust-bert`, and `opencv` with Cargo dependency support.
+- **Rust ecosystem.** Use Rust crates such as `linfa`, `tch-rs`, `tensorflow`, `burn`, `xgboost-rs`, `lightgbm`, `catboost-rs`, `dfdx`, `candle`, and `opencv` with Cargo dependency support.
 - **Python ecosystem.** Use standard Python ML libraries (scikit-learn, PyTorch, TensorFlow, etc.) with matplotlib figure capture and top-level `await` support.
 - **Julia ecosystem.** Use Julia ML libraries (Flux.jl, MLJ.jl, ScikitLearn.jl) with MIME bundle output and interactive input support.
 - **C++ ecosystem.** Use C++ ML libraries via Conan/vcpkg with replay-based compilation.
