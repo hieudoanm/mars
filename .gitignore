@@ -45,6 +45,9 @@ wasm-test/
 .tracers-cache/
 .tracers/cache/
 
+# Training artifacts written to the CWD by notebook/lab runs
+catboost_info/
+
 # Chart files written to the CWD by notebook cells (SVGBackend/BitMapBackend)
 /*.svg
 /*.png

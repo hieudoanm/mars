@@ -193,8 +193,17 @@ impl RustSession {
             &String::from_utf8_lossy(&run.stderr),
             &program,
         );
+        // A successful exit means stderr carries warnings or library chatter,
+        // not a failure — surface it as text like the other language runtimes
+        // instead of an Output::Error, which callers treat as a cell failure.
+        let mut outputs = execution_outputs(&run.stdout, &[], "RuntimeError");
+        if !stderr.is_empty() {
+            outputs.push(Output::Text {
+                text: format!("[stderr]\n{stderr}"),
+            });
+        }
         Ok(ExecutionResult {
-            outputs: execution_outputs(&run.stdout, stderr.as_bytes(), "RuntimeError"),
+            outputs,
             duration: started.elapsed(),
             execution_count: self.execution_count,
             interrupted: false,
