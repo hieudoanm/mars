@@ -9,6 +9,7 @@ Project Mars extensions integrate with:
 - **VS Code** — Full notebook editor with execution, variables inspection, diagnostics, checkpoints, and export
 - **Zed** — Syntax highlighting, grammar support, and MCP context-server integration
 - **JetBrains IDEs** — Kotlin plugin with file type, cell execution via `mars kernel serve`, and a kernel tool window
+- **Browsers** — Chrome/Edge/Firefox extension that renders `.mars` notebooks on GitHub as readable markdown
 
 All extensions are designed to work with the Project Mars CLI (`mars`) and share the same notebook format, ensuring consistency across editors.
 
@@ -161,6 +162,45 @@ IntelliJ IDEA 2024.3+ Community/Ultimate, PyCharm, CLion, RustRover, and other J
 
 See [extensions/jetbrains/README.md](./jetbrains/README.md) for development status and contribution guidelines.
 
+## Browser Extension
+
+### Features
+
+The browser extension (`extensions/browsers`) renders `.mars` notebooks on
+GitHub the way Jupyter notebooks get a preview:
+
+- **GitHub blob pages** — `github.com/<owner>/<repo>/blob/.../*.mars` shows a
+  rendered notebook view in place of the raw JSON viewer
+- **Raw URLs** — `raw.githubusercontent.com/.../*.mars` renders the notebook
+  directly
+- **Markdown cells** rendered via `marked` (sanitized); **code cells** show
+  language, execution count, source, and stored outputs (text, images, HTML,
+  errors)
+- Ships as **MV3** (`dist/v3`, Chrome/Edge/Firefox ≥ 109) and **MV2**
+  (`dist/v2`, legacy browsers) builds; packaged as `.zip` and `.xpi`
+
+### Installation
+
+From a release (`extension-browser-mars-v3.zip` / `-v2.zip` / `-v3.xpi`):
+
+```bash
+./scripts/install.sh --browser --release   # downloads and unpacks the MV3 zip
+```
+
+Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer
+mode → **Load unpacked** → `extensions/browsers/dist/v3`; Firefox:
+`about:debugging` → **Load Temporary Add-on** → `dist/v3/manifest.json`.
+
+### Current Status
+
+✅ Functional — static renderer only; notebook code is never executed
+
+### Documentation
+
+See [extensions/browsers/README.md](./browsers/README.md) for build and test
+instructions, and [extensions/browsers/AGENTS.md](./browsers/AGENTS.md) for
+development rules.
+
 ## Common Requirements
 
 All Project Mars extensions require:
@@ -177,17 +217,17 @@ cargo install --path crates/mars-cli
 
 ## Editor Compatibility
 
-| Feature                | VS Code     | Zed | JetBrains |
-| ---------------------- | ----------- | --- | --------- |
-| Syntax highlighting    | ✅           | ✅   | ✅         |
-| Notebook editor        | ✅           | ❌   | ⚠️ Raw JSON |
-| Cell execution         | ✅           | ❌   | ✅         |
-| Variables inspector    | ✅           | ❌   | ✅         |
-| Diagnostics            | ✅           | ❌   | ✅         |
-| Checkpoints            | ✅           | ❌   | ✅         |
-| Export (HTML/MD)       | ✅           | ❌   | ✅         |
-| Multi-language support | ✅           | ❌   | ✅         |
-| MCP integration        | ❌           | ✅   | ❌         |
+| Feature                | VS Code | Zed | JetBrains   | Browser             |
+| ---------------------- | ------- | --- | ----------- | ------------------- |
+| Syntax highlighting    | ✅      | ✅  | ✅          | ❌                  |
+| Notebook editor        | ✅      | ❌  | ⚠️ Raw JSON | ❌                  |
+| Cell execution         | ✅      | ❌  | ✅          | ❌                  |
+| Variables inspector    | ✅      | ❌  | ✅          | ❌                  |
+| Diagnostics            | ✅      | ❌  | ✅          | ❌                  |
+| Checkpoints            | ✅      | ❌  | ✅          | ❌                  |
+| Export (HTML/MD)       | ✅      | ❌  | ✅          | ⚠️ Read-only render |
+| Multi-language support | ✅      | ❌  | ✅          | ❌                  |
+| MCP integration        | ❌      | ✅  | ❌          | ❌                  |
 
 Notes:
 

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Project Mars Notebook Preview",
+  "version": "0.0.1",
+  "description": "Render .mars notebooks on GitHub as readable markdown, like Jupyter notebooks.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*",
+        "https://raw.githubusercontent.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "author": "Hieu Doan",
+  "homepage_url": "https://github.com/hieudoanm/mars",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mars-browser@hieudoanm.github.io",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

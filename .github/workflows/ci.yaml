@@ -581,6 +581,48 @@ jobs:
           path: extensions/jetbrains/build/distributions/*.zip
           if-no-files-found: error
 
+  extension-browsers:
+    name: Extension - Browsers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Type check
+        run: pnpm --filter @mars/browser run typecheck
+
+      - name: Lint
+        run: pnpm --filter @mars/browser run lint
+
+      - name: Test
+        run: pnpm --filter @mars/browser run test:coverage
+
+      - name: Build
+        run: pnpm --filter @mars/browser run build
+
+      - name: Package extension
+        run: pnpm --filter @mars/browser run package
+
+      - name: Upload extension artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-browser
+          path: extensions/browsers/download/extension-browser-mars-*
+          if-no-files-found: error
+
   release:
     name: Release
     needs:
@@ -590,6 +632,7 @@ jobs:
       - extension-vscode
       - extension-zed
       - extension-jetbrains
+      - extension-browsers
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -628,6 +671,12 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-jetbrains-plugin
+          path: dist
+
+      - name: Download browser extension artifact
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: extension-browser
           path: dist
 
       - name: List release assets

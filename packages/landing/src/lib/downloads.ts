@@ -142,4 +142,26 @@ export const extensionDownloads: DownloadItem[] = [
       },
     ],
   },
+  {
+    platform: 'Browser',
+    description: 'Preview .mars notebooks on GitHub as readable markdown',
+    links: [
+      {
+        label: 'Chrome/Edge/Firefox (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.zip'),
+      },
+      {
+        label: 'Legacy MV2 (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v2.zip'),
+      },
+      {
+        label: 'Firefox (.xpi)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.xpi'),
+      },
+      {
+        label: 'Source on GitHub',
+        href: `${repositoryUrl}/tree/master/extensions/browsers`,
+      },
+    ],
+  },
 ];

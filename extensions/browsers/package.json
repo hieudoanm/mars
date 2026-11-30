@@ -1,0 +1,38 @@
+{
+  "name": "@mars/browser",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Browser extension: render .mars notebooks on GitHub as readable markdown",
+  "scripts": {
+    "sync": "make sync",
+    "build": "make build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --cache --write .",
+    "format:check": "prettier --cache --check .",
+    "clean": "rimraf dist .build",
+    "package": "make package"
+  },
+  "dependencies": {
+    "marked": "18.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.9",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "rimraf": "6.1.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2",
+    "web-ext": "10.8.0"
+  }
+}

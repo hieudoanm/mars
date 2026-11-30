@@ -17,12 +17,13 @@ import {
   PiCode,
   PiTerminal,
   PiToolbox,
+  PiGlobe,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download Project Mars desktop app for macOS, Windows, and Linux. Install VS Code, Zed, and JetBrains extensions.',
+    'Download Project Mars desktop app for macOS, Windows, and Linux. Install VS Code, Zed, JetBrains, and browser extensions.',
   alternates: {
     canonical: `${siteUrl}/downloads`,
   },
@@ -53,6 +54,7 @@ const extensionIcons: Record<string, FC> = {
   'VS Code': PiCode,
   Zed: PiTerminal,
   JetBrains: PiToolbox,
+  Browser: PiGlobe,
 };
 
 const cliIcons: Record<string, FC> = {

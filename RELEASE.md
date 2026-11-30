@@ -1,6 +1,6 @@
 # Project Mars (latest)
 
-Mars is an interactive computing platform: **Mars Notebook** (a Jupyter alternative with a native `.mars` format, multi-language kernels, and HTML/Markdown export) and **Mars Lab** (ML studio: CSV → trained ONNX models, 83 algorithms). Ships a `mars` CLI, desktop app, MCP server, and VS Code/Zed/JetBrains extensions.
+Mars is an interactive computing platform: **Mars Notebook** (a Jupyter alternative with a native `.mars` format, multi-language kernels, and HTML/Markdown export) and **Mars Lab** (ML studio: CSV → trained ONNX models, 83 algorithms). Ships a `mars` CLI, desktop app, MCP server, and VS Code/Zed/JetBrains/browser extensions.
 
 ## Download
 
@@ -25,6 +25,9 @@ Or install everything prebuilt: `curl -fsSL https://raw.githubusercontent.com/hi
   - [JetBrains plugin zip][release]
   - [VS Code (.vsix)][vsix]
   - [Zed (.wasm)][wasm]
+  - [Browser — Chrome/Edge/Firefox (.zip)][browser-v3]
+  - [Browser — legacy MV2 (.zip)][browser-v2]
+  - [Browser — Firefox (.xpi)][browser-xpi]
 
 ## Quick start
 
@@ -61,5 +64,8 @@ mars mcp
 [nsis]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc-setup.exe
 [vsix]: https://github.com/hieudoanm/mars/releases/latest/download/extension-vscode-mars.vsix
 [wasm]: https://github.com/hieudoanm/mars/releases/latest/download/extension-zed-mars.wasm
+[browser-v3]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.zip
+[browser-v2]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v2.zip
+[browser-xpi]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.xpi
 [readme]: https://github.com/hieudoanm/mars#readme
 [docs]: https://github.com/hieudoanm/mars/tree/master/docs
