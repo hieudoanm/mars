@@ -64,6 +64,32 @@ df = pd.DataFrame({'a': arr})
 df
 ```
 
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>a</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ## Example: Project Mars (Rust)
 
 ```rust
@@ -125,6 +151,10 @@ let total: f64 = samples.iter().sum();
 println!("rust sees {} samples, total {total:.2}", samples.len());
 ```
 
+```text
+rust sees 5 samples, total 24.30
+```
+
 ```python
 # Python session: independent interpreter, same notebook.
 import statistics
@@ -133,10 +163,18 @@ sepal_lengths = [5.1, 4.9, 4.7, 4.6, 5.0]
 statistics.mean(sepal_lengths)
 ```
 
+```text
+4.86
+```
+
 ```r
 # R session: yet another runtime in the same .mars file.
 sepal_lengths <- c(5.1, 4.9, 4.7, 4.6, 5.0)
 mean(sepal_lengths)
+```
+
+```text
+[1] 4.86
 ```
 
 ## Get started with Project Mars

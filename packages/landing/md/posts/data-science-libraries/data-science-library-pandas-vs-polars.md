@@ -65,8 +65,442 @@ use polars::prelude::*;
 let df = df! {
     "a" => &[1, 2, 3],
     "b" => &[4, 5, 6]
-};
-let result = df.filter(col("a").gt(1)).groupby(["a"]).sum();
+}.unwrap();
+let result = df
+    .lazy()
+    .filter(col("a").gt(lit(1)))
+    .group_by([col("a")])
+    .agg([col("b").sum()])
+    .sort(["a"], SortMultipleOptions::default())
+    .collect()
+    .unwrap();
+```
+
+## pandas basics
+
+pandas is built around two objects: the one-dimensional `Series` and the
+two-dimensional `DataFrame`. Most operations are vectorized — write them
+once and they apply to every row.
+
+```python
+import pandas as pd
+import numpy as np
+
+# Creation: Series, DataFrame from dicts/arrays, and dtypes.
+s = pd.Series([10, 20, 30], name="score")
+df = pd.DataFrame({
+    "name": ["ada", "grace", "linus"],
+    "lang": ["rust", "cobol", "c"],
+    "score": [92, 87, 95],
+})
+print(df.shape, df.dtypes.tolist())
+df.head(2)
+```
+
+```text
+(3, 3) [<StringDtype(storage='python', na_value=nan)>, <StringDtype(storage='python', na_value=nan)>, dtype('int64')]
+```
+
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>name</th>
+      <th>lang</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>ada</td>
+      <td>rust</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>grace</td>
+      <td>cobol</td>
+      <td>87</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+# Selection: columns, rows, and boolean masks.
+df["score"]                 # Series
+df[["name", "score"]]       # DataFrame subset
+df.loc[0, "name"]           # label-based scalar
+df.iloc[1, 2]               # position-based scalar
+df[df["score"] > 90]        # filter rows
+```
+
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>name</th>
+      <th>lang</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>ada</td>
+      <td>rust</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>linus</td>
+      <td>c</td>
+      <td>95</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+# Assignment: new columns, transformed columns, rename.
+df["passed"] = df["score"] >= 90
+df["score_x2"] = df["score"] * 2
+df = df.rename(columns={"score_x2": "double"})
+df.drop(columns=["double"])
+```
+
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>name</th>
+      <th>lang</th>
+      <th>score</th>
+      <th>passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>ada</td>
+      <td>rust</td>
+      <td>92</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>grace</td>
+      <td>cobol</td>
+      <td>87</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>linus</td>
+      <td>c</td>
+      <td>95</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+# Group-by: split-apply-combine.
+df.groupby("passed")["score"].agg(["mean", "sum", "count"])
+df.groupby("lang")["score"].max()
+```
+
+```text
+lang
+c        95
+cobol    87
+rust     92
+Name: score, dtype: int64
+```
+
+```python
+# Sorting, missing data, and summaries.
+df.sort_values("score", ascending=False)
+df_with_na = df.copy()
+df_with_na.loc[0, "score"] = np.nan
+df_with_na["score"].fillna(0), df_with_na.dropna(subset=["score"])
+df["score"].describe()
+```
+
+```text
+count     3.000000
+mean     91.333333
+std       4.041452
+min      87.000000
+25%      89.500000
+50%      92.000000
+75%      93.500000
+max      95.000000
+Name: score, dtype: float64
+```
+
+```python
+# Combining tables: merge (SQL-style join) and concat.
+left = pd.DataFrame({"id": [1, 2, 3], "name": ["a", "b", "c"]})
+right = pd.DataFrame({"id": [2, 3, 4], "score": [90, 80, 70]})
+left.merge(right, on="id", how="left")
+pd.concat([left, right], ignore_index=True)
+```
+
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>id</th>
+      <th>name</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>a</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>b</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>c</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2</td>
+      <td>NaN</td>
+      <td>90.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>NaN</td>
+      <td>80.0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>4</td>
+      <td>NaN</td>
+      <td>70.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+# Reshaping and mapping.
+df.pivot_table(index="passed", columns="lang", values="score", aggfunc="mean")
+df["name"].map(str.upper)
+df.apply(lambda row: row["score"] * 2, axis=1)
+```
+
+```text
+0    184
+1    174
+2    190
+dtype: int64
+```
+
+## Polars basics
+
+Polars is an Apache Arrow DataFrame engine: columns are contiguous typed
+arrays, every transform is an expression over columns, and the same API
+runs eagerly (`DataFrame`) or lazily (`LazyFrame`).
+
+```rust
+use polars::prelude::*;
+
+// Creation: the df! macro and unwrap the Result it returns.
+let df = df! {
+    "name" => &["ada", "grace", "linus"],
+    "lang" => &["rust", "cobol", "c"],
+    "score" => &[92i32, 87, 95]
+}.unwrap();
+println!("shape={:?} cols={:?}", df.shape(), df.get_column_names());
+df.head(Some(2))
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+shape: (2, 3)
+┌───────┬───────┬───────┐
+│ name  ┆ lang  ┆ score │
+│ ---   ┆ ---   ┆ ---   │
+│ str   ┆ str   ┆ i32   │
+╞═══════╪═══════╪═══════╡
+│ ada   ┆ rust  ┆ 92    │
+│ grace ┆ cobol ┆ 87    │
+└───────┴───────┴───────┘
+```
+
+```rust
+// Selection: select columns, filter rows by expression.
+df.select(["name", "score"]).unwrap();
+df.clone().lazy().filter(col("score").gt(lit(90))).collect().unwrap()
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+shape: (2, 3)
+┌───────┬──────┬───────┐
+│ name  ┆ lang ┆ score │
+│ ---   ┆ ---  ┆ ---   │
+│ str   ┆ str  ┆ i32   │
+╞═══════╪══════╪═══════╡
+│ ada   ┆ rust ┆ 92    │
+│ linus ┆ c    ┆ 95    │
+└───────┴──────┴───────┘
+```
+
+```rust
+// New columns via with_columns; literals broadcast.
+let df2 = df
+    .clone()
+    .lazy()
+    .with_columns([
+        (col("score") * lit(2)).alias("double"),
+        (col("score").gt_eq(lit(90))).alias("passed"),
+    ])
+    .collect()
+    .unwrap();
+df2
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+shape: (3, 5)
+┌───────┬───────┬───────┬────────┬────────┐
+│ name  ┆ lang  ┆ score ┆ double ┆ passed │
+│ ---   ┆ ---   ┆ ---   ┆ ---    ┆ ---    │
+│ str   ┆ str   ┆ i32   ┆ i32    ┆ bool   │
+╞═══════╪═══════╪═══════╪════════╪════════╡
+│ ada   ┆ rust  ┆ 92    ┆ 184    ┆ true   │
+│ grace ┆ cobol ┆ 87    ┆ 174    ┆ false  │
+│ linus ┆ c     ┆ 95    ┆ 190    ┆ true   │
+└───────┴───────┴───────┴────────┴────────┘
+```
+
+```rust
+// Group-by aggregation — the split-apply-combine equivalent.
+df.clone().lazy()
+    .group_by([col("lang")])
+    .agg([
+        col("score").mean().alias("mean"),
+        col("score").sum().alias("sum"),
+        col("score").count().alias("n"),
+    ])
+    .collect()
+    .unwrap()
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+shape: (3, 4)
+┌───────┬──────┬─────┬─────┐
+│ lang  ┆ mean ┆ sum ┆ n   │
+│ ---   ┆ ---  ┆ --- ┆ --- │
+│ str   ┆ f64  ┆ i32 ┆ u32 │
+╞═══════╪══════╪═════╪═════╡
+│ c     ┆ 95.0 ┆ 95  ┆ 1   │
+│ cobol ┆ 87.0 ┆ 87  ┆ 1   │
+│ rust  ┆ 92.0 ┆ 92  ┆ 1   │
+└───────┴──────┴─────┴─────┘
+```
+
+```rust
+// Sorting by a column, descending is the default flag away.
+df.clone()
+    .lazy()
+    .sort(["score"], SortMultipleOptions::default())
+    .collect()
+    .unwrap();
+df.get_column_names()
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+["name", "lang", "score"]
+```
+
+```rust
+// Joins: inner/left on a key column.
+let left = df! { "id" => &[1i32, 2, 3], "name" => &["a", "b", "c"] }.unwrap();
+let right = df! { "id" => &[2i32, 3, 4], "score" => &[90i32, 80, 70] }.unwrap();
+left.join(
+    &right,
+    ["id"],
+    ["id"],
+    JoinArgs::new(JoinType::Left),
+    None,
+)
+.unwrap()
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+shape: (3, 3)
+┌─────┬──────┬───────┐
+│ id  ┆ name ┆ score │
+│ --- ┆ ---  ┆ ---   │
+│ i32 ┆ str  ┆ i32   │
+╞═════╪══════╪═══════╡
+│ 1   ┆ a    ┆ null  │
+│ 2   ┆ b    ┆ 90    │
+│ 3   ┆ c    ┆ 80    │
+└─────┴──────┴───────┘
+```
+
+```rust
+// The lazy engine: build a query plan, inspect it, then collect once.
+let lazy = df.clone()
+    .lazy()
+    .filter(col("score").gt(lit(85)))
+    .group_by([col("lang")])
+    .agg([col("score").max().alias("best")])
+    .sort(["best"], SortMultipleOptions::default());
+println!("{}", lazy.explain(false).unwrap());
+lazy.collect().unwrap()
+```
+
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+SORT BY [col("best")]
+  AGGREGATE[maintain_order: false]
+    [col("score").max().alias("best")] BY [col("lang")]
+    FROM
+    FILTER col("score") > 85
+    FROM
+      DF ["name", "lang", "score"]; PROJECT */3 COLUMNS
+shape: (3, 2)
+┌───────┬──────┐
+│ lang  ┆ best │
+│ ---   ┆ ---  │
+│ str   ┆ i32  │
+╞═══════╪══════╡
+│ cobol ┆ 87   │
+│ rust  ┆ 92   │
+│ c     ┆ 95   │
+└───────┴──────┘
 ```
 
 ## When to use each
@@ -91,20 +525,70 @@ df = pd.DataFrame({
 df.groupby("group")["value"].agg(["mean", "sum"])
 ```
 
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>mean</th>
+      <th>sum</th>
+    </tr>
+    <tr>
+      <th>group</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>a</th>
+      <td>2.0</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <th>b</th>
+      <td>3.0</td>
+      <td>6.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 ```rust
-// :dep ndarray = "0.16"
+use polars::prelude::*;
 
-use ndarray::array;
+// polars side: lazy group-by aggregation, collected eagerly.
+let df = df! {
+    "group" => &["a", "a", "b", "b"],
+    "value" => &[1.0, 3.0, 2.0, 4.0]
+}.unwrap();
+df.clone().lazy()
+    .group_by([col("group")])
+    .agg([col("value").mean().alias("mean"), col("value").sum().alias("sum")])
+    .sort(["group"], SortMultipleOptions::default())
+    .collect()
+    .unwrap()
+```
 
-// polars does this lazily; eager equivalent with ndarray:
-// group rows by key and accumulate sums.
-let keys = array!["a", "a", "b", "b"];
-let values = array![1.0, 3.0, 2.0, 4.0];
-let mut sums: std::collections::HashMap<&str, f64> = Default::default();
-for (k, v) in keys.iter().zip(values.iter()) {
-    *sums.entry(*k).or_insert(0.0) += *v;
-}
-println!("group sums: {sums:?}");
+```text
+shape=(3, 3) cols=["name", "lang", "score"]
+SORT BY [col("best")]
+  AGGREGATE[maintain_order: false]
+    [col("score").max().alias("best")] BY [col("lang")]
+    FROM
+    FILTER col("score") > 85
+    FROM
+      DF ["name", "lang", "score"]; PROJECT */3 COLUMNS
+shape: (2, 3)
+┌───────┬──────┬─────┐
+│ group ┆ mean ┆ sum │
+│ ---   ┆ ---  ┆ --- │
+│ str   ┆ f64  ┆ f64 │
+╞═══════╪══════╪═════╡
+│ a     ┆ 2.0  ┆ 4.0 │
+│ b     ┆ 3.0  ┆ 6.0 │
+└───────┴──────┴─────┘
 ```
 
 ## How Project Mars supports both

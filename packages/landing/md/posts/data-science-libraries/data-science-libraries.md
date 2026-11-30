@@ -103,9 +103,62 @@ df = pd.DataFrame({
 df.describe()
 ```
 
-```rust
-// :dep ndarray = "0.16"
+<div>
 
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>sepal_length</th>
+      <th>sepal_width</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>5.000000</td>
+      <td>5.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>4.860000</td>
+      <td>3.280000</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.207364</td>
+      <td>0.258844</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>4.600000</td>
+      <td>3.000000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>4.700000</td>
+      <td>3.100000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>4.900000</td>
+      <td>3.200000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>5.000000</td>
+      <td>3.500000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>5.100000</td>
+      <td>3.600000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```rust
 use ndarray::array;
 
 // ndarray side: the same summary stats by hand.
@@ -113,9 +166,14 @@ let lengths = array![5.1, 4.9, 4.7, 4.6, 5.0];
 let widths  = array![3.5, 3.0, 3.2, 3.1, 3.6];
 for (name, col) in [("sepal_length", &lengths), ("sepal_width", &widths)] {
     let mean = col.mean().unwrap();
-    let var = col.var(0.0).unwrap();
+    let var = col.var(0.0);
     println!("{name}: mean={mean:.3} var={var:.3}");
 }
+```
+
+```text
+sepal_length: mean=4.860 var=0.034
+sepal_width: mean=3.280 var=0.054
 ```
 
 ## How Project Mars supports both ecosystems
