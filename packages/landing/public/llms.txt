@@ -56,12 +56,12 @@ Project Mars is a Rust-powered interactive notebook platform for exploring ideas
 - Hex: https://hieudoanm.github.io/mars/blog/notebook-hex/
 
 ### Jupyter Kernels
-- Overview: https://hieudoanm.github.io/mars/blog/kernels/
-- evcxr_jupyter (Rust): https://hieudoanm.github.io/mars/blog/kernel-evcxr-jupyter/
-- IJulia (Julia): https://hieudoanm.github.io/mars/blog/kernel-ijulia/
-- xeus-cling (C++): https://hieudoanm.github.io/mars/blog/kernel-xeus-cling/
-- IRkernel (R): https://hieudoanm.github.io/mars/blog/kernel-irkernel/
-- matlab_kernel: https://hieudoanm.github.io/mars/blog/kernel-matlab/
+- Overview: https://hieudoanm.github.io/mars/blog/notebook-kernels/
+- evcxr_jupyter (Rust): https://hieudoanm.github.io/mars/blog/notebook-kernel-evcxr-jupyter/
+- IJulia (Julia): https://hieudoanm.github.io/mars/blog/notebook-kernel-ijulia/
+- xeus-cling (C++): https://hieudoanm.github.io/mars/blog/notebook-kernel-xeus-cling/
+- IRkernel (R): https://hieudoanm.github.io/mars/blog/notebook-kernel-irkernel/
+- matlab_kernel: https://hieudoanm.github.io/mars/blog/notebook-kernel-matlab/
 
 ### Data Science Libraries
 - Overview: https://hieudoanm.github.io/mars/blog/data-science-libraries/
@@ -101,6 +101,16 @@ Project Mars is a Rust-powered interactive notebook platform for exploring ideas
 - Sentiment Analysis: https://hieudoanm.github.io/mars/blog/machine-learning-project-sentiment-analysis/
 - Credit Card Fraud Detection: https://hieudoanm.github.io/mars/blog/machine-learning-project-credit-card-fraud-detection/
 - Image Classification: https://hieudoanm.github.io/mars/blog/machine-learning-project-image-classification/
+
+### Data Science Projects
+- Overview: https://hieudoanm.github.io/mars/blog/data-science-projects/
+- Descriptive Statistics Dashboard: https://hieudoanm.github.io/mars/blog/data-science-project-descriptive-statistics/
+- Time Series Analysis: https://hieudoanm.github.io/mars/blog/data-science-project-time-series-analysis/
+- A/B Test Analysis: https://hieudoanm.github.io/mars/blog/data-science-project-ab-test-analysis/
+- Anomaly Detection: https://hieudoanm.github.io/mars/blog/data-science-project-anomaly-detection/
+- Web Analytics Funnel: https://hieudoanm.github.io/mars/blog/data-science-project-web-analytics-funnel/
+- Stock Returns Analysis: https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/
+- Network Analysis: https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/
 
 ## Downloads
 

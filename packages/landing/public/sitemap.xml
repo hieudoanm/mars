@@ -200,37 +200,37 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernels/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernels/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernel-evcxr-jupyter/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernel-evcxr-jupyter/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernel-ijulia/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernel-ijulia/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernel-xeus-cling/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernel-xeus-cling/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernel-irkernel/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernel-irkernel/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/mars/blog/kernel-matlab/</loc>
+    <loc>https://hieudoanm.github.io/mars/blog/notebook-kernel-matlab/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -429,6 +429,54 @@
   </url>
   <url>
     <loc>https://hieudoanm.github.io/mars/blog/machine-learning-project-image-classification/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-projects/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-descriptive-statistics/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-time-series-analysis/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-ab-test-analysis/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-anomaly-detection/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-web-analytics-funnel/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

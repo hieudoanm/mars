@@ -71,12 +71,12 @@ const series = [
     description:
       "Explore language-specific Jupyter kernels and how they compare to Project Mars's native multi-language approach.",
     posts: [
-      'kernels',
-      'kernel-evcxr-jupyter',
-      'kernel-ijulia',
-      'kernel-xeus-cling',
-      'kernel-irkernel',
-      'kernel-matlab',
+      'notebook-kernels',
+      'notebook-kernel-evcxr-jupyter',
+      'notebook-kernel-ijulia',
+      'notebook-kernel-xeus-cling',
+      'notebook-kernel-irkernel',
+      'notebook-kernel-matlab',
     ],
   },
   {
@@ -133,6 +133,25 @@ const series = [
       'machine-learning-project-movie-recommendation',
       'machine-learning-project-image-classification',
       'machine-learning-project-demand-forecasting',
+    ],
+  },
+  {
+    slug: 'data-science-projects',
+    title: 'Data Science Projects',
+    description:
+      'Hands-on data analysis projects: descriptive statistics, cleaning, EDA, time series, segmentation, A/B testing, anomaly detection, funnels, risk, and networks.',
+    posts: [
+      'data-science-projects',
+      'data-science-project-descriptive-statistics',
+      'data-science-project-data-cleaning',
+      'data-science-project-eda-correlations',
+      'data-science-project-time-series-analysis',
+      'data-science-project-rfm-analysis',
+      'data-science-project-ab-test-analysis',
+      'data-science-project-anomaly-detection',
+      'data-science-project-web-analytics-funnel',
+      'data-science-project-stock-returns-analysis',
+      'data-science-project-network-analysis',
     ],
   },
 ];
