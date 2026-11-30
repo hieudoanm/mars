@@ -55,6 +55,12 @@ import numpy as np
 
 arr = np.array([[1, 2, 3], [4, 5, 6]])
 result = arr * 2  # Element-wise multiplication
+result
+```
+
+```text
+array([[ 2,  4,  6],
+       [ 8, 10, 12]])
 ```
 
 ## Example: ndarray
@@ -64,6 +70,12 @@ use ndarray::prelude::*;
 
 let arr = array![[1, 2, 3], [4, 5, 6]];
 let result = &arr * 2; // Element-wise multiplication
+println!("{:?}", result);
+```
+
+```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 ```
 
 ## NumPy basics
@@ -200,6 +212,8 @@ Array2::<f64>::zeros((2, 2))
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -219,6 +233,8 @@ a[[0, 2]]
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -238,6 +254,8 @@ println!("{doubled}");
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -258,6 +276,8 @@ println!("min={:?} max={:?}", a.iter().min(), a.iter().max());
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -283,6 +303,8 @@ println!("t={t:?} dot={:?}", a.dot(&v));
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -311,6 +333,8 @@ Array::from_iter((0..6).map(|x| x * x))
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -343,6 +367,8 @@ println!("{masked}");
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],
@@ -402,6 +428,8 @@ println!("{sum:?}");
 ```
 
 ```text
+[[2, 4, 6],
+ [8, 10, 12]], shape=[2, 3], strides=[3, 1], layout=Cc (0x5), const ndim=2
 shape=[2, 3] dim=(2, 3)
 [[0, 1, 2, 3],
  [4, 5, 6, 7],

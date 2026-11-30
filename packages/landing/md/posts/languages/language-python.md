@@ -36,6 +36,12 @@ def moving_average(values, window):
         chunk = values[max(0, i - window + 1) : i + 1]
         totals.append(sum(chunk) / len(chunk))
     return totals
+
+print(moving_average([1, 2, 3, 4], 2))
+```
+
+```text
+[1.0, 1.5, 2.5, 3.5]
 ```
 
 For a language people read as much as they write — in notebooks, in tutorials, in code review — that matters more than it looks. Python lowered the barrier to entry so far that "I can read this" became "I can write this."

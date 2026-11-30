@@ -95,12 +95,22 @@ df
 ```rust
 // Cell 1: Rust
 let arr = vec![1, 2, 3];
+println!("{:?}", arr);
+```
+
+```text
+[1, 2, 3]
 ```
 
 ```python
 # Cell: Python
 import numpy as np
 arr = np.array([1, 2, 3])
+arr
+```
+
+```text
+array([1, 2, 3])
 ```
 
 ## When to use each
@@ -152,6 +162,7 @@ println!("rust sees {} samples, total {total:.2}", samples.len());
 ```
 
 ```text
+[1, 2, 3]
 rust sees 5 samples, total 24.30
 ```
 

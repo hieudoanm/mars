@@ -55,7 +55,34 @@ import pandas as pd
 
 df = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})
 result = df[df['a'] > 1].groupby('a').sum()
+result
 ```
+
+<div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>b</th>
+    </tr>
+    <tr>
+      <th>a</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ## Example: Polars
 
@@ -74,6 +101,19 @@ let result = df
     .sort(["a"], SortMultipleOptions::default())
     .collect()
     .unwrap();
+println!("{:?}", result);
+```
+
+```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 ```
 
 ## pandas basics
@@ -341,6 +381,15 @@ df.head(Some(2))
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 shape: (2, 3)
 ┌───────┬───────┬───────┐
@@ -360,6 +409,15 @@ df.clone().lazy().filter(col("score").gt(lit(90))).collect().unwrap()
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 shape: (2, 3)
 ┌───────┬──────┬───────┐
@@ -387,6 +445,15 @@ df2
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 shape: (3, 5)
 ┌───────┬───────┬───────┬────────┬────────┐
@@ -414,6 +481,15 @@ df.clone().lazy()
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 shape: (3, 4)
 ┌───────┬──────┬─────┬─────┐
@@ -421,9 +497,9 @@ shape: (3, 4)
 │ ---   ┆ ---  ┆ --- ┆ --- │
 │ str   ┆ f64  ┆ i32 ┆ u32 │
 ╞═══════╪══════╪═════╪═════╡
-│ c     ┆ 95.0 ┆ 95  ┆ 1   │
-│ cobol ┆ 87.0 ┆ 87  ┆ 1   │
 │ rust  ┆ 92.0 ┆ 92  ┆ 1   │
+│ cobol ┆ 87.0 ┆ 87  ┆ 1   │
+│ c     ┆ 95.0 ┆ 95  ┆ 1   │
 └───────┴──────┴─────┴─────┘
 ```
 
@@ -438,6 +514,15 @@ df.get_column_names()
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 ["name", "lang", "score"]
 ```
@@ -457,6 +542,15 @@ left.join(
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 shape: (3, 3)
 ┌─────┬──────┬───────┐
@@ -483,6 +577,15 @@ lazy.collect().unwrap()
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 SORT BY [col("best")]
   AGGREGATE[maintain_order: false]
@@ -572,6 +675,15 @@ df.clone().lazy()
 ```
 
 ```text
+shape: (2, 2)
+┌─────┬─────┐
+│ a   ┆ b   │
+│ --- ┆ --- │
+│ i32 ┆ i32 │
+╞═════╪═════╡
+│ 2   ┆ 5   │
+│ 3   ┆ 6   │
+└─────┴─────┘
 shape=(3, 3) cols=["name", "lang", "score"]
 SORT BY [col("best")]
   AGGREGATE[maintain_order: false]

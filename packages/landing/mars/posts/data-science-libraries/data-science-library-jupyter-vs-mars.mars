@@ -37,20 +37,30 @@
     {
       "id": "cell-4",
       "cell_type": "code",
-      "source": "// Cell 1: Rust\nlet arr = vec![1, 2, 3];\n",
+      "source": "// Cell 1: Rust\nlet arr = vec![1, 2, 3];\nprintln!(\"{:?}\", arr);\n",
       "metadata": {},
       "execution_count": 1,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "[1, 2, 3]\n"
+        }
+      ]
     },
     {
       "id": "cell-5",
       "cell_type": "code",
-      "source": "# Cell: Python\nimport numpy as np\narr = np.array([1, 2, 3])\n",
+      "source": "# Cell: Python\nimport numpy as np\narr = np.array([1, 2, 3])\narr\n",
       "metadata": {
         "language": "python"
       },
       "execution_count": 2,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "array([1, 2, 3])"
+        }
+      ]
     },
     {
       "id": "cell-6",
@@ -75,7 +85,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "rust sees 5 samples, total 24.30\n"
+          "text": "[1, 2, 3]\nrust sees 5 samples, total 24.30\n"
         }
       ]
     },

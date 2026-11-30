@@ -25,12 +25,17 @@
     {
       "id": "cell-2",
       "cell_type": "code",
-      "source": "import pandas as pd\n\ndf = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})\nresult = df[df['a'] > 1].groupby('a').sum()\n\n\n",
+      "source": "import pandas as pd\n\ndf = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})\nresult = df[df['a'] > 1].groupby('a').sum()\nresult\n",
       "metadata": {
         "language": "python"
       },
       "execution_count": 1,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "html",
+          "html": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>b</th>\n    </tr>\n    <tr>\n      <th>a</th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>2</th>\n      <td>5</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>6</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+        }
+      ]
     },
     {
       "id": "cell-3",
@@ -42,10 +47,15 @@
     {
       "id": "cell-4",
       "cell_type": "code",
-      "source": "use polars::prelude::*;\n\nlet df = df! {\n    \"a\" => &[1, 2, 3],\n    \"b\" => &[4, 5, 6]\n}.unwrap();\nlet result = df\n    .lazy()\n    .filter(col(\"a\").gt(lit(1)))\n    .group_by([col(\"a\")])\n    .agg([col(\"b\").sum()])\n    .sort([\"a\"], SortMultipleOptions::default())\n    .collect()\n    .unwrap();\n",
+      "source": "use polars::prelude::*;\n\nlet df = df! {\n    \"a\" => &[1, 2, 3],\n    \"b\" => &[4, 5, 6]\n}.unwrap();\nlet result = df\n    .lazy()\n    .filter(col(\"a\").gt(lit(1)))\n    .group_by([col(\"a\")])\n    .agg([col(\"b\").sum()])\n    .sort([\"a\"], SortMultipleOptions::default())\n    .collect()\n    .unwrap();\nprintln!(\"{:?}\", result);\n",
       "metadata": {},
       "execution_count": 1,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\n"
+        }
+      ]
     },
     {
       "id": "cell-5",
@@ -179,7 +189,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (2, 3)\n┌───────┬───────┬───────┐\n│ name  ┆ lang  ┆ score │\n│ ---   ┆ ---   ┆ ---   │\n│ str   ┆ str   ┆ i32   │\n╞═══════╪═══════╪═══════╡\n│ ada   ┆ rust  ┆ 92    │\n│ grace ┆ cobol ┆ 87    │\n└───────┴───────┴───────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (2, 3)\n┌───────┬───────┬───────┐\n│ name  ┆ lang  ┆ score │\n│ ---   ┆ ---   ┆ ---   │\n│ str   ┆ str   ┆ i32   │\n╞═══════╪═══════╪═══════╡\n│ ada   ┆ rust  ┆ 92    │\n│ grace ┆ cobol ┆ 87    │\n└───────┴───────┴───────┘\n"
         }
       ]
     },
@@ -192,7 +202,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (2, 3)\n┌───────┬──────┬───────┐\n│ name  ┆ lang ┆ score │\n│ ---   ┆ ---  ┆ ---   │\n│ str   ┆ str  ┆ i32   │\n╞═══════╪══════╪═══════╡\n│ ada   ┆ rust ┆ 92    │\n│ linus ┆ c    ┆ 95    │\n└───────┴──────┴───────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (2, 3)\n┌───────┬──────┬───────┐\n│ name  ┆ lang ┆ score │\n│ ---   ┆ ---  ┆ ---   │\n│ str   ┆ str  ┆ i32   │\n╞═══════╪══════╪═══════╡\n│ ada   ┆ rust ┆ 92    │\n│ linus ┆ c    ┆ 95    │\n└───────┴──────┴───────┘\n"
         }
       ]
     },
@@ -205,7 +215,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 5)\n┌───────┬───────┬───────┬────────┬────────┐\n│ name  ┆ lang  ┆ score ┆ double ┆ passed │\n│ ---   ┆ ---   ┆ ---   ┆ ---    ┆ ---    │\n│ str   ┆ str   ┆ i32   ┆ i32    ┆ bool   │\n╞═══════╪═══════╪═══════╪════════╪════════╡\n│ ada   ┆ rust  ┆ 92    ┆ 184    ┆ true   │\n│ grace ┆ cobol ┆ 87    ┆ 174    ┆ false  │\n│ linus ┆ c     ┆ 95    ┆ 190    ┆ true   │\n└───────┴───────┴───────┴────────┴────────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 5)\n┌───────┬───────┬───────┬────────┬────────┐\n│ name  ┆ lang  ┆ score ┆ double ┆ passed │\n│ ---   ┆ ---   ┆ ---   ┆ ---    ┆ ---    │\n│ str   ┆ str   ┆ i32   ┆ i32    ┆ bool   │\n╞═══════╪═══════╪═══════╪════════╪════════╡\n│ ada   ┆ rust  ┆ 92    ┆ 184    ┆ true   │\n│ grace ┆ cobol ┆ 87    ┆ 174    ┆ false  │\n│ linus ┆ c     ┆ 95    ┆ 190    ┆ true   │\n└───────┴───────┴───────┴────────┴────────┘\n"
         }
       ]
     },
@@ -218,7 +228,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 4)\n┌───────┬──────┬─────┬─────┐\n│ lang  ┆ mean ┆ sum ┆ n   │\n│ ---   ┆ ---  ┆ --- ┆ --- │\n│ str   ┆ f64  ┆ i32 ┆ u32 │\n╞═══════╪══════╪═════╪═════╡\n│ c     ┆ 95.0 ┆ 95  ┆ 1   │\n│ cobol ┆ 87.0 ┆ 87  ┆ 1   │\n│ rust  ┆ 92.0 ┆ 92  ┆ 1   │\n└───────┴──────┴─────┴─────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 4)\n┌───────┬──────┬─────┬─────┐\n│ lang  ┆ mean ┆ sum ┆ n   │\n│ ---   ┆ ---  ┆ --- ┆ --- │\n│ str   ┆ f64  ┆ i32 ┆ u32 │\n╞═══════╪══════╪═════╪═════╡\n│ rust  ┆ 92.0 ┆ 92  ┆ 1   │\n│ cobol ┆ 87.0 ┆ 87  ┆ 1   │\n│ c     ┆ 95.0 ┆ 95  ┆ 1   │\n└───────┴──────┴─────┴─────┘\n"
         }
       ]
     },
@@ -231,7 +241,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\n[\"name\", \"lang\", \"score\"]\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\n[\"name\", \"lang\", \"score\"]\n"
         }
       ]
     },
@@ -244,7 +254,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 3)\n┌─────┬──────┬───────┐\n│ id  ┆ name ┆ score │\n│ --- ┆ ---  ┆ ---   │\n│ i32 ┆ str  ┆ i32   │\n╞═════╪══════╪═══════╡\n│ 1   ┆ a    ┆ null  │\n│ 2   ┆ b    ┆ 90    │\n│ 3   ┆ c    ┆ 80    │\n└─────┴──────┴───────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nshape: (3, 3)\n┌─────┬──────┬───────┐\n│ id  ┆ name ┆ score │\n│ --- ┆ ---  ┆ ---   │\n│ i32 ┆ str  ┆ i32   │\n╞═════╪══════╪═══════╡\n│ 1   ┆ a    ┆ null  │\n│ 2   ┆ b    ┆ 90    │\n│ 3   ┆ c    ┆ 80    │\n└─────┴──────┴───────┘\n"
         }
       ]
     },
@@ -257,7 +267,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nSORT BY [col(\"best\")]\n  AGGREGATE[maintain_order: false]\n    [col(\"score\").max().alias(\"best\")] BY [col(\"lang\")]\n    FROM\n    FILTER col(\"score\") > 85\n    FROM\n      DF [\"name\", \"lang\", \"score\"]; PROJECT */3 COLUMNS\nshape: (3, 2)\n┌───────┬──────┐\n│ lang  ┆ best │\n│ ---   ┆ ---  │\n│ str   ┆ i32  │\n╞═══════╪══════╡\n│ cobol ┆ 87   │\n│ rust  ┆ 92   │\n│ c     ┆ 95   │\n└───────┴──────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nSORT BY [col(\"best\")]\n  AGGREGATE[maintain_order: false]\n    [col(\"score\").max().alias(\"best\")] BY [col(\"lang\")]\n    FROM\n    FILTER col(\"score\") > 85\n    FROM\n      DF [\"name\", \"lang\", \"score\"]; PROJECT */3 COLUMNS\nshape: (3, 2)\n┌───────┬──────┐\n│ lang  ┆ best │\n│ ---   ┆ ---  │\n│ str   ┆ i32  │\n╞═══════╪══════╡\n│ cobol ┆ 87   │\n│ rust  ┆ 92   │\n│ c     ┆ 95   │\n└───────┴──────┘\n"
         }
       ]
     },
@@ -299,7 +309,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "shape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nSORT BY [col(\"best\")]\n  AGGREGATE[maintain_order: false]\n    [col(\"score\").max().alias(\"best\")] BY [col(\"lang\")]\n    FROM\n    FILTER col(\"score\") > 85\n    FROM\n      DF [\"name\", \"lang\", \"score\"]; PROJECT */3 COLUMNS\nshape: (2, 3)\n┌───────┬──────┬─────┐\n│ group ┆ mean ┆ sum │\n│ ---   ┆ ---  ┆ --- │\n│ str   ┆ f64  ┆ f64 │\n╞═══════╪══════╪═════╡\n│ a     ┆ 2.0  ┆ 4.0 │\n│ b     ┆ 3.0  ┆ 6.0 │\n└───────┴──────┴─────┘\n"
+          "text": "shape: (2, 2)\n┌─────┬─────┐\n│ a   ┆ b   │\n│ --- ┆ --- │\n│ i32 ┆ i32 │\n╞═════╪═════╡\n│ 2   ┆ 5   │\n│ 3   ┆ 6   │\n└─────┴─────┘\nshape=(3, 3) cols=[\"name\", \"lang\", \"score\"]\nSORT BY [col(\"best\")]\n  AGGREGATE[maintain_order: false]\n    [col(\"score\").max().alias(\"best\")] BY [col(\"lang\")]\n    FROM\n    FILTER col(\"score\") > 85\n    FROM\n      DF [\"name\", \"lang\", \"score\"]; PROJECT */3 COLUMNS\nshape: (2, 3)\n┌───────┬──────┬─────┐\n│ group ┆ mean ┆ sum │\n│ ---   ┆ ---  ┆ --- │\n│ str   ┆ f64  ┆ f64 │\n╞═══════╪══════╪═════╡\n│ a     ┆ 2.0  ┆ 4.0 │\n│ b     ┆ 3.0  ┆ 6.0 │\n└───────┴──────┴─────┘\n"
         }
       ]
     },

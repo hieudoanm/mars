@@ -38,6 +38,15 @@ function moving_average(values, window)
     end
     return totals
 end
+moving_average([1.0, 2.0, 3.0, 4.0], 2)
+```
+
+```text
+4-element Vector{Float64}:
+ 1.0
+ 1.5
+ 2.5
+ 3.5
 ```
 
 A Python user can read this and understand most of it immediately. The differences are minor and intentional: Julia uses 1-based indexing, `push!` for in-place mutation, and `end` instead of indentation. The learning curve is shallow enough that many Julia tutorials start with "if you know Python, you already know Julia."
@@ -159,6 +168,12 @@ end
 report("Project Mars Julia kernel is alive", "julia", "shared session")
 ```
 
+```text
+Project Mars Julia kernel is alive
+  julia
+  shared session
+```
+
 ## Values and types
 
 Julia values carry concrete types: `Int64`, `Float64`, `String`, `Bool`,
@@ -183,8 +198,6 @@ report(
 ```
 
 ```text
-  julia
-  shared session
 values
   language = Julia (String)
   year = 2026 (Int64)
