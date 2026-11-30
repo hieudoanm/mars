@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName,
     images: [
       {
-        url: `${siteUrl}/og-image.png`,
+        url: `${siteUrl}/og.png`,
         width: 1200,
         height: 630,
         alt: 'Project Mars Blog Series',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: `Series | ${siteName} Blog`,
     description:
       'Explore curated series on programming languages, notebook platforms, Jupyter kernels, data science libraries, and machine learning.',
-    images: [`${siteUrl}/og-image.png`],
+    images: [`${siteUrl}/og.png`],
   },
 };
 
