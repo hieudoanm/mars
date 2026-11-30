@@ -9,7 +9,8 @@
       "id": "cell-1",
       "cell_type": "markdown",
       "source": "# Why Julia?\n\nJulia was designed from the ground up for scientific computing. It walks like Python, runs like C, and makes high-performance numerical work feel natural. The reasons it exists say a lot about what data scientists actually need: approachability without sacrificing speed.\n\n## Set up the Julia runtime\n\nJulia cells need the `julia` executable on your PATH:\n\n```bash\nbrew install julia          # macOS\nsudo apt install julia      # Debian / Ubuntu\nsudo dnf install julia      # Fedora\nsudo pacman -S julia        # Arch Linux\n# or download the official installer from https://julialang.org/downloads/\n```\n\nVerify with `julia --version`, or run `mars notebook doctor` to check every runtime at once.\n## Walks like Python\n\nJulia's syntax is intentionally familiar to Python and MATLAB users. No semicolons, no type annotations required, and a REPL that encourages exploration:",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-2",
@@ -23,27 +24,35 @@
       "id": "cell-3",
       "cell_type": "markdown",
       "source": "A Python user can read this and understand most of it immediately. The differences are minor and intentional: Julia uses 1-based indexing, `push!` for in-place mutation, and `end` instead of indentation. The learning curve is shallow enough that many Julia tutorials start with \"if you know Python, you already know Julia.\"\n\n## Runs like C\n\nThe same function runs at near-C speed because Julia compiles through LLVM. The hot loops become native machine code, not bytecode interpretation. A tight numerical loop in Julia does not need to delegate to a C extension — it _is_ compiled to native code from the start.\n\nThis changes the tradeoffs:\n\n- **No performance tax for loops.** You can write a naive algorithm and it will be fast enough for many workloads.\n- **No boundary between \"Python code\" and \"C code.\"** The same language handles high-level orchestration and low-level optimization.\n- **Just-in-time compilation.** Functions are compiled on first use, so startup is slower but repeated calls are fast.\n\nJulia's designers realized that data scientists write loops, not just high-level library calls. Making those loops fast without leaving the language is a real productivity win.\n\n## Multiple dispatch\n\nJulia's signature feature is multiple dispatch: the language chooses which method to call based on the types of all arguments, not just the first one.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-4",
       "cell_type": "code",
-      "source": "area(rectangle::Rectangle) = rectangle.width * rectangle.height\narea(circle::Circle) = π * circle.radius^2\n",
+      "source": "struct Rectangle\n    width::Float64\n    height::Float64\nend\n\nstruct Circle\n    radius::Float64\nend\n\n# Multiple dispatch picks the method matching the argument types.\narea(rectangle::Rectangle) = rectangle.width * rectangle.height\narea(circle::Circle) = π * circle.radius^2\n\narea(Rectangle(3.0, 4.0))   # -> 12.0\narea(Circle(2.0))           # -> 12.566...\n",
       "metadata": {},
       "execution_count": 2,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "12.566370614359172"
+        }
+      ]
     },
     {
       "id": "cell-5",
       "cell_type": "markdown",
       "source": "This makes code generic and extensible. You can add a new type with an `area` method without touching the original functions, and the language will route calls correctly. Python can do this with single dispatch and some metaprogramming, but Julia makes it the default and the fast path.\n\nMultiple dispatch enables:\n\n- **Composable libraries.** Different packages can extend the same functions without coordination.\n- **Generic algorithms.** One implementation works on many types automatically.\n- **No inheritance hierarchies.** You don't need to structure your types around a shared base class.\n\n## The ecosystem is growing\n\nJulia is younger than Python, but its ecosystem has matured rapidly:\n\n- **DataFrames.jl** — tabular data manipulation\n- **Flux.jl** — machine learning with automatic differentiation\n- **DifferentialEquations.jl** — solving ODEs and PDEs\n- **Makie.jl** — plotting and visualization\n- **JuliaPy** — calling Python from Julia\n\nEach package benefits from Julia's performance and multiple dispatch. A plotting library can define methods for custom types without knowing them in advance, and a differential equation solver can accept any array-like type.\n\n## What Julia costs\n\nThe same design choices that make Julia fast create trade-offs:\n\n- **Compilation latency.** The first call to a function triggers JIT compilation, which can be slow for complex functions. Warm runs are fast, but startup time is higher than interpreted languages.\n- **Package loading time.** Julia packages can take time to precompile on first use, especially when using many dependencies.\n- **Smaller community.** The ecosystem is growing but still smaller than Python's; fewer libraries and less Stack Overflow knowledge.\n- **1-based indexing.** Coming from Python or R requires adjusting mental models for array and string indexing.\n\nNone of this made Julia a bad choice — it made it a _different_ choice, optimized for performance-first development without sacrificing the REPL experience.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-6",
       "cell_type": "markdown",
       "source": "## Try it in Project Mars\n\nJulia cells evaluate inside the `MarsKernel` module in a persistent session. The last expression of a cell is displayed via its MIME representations, `display()` publishes rich mime bundles, and `readline()` asks the kernel for input.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-7",
@@ -51,7 +60,12 @@
       "source": "# Cells share the MarsKernel module; the last expression displays automatically.\nsepal_lengths = [5.1, 4.9, 4.7, 4.6, 5.0]\n\nsum(sepal_lengths) / length(sepal_lengths)   # -> 4.86\n",
       "metadata": {},
       "execution_count": 3,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "4.859999999999999"
+        }
+      ]
     },
     {
       "id": "cell-8",
@@ -59,13 +73,405 @@
       "source": "# display() publishes MIME bundles; `ans` holds the last displayed value.\ndisplay(\"MarsKernel: hello from Julia\")\nans\n",
       "metadata": {},
       "execution_count": 4,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "4.859999999999999"
+        },
+        {
+          "type": "mime_bundle",
+          "data": {
+            "image/svg+xml": "MarsKernel: hello from Julia",
+            "text/html": "MarsKernel: hello from Julia",
+            "text/latex": "MarsKernel: hello from Julia",
+            "text/plain": "\"MarsKernel: hello from Julia\""
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-intro",
+      "cell_type": "markdown",
+      "source": "## Julia basics\n\nA guided tour of the core syntax — variables, control flow, functions, and the standard library. Every cell runs live in this notebook, in order.",
+      "metadata": {},
       "outputs": []
+    },
+    {
+      "id": "language-julia-tour-d1eadba0",
+      "cell_type": "markdown",
+      "source": "## Your first code cell\n\nThe next cell defines a tiny `report()` helper that prints labelled output.\nIt stays available to every later cell, just like a function defined at the\ntop of a script.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-a0df09be",
+      "cell_type": "code",
+      "source": "function report(title, lines...)\n    println(title)\n    for line in lines\n        println(\"  \", line)\n    end\nend\n\nreport(\"Project Mars Julia kernel is alive\", \"julia\", \"shared session\")",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 5,
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-3ec7d553",
+      "cell_type": "markdown",
+      "source": "## Values and types\n\nJulia values carry concrete types: `Int64`, `Float64`, `String`, `Bool`,\nand `Nothing` (`nothing`). Types are inferred; annotate with `::` when you\nwant to be explicit.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-f0c3f2a4",
+      "cell_type": "code",
+      "source": "language = \"Julia\"\nyear = 2026\npi = 3.141592653589793\nis_fun = true\nnothing_val = nothing\n\nreport(\n    \"values\",\n    string(\"language = \", language, \" (\", typeof(language), \")\"),\n    string(\"year = \", year, \" (\", typeof(year), \")\"),\n    string(\"pi = \", pi, \" (\", typeof(pi), \")\"),\n    string(\"is_fun = \", is_fun, \" (\", typeof(is_fun), \")\"),\n    string(\"nothing_val = \", nothing_val, \" (\", typeof(nothing_val), \")\"),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "  julia\n  shared session\nvalues\n  language = Julia (String)\n  year = 2026 (Int64)\n  pi = 3.141592653589793 (Float64)\n  is_fun = true (Bool)\n  nothing_val = nothing (Nothing)\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-35a1067c",
+      "cell_type": "markdown",
+      "source": "## Operators and arithmetic\n\nJulia has the usual arithmetic operators plus `÷` (division), `\\` (integer\ndivision), `%` (remainder), `^` (power), and rational/irrational literals\nlike `1//3` and `sqrt(2)`. Integer overflow wraps; use `BigInt` for\narbitrary precision.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-bc5da240",
+      "cell_type": "code",
+      "source": "a = 17\nb = 5\n\nreport(\n    \"arithmetic\",\n    string(\"a + b = \", a + b),\n    string(\"a - b = \", a - b),\n    string(\"a * b = \", a * b),\n    string(\"a / b = \", a / b, \"  (true division -> float)\"),\n    string(\"div(a, b) = \", div(a, b), \"  (integer division)\"),\n    string(\"a % b = \", a % b, \"  (remainder)\"),\n    string(\"a ^ b = \", a ^ b, \"  (power)\"),\n    string(\"1 // 3 = \", 1 // 3, \"  (rational)\"),\n    string(\"a > b && b > 0 -> \", a > b && b > 0),\n    string(\"!is_fun -> \", !is_fun),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "arithmetic\n  a + b = 22\n  a - b = 12\n  a * b = 85\n  a / b = 3.4  (true division -> float)\n  div(a, b) = 3  (integer division)\n  a % b = 2  (remainder)\n  a ^ b = 1419857  (power)\n  1 // 3 = 1//3  (rational)\n  a > b && b > 0 -> true\n  !is_fun -> false\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-1f1fb46b",
+      "cell_type": "markdown",
+      "source": "## Strings\n\nStrings are immutable UTF-8 sequences. Interpolation with `$name` and\n`$(expr)` is the idiomatic way to build text; `repr` shows the quoted form.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-a5fd48b9",
+      "cell_type": "code",
+      "source": "name = \"mars\"\nshout = uppercase(name)\nslug = replace(lowercase(shout), \" \" => \"-\")\nwords = split(\"interactive notebooks are fun\")\njoined = join(words, \" | \")\n\nreport(\n    \"strings\",\n    string(\"name = \", repr(name)),\n    string(\"shout = \", shout),\n    string(\"slug = \", slug),\n    string(\"words = \", words),\n    string(\"joined = \", repr(joined)),\n    string(\"count of 'o' in joined = \", count(==('o'), joined)),\n    string(\"first 10 chars = \", first(joined, 10)),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "strings\n  name = \"mars\"\n  shout = MARS\n  slug = mars\n  words = SubString{String}[\"interactive\", \"notebooks\", \"are\", \"fun\"]\n  joined = \"interactive | notebooks | are | fun\"\n  count of 'o' in joined = 3\n  first 10 chars = interactiv\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-72996e00",
+      "cell_type": "markdown",
+      "source": "## Arrays\n\n`Vector` is Julia's 1-D array; `Matrix` is 2-D; `Array{T,N}` is N-D.\nIndexing is 1-based: `v[1]` is the first element. Arrays are mutable and\ncan hold any type, but homogeneous arrays are faster.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-acb6f80d",
+      "cell_type": "code",
+      "source": "numbers = [1, 2, 3, 4, 5]\npush!(numbers, 6)\nappend!(numbers, [7, 8])\nevens = [n for n in numbers if iseven(n)]\nsquares = [n^2 for n in numbers]\nfirst_three = numbers[1:3]\nlast = pop!(numbers)\n\nreport(\n    \"arrays\",\n    string(\"numbers = \", numbers),\n    string(\"length = \", length(numbers)),\n    string(\"sum = \", sum(numbers)),\n    string(\"evens = \", evens),\n    string(\"squares = \", squares),\n    string(\"first_three = \", first_three),\n    string(\"popped = \", last),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "arrays\n  numbers = [1, 2, 3, 4, 5, 6, 7]\n  length = 7\n  sum = 28\n  evens = [2, 4, 6, 8]\n  squares = [1, 4, 9, 16, 25, 36, 49, 64]\n  first_three = [1, 2, 3]\n  popped = 8\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-4a67a209",
+      "cell_type": "markdown",
+      "source": "## Broadcasting\n\nJulia's killer feature: `f.(x)` applies `f` elementwise, and arithmetic\noperators broadcast too — `xs .+ ys`, `xs .* 2`. No explicit loops needed\nfor elementwise math.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-1ad32207",
+      "cell_type": "code",
+      "source": "xs = [1.0, 2.0, 3.0, 4.0]\nys = [10.0, 20.0, 30.0, 40.0]\n\ntwice = xs .* 2\nsums = xs .+ ys\nproducts = xs .* ys\nsines = sin.(xs)\n\nreport(\n    \"broadcasting\",\n    string(\"xs = \", xs),\n    string(\"xs .* 2 = \", twice),\n    string(\"xs .+ ys = \", sums),\n    string(\"xs .* ys = \", products),\n    string(\"sin.(xs) = \", round.(sines; digits=4)),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "broadcasting\n  xs = [1.0, 2.0, 3.0, 4.0]\n  xs .* 2 = [2.0, 4.0, 6.0, 8.0]\n  xs .+ ys = [11.0, 22.0, 33.0, 44.0]\n  xs .* ys = [10.0, 40.0, 90.0, 160.0]\n  sin.(xs) = [0.8415, 0.9093, 0.1411, -0.7568]\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-c122237e",
+      "cell_type": "markdown",
+      "source": "## Ranges and tuples\n\n`a:b` and `a:b:c` are lazy `UnitRange`/`StepRange` values — memory-free\nsequences. Tuples `(1, 2)` are immutable fixed-size collections; named\ntuples `(x=1, y=2)` add field access.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-99ae85bc",
+      "cell_type": "code",
+      "source": "r = 1:5\nstep = 0:2:10\npoint = (3, 4)\npair = (x = 3, y = 4)\nmaterialized = collect(r)\n\nreport(\n    \"ranges and tuples\",\n    string(\"1:5 = \", r, \" (\", typeof(r), \")\"),\n    string(\"0:2:10 = \", step),\n    string(\"collect(1:5) = \", materialized),\n    string(\"point = \", point, \", sum = \", sum(point)),\n    string(\"pair.y = \", pair.y, \", pair[2] = \", pair[2]),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "ranges and tuples\n  1:5 = 1:5 (UnitRange{Int64})\n  0:2:10 = 0:2:10\n  collect(1:5) = [1, 2, 3, 4, 5]\n  point = (3, 4), sum = 7\n  pair.y = 4, pair[2] = 4\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-c52eba08",
+      "cell_type": "markdown",
+      "source": "## Dictionaries and sets\n\n`Dict` maps keys to values; `Set` stores unique items. Both are unordered\nhash collections with fast lookup.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-9be30e21",
+      "cell_type": "code",
+      "source": "config = Dict(\"language\" => \"julia\", \"version\" => 1, \"kernel\" => \"mars\")\nlookup = Dict(:alpha => 1, :beta => 2)\nlookup[:gamma] = 3\nunique = Set([1, 2, 2, 3, 3, 3])\n\nreport(\n    \"dicts and sets\",\n    string(\"config[\\\"kernel\\\"] = \", config[\"kernel\"]),\n    string(\"get(config, \\\"missing\\\", \\\"fallback\\\") = \", get(config, \"missing\", \"fallback\")),\n    string(\"lookup[:beta] = \", lookup[:beta]),\n    string(\"unique = \", sort!(collect(unique))),\n    string(\"haskey(config, \\\"language\\\") = \", haskey(config, \"language\")),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "dicts and sets\n  config[\"kernel\"] = mars\n  get(config, \"missing\", \"fallback\") = fallback\n  lookup[:beta] = 2\n  unique = [1, 2, 3]\n  haskey(config, \"language\") = true\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-7280c132",
+      "cell_type": "markdown",
+      "source": "## Control flow\n\n`if`/`elseif`/`else`, `for`, `while`, and the ternary `cond ? a : b` cover\nbranching and iteration. `for` works over any iterable, including ranges\nand generators.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-794fda69",
+      "cell_type": "code",
+      "source": "function grade(s)\n    if s >= 90\n        return \"A\"\n    elseif s >= 80\n        return \"B\"\n    elseif s >= 70\n        return \"C\"\n    else\n        return \"F\"\n    end\nend\n\nscore = 87\ncount = 0\nwhile count < 3\n    global count\n    count += 1\nend\nlabel = score >= 60 ? \"pass\" : \"fail\"\n\nreport(\n    \"control flow\",\n    string(\"grade(\", score, \") = \", grade(score)),\n    string(\"while loop ran \", count, \" times\"),\n    string(\"label = \", label),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "control flow\n  grade(87) = B\n  while loop ran 3 times\n  label = pass\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-39c9b541",
+      "cell_type": "markdown",
+      "source": "## Functions\n\n`function name(args) ... end` or the short form `f(x) = expr` defines\nfunctions. Keyword arguments use `;`, defaults use `=`, and `...` splats.\nJulia's multiple dispatch picks the method by argument *types*.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-def11d03",
+      "cell_type": "code",
+      "source": "function greet(name; greeting=\"Hello\", punctuation=\"!\")\n    return greeting * \", \" * name * punctuation\nend\n\nsquare(x) = x^2\napply_twice(f, x) = f(f(x))\n\nreport(\n    \"functions\",\n    greet(\"Project Mars\"),\n    greet(\"Project Mars\"; greeting=\"Hi\", punctuation=\"?\"),\n    string(\"apply_twice(square, 3) = \", apply_twice(square, 3)),\n    string(\"typeof(square) = \", typeof(square)),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "functions\n  Hello, Project Mars!\n  Hi, Project Mars?\n  apply_twice(square, 3) = 81\n  typeof(square) = typeof(Main.MarsKernel.square)\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-637ce37c",
+      "cell_type": "markdown",
+      "source": "## Multiple dispatch\n\nJulia picks methods by the types of *all* arguments — no classes needed.\nDefine the same function name for different signatures and Julia chooses\nat call time.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-f2d9cb4c",
+      "cell_type": "code",
+      "source": "describe(x::Number) = \"a number: \" * string(x)\ndescribe(x::AbstractString) = \"a string: \" * x\ndescribe(x) = \"something else: \" * sprint(show, x)\n\nreport(\n    \"multiple dispatch\",\n    describe(42),\n    describe(\"hello\"),\n    describe([1, 2]),\n    describe(3.14),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "multiple dispatch\n  a number: 42\n  a string: hello\n  something else: [1, 2]\n  a number: 3.14\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-685bacce",
+      "cell_type": "markdown",
+      "source": "## Anonymous functions and do-blocks\n\n`x -> x^2` is an anonymous function. `do` syntax passes a function as the\nlast argument — common with `open`, `foreach`, and friends.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-0c3f87b8",
+      "cell_type": "code",
+      "source": "anon_square = x -> x^2\nmap_twice = f -> x -> f(f(x))\n\nforeach(println, [\"a\", \"b\", \"c\"])\n\nreport(\n    \"anonymous functions\",\n    string(\"anon_square(9) = \", anon_square(9)),\n    string(\"map_twice(anon_square)(2) = \", map_twice(anon_square)(2)),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "a\nb\nc\nanonymous functions\n  anon_square(9) = 81\n  map_twice(anon_square)(2) = 16\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-8f850432",
+      "cell_type": "markdown",
+      "source": "## Structs\n\n`struct` defines composite types with typed fields. `mutable struct` allows\nfield assignment. Constructors are just functions; add outer constructors\nfor validation.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-1bf73baf",
+      "cell_type": "code",
+      "source": "struct Point\n    x::Float64\n    y::Float64\nend\n\nmutable struct Counter\n    value::Int\nend\n\nfunction Point(x::Real, y::Real)\n    return Point(Float64(x), Float64(y))\nend\n\np = Point(3, 4)\nc = Counter(0)\nc.value += 1\n\nreport(\n    \"structs\",\n    string(\"p = \", p, \" typeof = \", typeof(p)),\n    string(\"p.x + p.y = \", p.x + p.y),\n    string(\"c.value = \", c.value),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "structs\n  p = Main.MarsKernel.Point(3.0, 4.0) typeof = Main.MarsKernel.Point\n  p.x + p.y = 7.0\n  c.value = 1\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-305a2e7c",
+      "cell_type": "markdown",
+      "source": "## Exceptions\n\nErrors raise exceptions. `try`/`catch`/`finally` handles them; `catch e`\nbinds the exception. `error(\"msg\")` raises an `ErrorException`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-bcd3f19d",
+      "cell_type": "code",
+      "source": "function parse_int(text)\n    try\n        return parse(Int, text)\n    catch e\n        return \"not a number: \" * sprint(showerror, e)\n    end\nend\n\nresults = String[]\nfor value in [\"42\", \"3.14\", \"mars\", \"\"]\n    push!(results, repr(value) * \" -> \" * repr(parse_int(value)))\nend\n\ntry\n    error(\"boom\")\ncatch e\n    report(\n        \"exceptions\",\n        results...,\n        string(\"error(\\\"boom\\\") raised \", typeof(e), \": \", sprint(showerror, e)),\n    )\nend",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "exceptions\n  \"42\" -> 42\n  \"3.14\" -> \"not a number: ArgumentError: invalid base 10 digit '.' in \\\"3.14\\\"\"\n  \"mars\" -> \"not a number: ArgumentError: invalid base 10 digit 'm' in \\\"mars\\\"\"\n  \"\" -> \"not a number: ArgumentError: input string is empty or only contains whitespace\"\n  error(\"boom\") raised ErrorException: boom\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-cd02641e",
+      "cell_type": "markdown",
+      "source": "## Iterators\n\nJulia separates iteration from collection: `1:10`, generators, and custom\niterators all work with `for`, `collect`, `map`, `sum`, and friends.\n`Iterators` stdlib adds `flatten`, `partition`, `take`, and more.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-08445aa2",
+      "cell_type": "code",
+      "source": "function countdown(n)\n    return (i for i in n:-1:1)\nend\n\nfunction running_total(values)\n    total = 0\n    return (total += v for v in values)\nend\n\nit = iterate([10, 20, 30])\nfirst_two = Iterators.take(countdown(5), 2) |> collect\ntotals = collect(running_total([1, 2, 3, 4]))\n\nreport(\n    \"iterators\",\n    string(\"iterate([10,20,30]) = \", it),\n    string(\"countdown(5) first two = \", first_two),\n    string(\"running totals = \", totals),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "iterators\n  iterate([10,20,30]) = (10, 2)\n  countdown(5) first two = [5, 4]\n  running totals = [1, 3, 6, 10]\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-c4c5c643",
+      "cell_type": "markdown",
+      "source": "## Standard-library tour\n\nJulia Base plus bundled stdlibs cover a lot: `Printf` for formatted\noutput, `Dates` for dates, `Statistics` for mean/stdev, `Random` for\nrandomness, `Printf`/`Markdown` for rich display, and `LinearAlgebra` for\nvectors and matrices.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-2897e6e2",
+      "cell_type": "code",
+      "source": "using Printf, Dates, Statistics, Random, LinearAlgebra\n\nRandom.seed!(42)\nvalues = rand(1:100, 20)\nv = [1.0, 2.0, 3.0]\n\nreport(\n    \"stdlib\",\n    @sprintf(\"mean = %.2f, std = %.2f\", mean(values), std(values)),\n    string(\"det([1 2; 3 4]) = \", det([1 2; 3 4])),\n    string(\"v' * v = \", v' * v),\n    string(\"today = \", today()),\n    string(\"rand string-ish = \", join(rand('a':'z', 8))),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "stdlib\n  mean = 45.65, std = 18.90\n  det([1 2; 3 4]) = -2.0\n  v' * v = 14.0\n  today = 2026-11-30\n  rand string-ish = cnfpkilw\n"
+        }
+      ]
+    },
+    {
+      "id": "language-julia-tour-b04b02c8",
+      "cell_type": "markdown",
+      "source": "## Recap\n\nYou have seen the core of Julia:\n\n- concrete types: `Int`, `Float64`, `String`, `Bool`, `Nothing`\n- `Vector`/`Matrix`/`Array`, ranges, tuples, named tuples\n- broadcasting with `.` and comprehensions\n- `Dict`, `Set`\n- `if`/`for`/`while`, functions, anonymous functions, multiple dispatch\n- `struct`, exceptions, iterators, and stdlib tools\n\nEverything ran in one persistent session — variables defined early are\nstill here.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-julia-tour-74d5b544",
+      "cell_type": "code",
+      "source": "sample = [n^2 for n in 1:5]\nreport(\n    \"recap\",\n    string(\"language = \", language),\n    string(\"sum(numbers) = \", sum(numbers)),\n    string(\"sample squares = \", sample),\n    string(\"config[\\\"kernel\\\"] = \", config[\"kernel\"]),\n)",
+      "metadata": {
+        "language": "julia"
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "recap\n  language = Julia\n  sum(numbers) = 28\n  sample squares = [1, 4, 9, 16, 25]\n  config[\"kernel\"] = mars\n"
+        }
+      ]
     },
     {
       "id": "cell-9",
       "cell_type": "markdown",
       "source": "## Where Project Mars fits\n\nProject Mars does not ask you to choose Julia over Python. It supports both in the same notebook environment, so you can use the right tool for each cell. What Project Mars offers with Julia is:\n\n- A persistent Julia subprocess with stateful execution\n- Interactive `readline()` for user input\n- MIME bundle output for rich rendering\n- Variable inspection and diagnostics\n- A notebook where the Julia code stays fast and readable\n\nJulia is where Python's approach (dynamic, interpreted) meets C's performance (compiled, native speed). Project Mars is where that approach lives in a multi-language notebook with Rust, Python, R, and C++ alongside it.\n\nJulia proved that data scientists want speed without leaving the REPL. Project Mars is for the workloads where that speed matters.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     }
   ]
 }

@@ -9,7 +9,8 @@
       "id": "cell-1",
       "cell_type": "markdown",
       "source": "# Why Python?\n\nPython was not designed for data science. It was designed in the late 1980s as a general-purpose scripting language — readable, batteries-included, friendly to beginners. It became the default language for scientific computing anyway, and the reasons say a lot about what people actually need from a tool.\n\n## Set up the Python runtime\n\nPython cells need `python3` (3.10 or newer) on your PATH:\n\n```bash\nbrew install python                  # macOS\nsudo apt install python3 python3-venv python3-pip   # Debian / Ubuntu\nsudo dnf install python3 python3-pip # Fedora\nsudo pacman -S python python-pip     # Arch Linux\nwinget install Python.Python.3       # Windows\n```\n\nVerify with `python3 --version`, or run `mars notebook doctor`. Packages for a notebook go through `%pip install …` inside a cell — no environment setup needed.\n## Readability as a feature\n\nPython's most famous design choice is that it uses whitespace for structure. There are no curly braces, no `end` keywords, no semicolons. A function looks like what it does:",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-2",
@@ -23,13 +24,15 @@
       "id": "cell-3",
       "cell_type": "markdown",
       "source": "For a language people read as much as they write — in notebooks, in tutorials, in code review — that matters more than it looks. Python lowered the barrier to entry so far that \"I can read this\" became \"I can write this.\"\n\n## The ecosystem did the rest\n\nA language is only as useful as its libraries, and Python's ecosystem compounded over three decades:\n\n- **NumPy** made array math fast by pushing the hot loops into C.\n- **pandas** made tabular data feel like a first-class object.\n- **scikit-learn, PyTorch, TensorFlow** made machine learning accessible to people who are not compiler engineers.\n- **Jupyter** gave all of it an interactive home.\n\nEach layer made the next one easier to adopt. By the time a serious alternative appeared, Python had a decade of tutorials, Stack Overflow answers, and institutional knowledge behind it.\n\n## What Python costs\n\nThe same properties that made Python approachable create real structural costs:\n\n- **The interpreter.** Python executes bytecode through a virtual machine. A tight loop in pure Python is slow — so slow that numerical code quietly delegates to C extensions. The \"Python\" in a data science stack is often a thin orchestration layer over native code.\n- **The GIL.** The Global Interpreter Lock means only one thread executes Python bytecode at a time. Parallelism requires multiprocessing (with its own memory and serialization costs) or a different runtime entirely.\n- **Dynamic typing.** Types are checked at runtime, so a wrong assumption surfaces as an exception mid-analysis — often after expensive computation has already run.\n- **Dependency weight.** A \"simple\" Python environment is rarely simple. Versions conflict, binaries need compiling, and reproducing someone else's analysis means reproducing their entire environment.\n\nNone of this made Python a bad choice — it made it a _specific_ choice, optimized for approachability and ecosystem breadth rather than raw performance or deployment simplicity.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-4",
       "cell_type": "markdown",
       "source": "## Try it in Project Mars\n\nPython cells in Mars run in a **persistent interpreter session**: bindings survive across cells, the last expression of each cell is displayed automatically, and `display()` publishes MIME bundles for rich output. `%pip install …` adds packages, `!command` escapes to the shell, and `input()` asks the kernel for a line.\n\nThis notebook keeps state between cells — `sepal_lengths` defined here is still available in the next cell:",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     },
     {
       "id": "cell-5",
@@ -37,7 +40,12 @@
       "source": "# One shared session: this binding is visible to every later cell.\nsepal_lengths = [5.1, 4.9, 4.7, 4.6, 5.0]\nspecies = [\"setosa\"] * len(sepal_lengths)\n\nmean_sepal = sum(sepal_lengths) / len(sepal_lengths)\nmean_sepal\n",
       "metadata": {},
       "execution_count": 2,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "4.86"
+        }
+      ]
     },
     {
       "id": "cell-6",
@@ -45,7 +53,12 @@
       "source": "# Later cell — the earlier bindings are still here.\nf\"{species[0]}: mean sepal length = {mean_sepal:.2f} cm over {len(sepal_lengths)} flowers\"\n",
       "metadata": {},
       "execution_count": 3,
-      "outputs": []
+      "outputs": [
+        {
+          "type": "text",
+          "text": "'setosa: mean sepal length = 4.86 cm over 5 flowers'"
+        }
+      ]
     },
     {
       "id": "cell-7",
@@ -53,13 +66,360 @@
       "source": "# display() publishes MIME bundles; rich objects can define _repr_html_.\ndisplay({\n    \"text/plain\": \"mean sepal length = 4.86 cm\",\n    \"text/html\": \"<b>mean sepal length = 4.86 cm</b>\",\n}, raw=True)\n",
       "metadata": {},
       "execution_count": 4,
+      "outputs": [
+        {
+          "type": "mime_bundle",
+          "data": {
+            "text/html": "<b>mean sepal length = 4.86 cm</b>",
+            "text/plain": "mean sepal length = 4.86 cm"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-intro",
+      "cell_type": "markdown",
+      "source": "## Python basics\n\nA guided tour of the core syntax — variables, control flow, functions, and the standard library. Every cell runs live in this notebook, in order.",
+      "metadata": {},
       "outputs": []
+    },
+    {
+      "id": "language-python-tour-c611a80c",
+      "cell_type": "markdown",
+      "source": "## Your first code cell\n\nThe next cell defines a tiny `report()` helper that prints labelled output.\nIt stays available to every later cell, just like a function defined at the\ntop of a script.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-d62516d7",
+      "cell_type": "code",
+      "source": "def report(title, *lines):\n    print(title)\n    for line in lines:\n        print(\"  \" + str(line))\n\nreport(\"Project Mars Python kernel is alive\", \"python\", \"shared session\")",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Project Mars Python kernel is alive\n  python\n  shared session\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-ef8bb942",
+      "cell_type": "markdown",
+      "source": "## Variables and types\n\nPython is dynamically typed: names bind to objects, and types are inferred.\nThe built-in scalar types are `int`, `float`, `str`, `bool`, and `None`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-20afff8b",
+      "cell_type": "code",
+      "source": "language = \"Python\"\nyear = 2026\npi = 3.141592653589793\nis_fun = True\nnothing = None\n\nreport(\n    \"variables\",\n    f\"language = {language} ({type(language).__name__})\",\n    f\"year = {year} ({type(year).__name__})\",\n    f\"pi = {pi} ({type(pi).__name__})\",\n    f\"is_fun = {is_fun} ({type(is_fun).__name__})\",\n    f\"nothing = {nothing} ({type(nothing).__name__})\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "variables\n  language = Python (str)\n  year = 2026 (int)\n  pi = 3.141592653589793 (float)\n  is_fun = True (bool)\n  nothing = None (NoneType)\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-aa3a0ae3",
+      "cell_type": "markdown",
+      "source": "## Operators and arithmetic\n\nPython has the usual arithmetic operators plus `//` (floor division), `%`\n(modulo), `**` (power), and `@` (matrix multiply for libraries like NumPy).\nComparisons return `bool`, and `and`/`or`/`not` work on truthiness.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-72d316ab",
+      "cell_type": "code",
+      "source": "a = 17\nb = 5\n\nreport(\n    \"arithmetic\",\n    f\"{a} + {b} = {a + b}\",\n    f\"{a} - {b} = {a - b}\",\n    f\"{a} * {b} = {a * b}\",\n    f\"{a} / {b} = {a / b}  (true division -> float)\",\n    f\"{a} // {b} = {a // b}  (floor division)\",\n    f\"{a} % {b} = {a % b}  (remainder)\",\n    f\"{a} ** {b} = {a ** b}  (power)\",\n    f\"{a} > {b} and {b} > 0 -> {a > b and b > 0}\",\n    f\"not is_fun -> {not is_fun}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "arithmetic\n  17 + 5 = 22\n  17 - 5 = 12\n  17 * 5 = 85\n  17 / 5 = 3.4  (true division -> float)\n  17 // 5 = 3  (floor division)\n  17 % 5 = 2  (remainder)\n  17 ** 5 = 1419857  (power)\n  17 > 5 and 5 > 0 -> True\n  not is_fun -> False\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-7c65d848",
+      "cell_type": "markdown",
+      "source": "## Strings\n\nStrings are immutable sequences of characters. f-strings (`f\"...\"`) are the\nidiomatic way to interpolate values, and strings have a rich set of methods\nfor searching, splitting, replacing, and formatting.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-7b508fa5",
+      "cell_type": "code",
+      "source": "name = \"mars\"\nshout = name.upper()\nslug = shout.lower().replace(\" \", \"-\")\nwords = \"interactive notebooks are fun\".split()\njoined = \" | \".join(words)\n\nreport(\n    \"strings\",\n    f\"name = {name!r}\",\n    f\"shout = {shout!r}\",\n    f\"slug = {slug!r}\",\n    f\"words = {words}\",\n    f\"joined = {joined!r}\",\n    f\"count of 'o' in joined: {joined.count('o')}\",\n    f\"first 10 chars: {joined[:10]!r}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "strings\n  name = 'mars'\n  shout = 'MARS'\n  slug = 'mars'\n  words = ['interactive', 'notebooks', 'are', 'fun']\n  joined = 'interactive | notebooks | are | fun'\n  count of 'o' in joined: 3\n  first 10 chars: 'interactiv'\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-1c4314c4",
+      "cell_type": "markdown",
+      "source": "## Lists\n\n`list` is Python's workhorse mutable sequence. Lists are ordered,\nheterogeneous, and support indexing, slicing, `append`, `extend`, `insert`,\n`pop`, `remove`, and `sort`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-b59de70e",
+      "cell_type": "code",
+      "source": "numbers = [1, 2, 3, 4, 5]\nnumbers.append(6)\nnumbers.extend([7, 8])\nevens = [n for n in numbers if n % 2 == 0]\nsquared = [n * n for n in numbers]\nfirst_three = numbers[:3]\nlast = numbers.pop()\n\nreport(\n    \"lists\",\n    f\"numbers = {numbers}\",\n    f\"len = {len(numbers)}\",\n    f\"sum = {sum(numbers)}\",\n    f\"evens = {evens}\",\n    f\"squared = {squared}\",\n    f\"first_three = {first_three}\",\n    f\"popped = {last}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "lists\n  numbers = [1, 2, 3, 4, 5, 6, 7]\n  len = 7\n  sum = 28\n  evens = [2, 4, 6, 8]\n  squared = [1, 4, 9, 16, 25, 36, 49, 64]\n  first_three = [1, 2, 3]\n  popped = 8\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-9aaf93d3",
+      "cell_type": "markdown",
+      "source": "## Tuples, dicts, and sets\n\n- `tuple` — immutable ordered sequence, often used for fixed records.\n- `dict` — hash map from keys to values; preserves insertion order.\n- `set` — unordered collection of unique hashable items.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-1c6eee6d",
+      "cell_type": "code",
+      "source": "point = (3, 4)\nconfig = {\"language\": \"python\", \"version\": 3, \"kernel\": \"mars\"}\nunique = {1, 2, 2, 3, 3, 3}\nlookup = dict(alpha=1, beta=2)\nlookup[\"gamma\"] = 3\n\nreport(\n    \"collections\",\n    f\"point = {point}, unpacked x,y = {point[0]},{point[1]}\",\n    f\"config['kernel'] = {config['kernel']!r}\",\n    f\"config.get('missing', 'fallback') = {config.get('missing', 'fallback')!r}\",\n    f\"unique = {sorted(unique)}\",\n    f\"lookup keys = {sorted(lookup)}\",\n    f\"lookup['beta'] = {lookup['beta']}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "collections\n  point = (3, 4), unpacked x,y = 3,4\n  config['kernel'] = 'mars'\n  config.get('missing', 'fallback') = 'fallback'\n  unique = [1, 2, 3]\n  lookup keys = ['alpha', 'beta', 'gamma']\n  lookup['beta'] = 2\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-d3a0bf66",
+      "cell_type": "markdown",
+      "source": "## Control flow\n\n`if`/`elif`/`else`, `for`, `while`, and the conditional expression\n`x if cond else y` cover branching and iteration. There is no `switch`;\nuse `if`/`elif` chains or dict dispatch.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-3fc34133",
+      "cell_type": "code",
+      "source": "score = 87\n\ndef grade(s):\n    if s >= 90:\n        return \"A\"\n    elif s >= 80:\n        return \"B\"\n    elif s >= 70:\n        return \"C\"\n    else:\n        return \"F\"\n\ncount = 0\nwhile count < 3:\n    count += 1\n\nlabel = \"pass\" if score >= 60 else \"fail\"\n\nreport(\n    \"control flow\",\n    f\"grade({score}) = {grade(score)}\",\n    f\"while loop ran {count} times\",\n    f\"label = {label!r}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "control flow\n  grade(87) = B\n  while loop ran 3 times\n  label = 'pass'\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-7ea48148",
+      "cell_type": "markdown",
+      "source": "## Functions\n\n`def` creates functions with positional, keyword, default, `*args`, and\n`**kwargs` parameters. Functions are first-class objects: they can be\npassed, returned, stored, and decorated. Docstrings document them.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-d2021d7a",
+      "cell_type": "code",
+      "source": "def greet(name, greeting=\"Hello\", punctuation=\"!\", **extra):\n    '''Return a greeting; extra kwargs are ignored for now.'''\n    return f\"{greeting}, {name}{punctuation}\"\n\ndef apply_twice(fn, value):\n    return fn(fn(value))\n\ndef shout(text):\n    return text.upper()\n\nreport(\n    \"functions\",\n    greet(\"Project Mars\"),\n    greet(\"Project Mars\", greeting=\"Hi\", punctuation=\"?\"),\n    f\"apply_twice(shout, 'hey') = {apply_twice(shout, 'hey')!r}\",\n    f\"greet.__doc__ = {greet.__doc__!r}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "functions\n  Hello, Project Mars!\n  Hi, Project Mars?\n  apply_twice(shout, 'hey') = 'HEY'\n  greet.__doc__ = 'Return a greeting; extra kwargs are ignored for now.'\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-8ddca753",
+      "cell_type": "markdown",
+      "source": "## Lambdas and comprehensions\n\n`lambda` makes small anonymous functions. Comprehensions build collections\nin one expression: `[expr for x in it if cond]`, plus dict and set\nvariants.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-9ac4a862",
+      "cell_type": "code",
+      "source": "words = [\"alpha\", \"beta\", \"gamma\", \"delta\"]\nlengths = {w: len(w) for w in words}\nlong_words = {w for w in words if len(w) > 4}\nsquare = lambda x: x * x\nnested = [(x, y) for x in range(3) for y in range(3) if x != y]\n\nreport(\n    \"comprehensions\",\n    f\"lengths = {lengths}\",\n    f\"long_words = {sorted(long_words)}\",\n    f\"square(9) = {square(9)}\",\n    f\"pairs = {nested}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "comprehensions\n  lengths = {'alpha': 5, 'beta': 4, 'gamma': 5, 'delta': 5}\n  long_words = ['alpha', 'delta', 'gamma']\n  square(9) = 81\n  pairs = [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)]\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-4a9b8090",
+      "cell_type": "markdown",
+      "source": "## Exceptions\n\nErrors raise exceptions. `try`/`except`/`else`/`finally` handles them;\n`raise` re-raises or creates new ones. Catch specific exceptions, not bare\n`except`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-d8f46168",
+      "cell_type": "code",
+      "source": "def parse_int(text):\n    try:\n        return int(text)\n    except ValueError as exc:\n        return f\"not a number: {exc}\"\n\nresults = []\nfor value in [\"42\", \"3.14\", \"mars\", \"\"]:\n    results.append(f\"{value!r} -> {parse_int(value)!r}\")\n\ntry:\n    risky = 1 / 0\nexcept ZeroDivisionError as exc:\n    report(\n        \"exceptions\",\n        *results,\n        f\"1/0 raised {type(exc).__name__}: {exc}\",\n    )",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "exceptions\n  '42' -> 42\n  '3.14' -> \"not a number: invalid literal for int() with base 10: '3.14'\"\n  'mars' -> \"not a number: invalid literal for int() with base 10: 'mars'\"\n  '' -> \"not a number: invalid literal for int() with base 10: ''\"\n  1/0 raised ZeroDivisionError: division by zero\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-0e11e3a9",
+      "cell_type": "markdown",
+      "source": "## Classes\n\n`class` defines types with `__init__`, methods, and attributes. Python uses\nduck typing and convention-based \"dunder\" methods (`__repr__`, `__len__`,\n`__eq__`, ...) for nice behaviour.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-ef249a4e",
+      "cell_type": "code",
+      "source": "class Notebook:\n    def __init__(self, title, cells=None):\n        self.title = title\n        self.cells = cells if cells is not None else []\n\n    def add(self, source):\n        self.cells.append(source)\n        return len(self.cells)\n\n    def __len__(self):\n        return len(self.cells)\n\n    def __repr__(self):\n        return f\"Notebook({self.title!r}, {len(self)} cells)\"\n\nnb = Notebook(\"Demo\")\nnb.add(\"x = 1\")\nnb.add(\"x + 1\")\n\nreport(\n    \"classes\",\n    repr(nb),\n    f\"len(nb) = {len(nb)}\",\n    f\"nb.cells = {nb.cells}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "classes\n  Notebook('Demo', 2 cells)\n  len(nb) = 2\n  nb.cells = ['x = 1', 'x + 1']\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-3a9d8614",
+      "cell_type": "markdown",
+      "source": "## Modules and imports\n\nThe standard library is large. `import module` binds the module;\n`from module import name` binds names directly. Common modules: `math`,\n`json`, `collections`, `itertools`, `functools`, `datetime`, `pathlib`,\n`re`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-35b94e7f",
+      "cell_type": "code",
+      "source": "import math\nimport json\nfrom collections import Counter, defaultdict\nfrom itertools import islice, chain\nfrom functools import reduce\nfrom datetime import date\n\ncounter = Counter(\"mississippi\")\ngroups = defaultdict(list)\nfor word in [\"a\", \"bb\", \"ccc\", \"dd\"]:\n    groups[len(word)].append(word)\nfirst_five_primes = list(islice((n for n in range(2, 100) if all(n % p for p in range(2, int(n**0.5) + 1))), 5))\ntotal = reduce(lambda acc, n: acc + n, [1, 2, 3, 4, 5], 0)\n\nreport(\n    \"modules\",\n    f\"math.factorial(6) = {math.factorial(6)}\",\n    f\"math.gcd(48, 36) = {math.gcd(48, 36)}\",\n    f\"Counter('mississippi') = {dict(counter)}\",\n    f\"groups = {dict(groups)}\",\n    f\"first five primes = {first_five_primes}\",\n    f\"reduce sum = {total}\",\n    f\"json.dumps({{'a': 1}}) = {json.dumps({'a': 1})}\",\n    f\"today = {date.today()}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "modules\n  math.factorial(6) = 720\n  math.gcd(48, 36) = 12\n  Counter('mississippi') = {'m': 1, 'i': 4, 's': 4, 'p': 2}\n  groups = {1: ['a'], 2: ['bb', 'dd'], 3: ['ccc']}\n  first five primes = [2, 3, 5, 7, 11]\n  reduce sum = 15\n  json.dumps({'a': 1}) = {\"a\": 1}\n  today = 2026-11-30\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-b31b52e3",
+      "cell_type": "markdown",
+      "source": "## Iterators and generators\n\nIterables can be consumed lazily. `iter()`/`next()` drive an iterator, and\na function containing `yield` is a generator — memory-efficient pipelines.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-2bc708e9",
+      "cell_type": "code",
+      "source": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\ndef running_total(values):\n    total = 0\n    for v in values:\n        total += v\n        yield total\n\nit = iter([10, 20, 30])\nfirst_two = list(islice(countdown(5), 2))\ntotals = list(running_total([1, 2, 3, 4]))\n\nreport(\n    \"generators\",\n    f\"next(it) x3 = {[next(it) for _ in range(3)]}\",\n    f\"countdown(5) first two = {first_two}\",\n    f\"running totals = {totals}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "generators\n  next(it) x3 = [10, 20, 30]\n  countdown(5) first two = [5, 4]\n  running totals = [1, 3, 6, 10]\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-1ba355f1",
+      "cell_type": "markdown",
+      "source": "## Standard-library tour\n\nA few more everyday tools: `pathlib` for paths, `re` for regular\nexpressions, `statistics` for quick stats, `random` for randomness, and\n`textwrap`/`string` for text.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-f5251bed",
+      "cell_type": "code",
+      "source": "import random\nimport re\nimport statistics\nimport string\nfrom pathlib import Path\n\nrandom.seed(42)\nwords = re.findall(r\"[a-z]+\", \"Project Mars notebooks are fun, really!\")\npath = Path(\"/tmp/mars-demo\") / \"notebook.mars\"\nletters = \"\".join(random.choices(string.ascii_lowercase, k=8))\nvalues = [random.randint(1, 100) for _ in range(20)]\n\nreport(\n    \"stdlib\",\n    f\"re.findall -> {words}\",\n    f\"path.name = {path.name!r}, suffix = {path.suffix!r}\",\n    f\"random letters = {letters!r}\",\n    f\"statistics.mean(values) = {statistics.mean(values):.2f}\",\n    f\"statistics.stdev(values) = {statistics.stdev(values):.2f}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "stdlib\n  re.findall -> ['roject', 'ars', 'notebooks', 'are', 'fun', 'really']\n  path.name = 'notebook.mars', suffix = '.mars'\n  random letters = 'qahftrxc'\n  statistics.mean(values) = 48.40\n  statistics.stdev(values) = 29.86\n"
+        }
+      ]
+    },
+    {
+      "id": "language-python-tour-ea8304fe",
+      "cell_type": "markdown",
+      "source": "## Recap\n\nYou have seen the core of Python:\n\n- dynamic typing with `int`, `float`, `str`, `bool`, `None`\n- `list`, `tuple`, `dict`, `set`\n- `if`/`for`/`while`, functions, lambdas, comprehensions\n- exceptions, classes, modules, generators\n- everyday standard-library tools\n\nEverything ran in one persistent session — variables defined early are\nstill here.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "language-python-tour-2295df7b",
+      "cell_type": "code",
+      "source": "# Everything still works: language, numbers, squared, and the notebook helper.\nsample = [n * n for n in range(1, 6)]\nreport(\n    \"recap\",\n    f\"language = {language}\",\n    f\"sum(numbers) = {sum(numbers)}\",\n    f\"sample squares = {sample}\",\n    f\"config = {config}\",\n)",
+      "metadata": {
+        "language": "python"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "recap\n  language = Python\n  sum(numbers) = 28\n  sample squares = [1, 4, 9, 16, 25]\n  config = {'language': 'python', 'version': 3, 'kernel': 'mars'}\n"
+        }
+      ]
     },
     {
       "id": "cell-8",
       "cell_type": "markdown",
       "source": "## Where Project Mars fits\n\nProject Mars does not ask you to leave Python behind. It imports and exports `.ipynb` notebooks, so existing Python work keeps working. What Project Mars offers is a notebook where the _code itself_ is compiled Rust — for the cells where you want native speed, memory safety, and a single reproducible binary.\n\nPython earned its place as the glue of data science. Project Mars is for the parts that deserve a sharper tool.",
-      "metadata": {}
+      "metadata": {},
+      "outputs": []
     }
   ]
 }

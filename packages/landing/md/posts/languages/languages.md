@@ -133,22 +133,46 @@ let greeting = "hello from Rust";
 println!("{greeting}");
 ```
 
+```text
+hello from Rust
+```
+
 ```python
 print("hello from Python")
 "python cells share one persistent interpreter session"
+```
+
+```text
+hello from Python
+```
+
+```text
+'python cells share one persistent interpreter session'
 ```
 
 ```r
 cat("hello from R\n")
 ```
 
+```text
+hello from R
+```
+
 ```julia
 println("hello from Julia")
+```
+
+```text
+hello from Julia
 ```
 
 ```cpp
 #include <iostream>
 std::cout << "hello from C++" << std::endl;
+```
+
+```text
+hello from C++
 ```
 
 ## Get Started
