@@ -44,3 +44,9 @@ wasm-test/
 .mars-lab-data/
 .tracers-cache/
 .tracers/cache/
+
+# Chart files written to the CWD by notebook cells (SVGBackend/BitMapBackend)
+/*.svg
+/*.png
+packages/landing/mars/posts/*.svg
+packages/landing/mars/posts/*.png
