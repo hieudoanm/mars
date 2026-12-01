@@ -73,7 +73,7 @@
     "@wdio/types": "10.2.0",
     "daisyui": "5.8.3",
     "eslint": "10.16.0",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "jsdom": "31.0.1",
     "kill-port": "2.0.1",
     "prettier": "3.10.1",
