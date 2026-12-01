@@ -59,6 +59,7 @@ const series = [
     posts: [
       'notebooks',
       'notebook-mars',
+      'project-mars',
       'notebook-jupyter',
       'notebook-deepnote',
       'notebook-observable',

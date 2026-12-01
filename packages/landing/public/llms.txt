@@ -56,6 +56,7 @@ Project Mars is a Rust-powered interactive notebook platform for exploring ideas
 ### Notebook Platforms
 - Overview: https://hieudoanm.github.io/mars/blog/notebooks/
 - Project Mars: https://hieudoanm.github.io/mars/blog/notebook-mars/
+- Project Mars: Machine Learning in Rust: https://hieudoanm.github.io/mars/blog/project-mars/
 - Jupyter: https://hieudoanm.github.io/mars/blog/notebook-jupyter/
 - Deepnote: https://hieudoanm.github.io/mars/blog/notebook-deepnote/
 - Observable: https://hieudoanm.github.io/mars/blog/notebook-observable/
