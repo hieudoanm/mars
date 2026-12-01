@@ -7,6 +7,10 @@ Ready-to-paste submission for <https://news.ycombinator.com/submit>. HN rewards 
 **Title** (pick one):
 
 ```text
+Show HN: Mars – a Jupyter notebook alternative built specifically for Rust
+```
+
+```text
 Show HN: Mars – a notebook where Rust is a first-class kernel, not a plugin
 ```
 
@@ -19,19 +23,27 @@ Show HN: I got tired of evcxr-in-Jupyter and built a Rust-native notebook platfo
 ## First comment (post this immediately after submitting)
 
 ```text
-Hi HN — the short version: I wanted to actually *use* Rust for machine learning, not just read about it, and I wanted to share what I built without making anyone install a Python stack first. Jupyter + evcxr got me partway there, but it always felt like Rust was a guest in someone else's house. So I built Project Mars — a notebook platform where Rust is a first-class kernel.
+Hi HN — I wanted to try using Rust for ML for real, and share what I built the way Jupyter lets you share notebooks. Jupyter + evcxr got me partway, but Rust always felt like a guest in someone else's house. So I built a Jupyter notebook alternative specifically for Rust: Project Mars.
 
-The story, briefly: I've been wanting to try Rust in ML seriously for a while. The obvious path was Jupyter with the evcxr kernel — and it works, it's just... off. You install JupyterLab, install Python, install evcxr, configure the kernel spec, and then your "Rust notebook" still lives inside a tool designed around a different ecosystem, with an `.ipynb` format built for Python's output model. Every session I kept thinking: why is Rust the thing being accommodated, instead of the thing the tool is built around?
+Two products in one repo:
 
-So I built my own. Two products in one repo:
+- **Mars Notebook** — executable notebooks in a native `.mars` format (versioned JSON, stable cell IDs so `git diff` shows real changes). Rust is a first-class citizen alongside Python, R, Julia, C++, and SQLite/SQL, mixable in one document.
+    - Deterministic replay backend re-executes cells; evcxr is an opt-in alternative.
+    - Jupyter MIME outputs, exports to HTML/Markdown/slides/PDF and lossless `.ipynb`.
+- **Mars Lab** — ML studio: pick a CSV, train one of 83 classical algorithms (classification, regression, clustering, anomaly detection, offline RL), export a trained ONNX model. Rust all the way down.
 
-Mars Notebook: executable notebooks in a native, versioned `.mars` format (JSON with stable cell IDs, so `git diff` actually shows cell changes). Rust is a first-class citizen alongside Python, R, Julia, C++, and SQLite/SQL — all mixable in one document, each with persistent session bindings. Rust runs on evcxr plus a replay backend that re-executes cells deterministically.
+Everywhere it runs:
 
-Outputs follow Jupyter MIME conventions — text, tracebacks, sanitized HTML, images (SVG preferred), tables, LaTeX, Vega-Lite — and notebooks export to HTML, Markdown, slides, PDF, and lossless `.ipynb` (widget MIME bundles round-trip; protocols aren't executed).
+- Headless `mars` CLI — `mars notebook run` executes and writes results back; notebooks as CI artifacts.
+- Tauri 2 desktop app, VS Code/Zed/JetBrains extensions.
+- Chrome/Firefox extensions render `.mars` files on GitHub like nbviewer.
+- MCP server so assistants can read/run/create notebooks.
 
-Surfaces: a fully headless `mars` CLI (`mars notebook run` executes and writes results back — notebooks as CI artifacts), a Tauri 2 desktop app, VS Code/Zed/JetBrains extensions, Chrome/Firefox extensions that render `.mars` files on GitHub blob pages like nbviewer, and an MCP server so assistants can read/run/create notebooks.
+What I learned from actually using Rust in ML:
 
-Mars Lab: a machine-learning studio — pick a CSV, train one of 83 classical algorithms (classification, regression, clustering, anomaly detection, offline RL), export a trained ONNX model. Rust all the way down, no Python ML stack required.
+- Wins: distribution (one binary, no Python env, no CUDA toolkit), determinism, type safety.
+- Loses: iteration speed and ecosystem breadth — no mature autograd, no pandas-polish, no interactive numeric debugging.
+- Verdict: excellent for shipping tools (notebooks, studios, pipelines); weaker for open-ended research, where Python's REPL loop still wins.
 
 It's MIT, open source, single binaries — and I'd genuinely love feedback from people who live in notebooks daily.
 
