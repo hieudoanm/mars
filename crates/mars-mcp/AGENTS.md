@@ -20,7 +20,7 @@ Model Context Protocol integration. Depends on `mars-core`, `mars-document`, `ma
 - `client` — `McpClient`: spawn a stdio MCP server, `initialize` handshake,
   `list_tools`, `call_tool`.
 
-## Rules
+## Conventions
 
 - stdout carries only protocol JSON — diagnostics go to stderr.
 - Notebook mutations auto-save via `mars_document::save_atomic`; notebooks
@@ -30,7 +30,7 @@ Model Context Protocol integration. Depends on `mars-core`, `mars-document`, `ma
 - Keep tool names `mars_*` and schemas in `tools.rs` — adding a tool means
   definition + handler + tests.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-mcp

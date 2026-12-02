@@ -21,7 +21,7 @@ Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on 
 - `transport.rs` — JSON-RPC transport layer
 - `types.rs` — Shared type definitions for LSP messages
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — rust-analyzer runs in a
   subprocess.
@@ -32,7 +32,7 @@ Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on 
   coordinates.
 - No `unwrap()`/`expect()` in production paths; errors go through `LspError`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-lsp

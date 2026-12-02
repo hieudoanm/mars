@@ -36,7 +36,7 @@ Executes C++ code interactively with shared state across cells. Depends on `mars
 - `manifest.rs` — Generates Conan/vcpkg manifest files from notebook
   dependencies.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always subprocess isolation.
 - Timeout and cancellation must kill the whole process tree, not just the direct child.
@@ -46,7 +46,7 @@ Executes C++ code interactively with shared state across cells. Depends on `mars
 - Header-only libraries are handled specially (no linking required).
 - No `unwrap()`/`expect()` in production paths; errors go through `RuntimeError`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-cpp   # requires clang++ or g++ on PATH

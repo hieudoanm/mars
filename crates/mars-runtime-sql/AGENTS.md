@@ -11,14 +11,14 @@
 - DDL/DML persist across cells within a session; `reset()` drops state.
 - Non-SELECT statements return a short text confirmation, not a table.
 
-## Rules
+## Conventions
 
 - Table names from `SqlSource` are validated (identifier characters only)
   before being used in `CREATE TABLE ... AS` / attach statements.
 - Errors surface as `RuntimeError`; cancelled/timeout semantics follow the
   shared `RuntimeBackend` contract.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-sql

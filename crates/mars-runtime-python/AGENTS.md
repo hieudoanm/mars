@@ -29,7 +29,7 @@ Executes Python code interactively with shared state across cells. Depends on `m
 
 `PythonOptions` (from notebook `metadata.python`: `interpreter`, `version`, `packages`) configures the session. Resolution order: explicit `interpreter`, then `MARS_PYTHON`, then `version` discovery (`python<x.y>` probes plus pyenv/uv install dirs), then `python3`/`python`/`py` PATH probing. `packages` are installed by the driver at startup via `sys.executable -m pip install` (non-fatal; streamed as `[stderr]` on failure). `kernel serve` clients pass the same shape via `Execute.options.python`.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always the subprocess.
 - Timeout/cancellation kills the whole process tree and drops the driver;
@@ -41,7 +41,7 @@ Executes Python code interactively with shared state across cells. Depends on `m
 - `execution_count` increments only on successful evaluation, matching the
   Rust backend (Jupyter would count errored cells too — documented difference).
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-python   # requires a python3 on PATH

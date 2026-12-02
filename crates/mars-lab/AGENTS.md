@@ -20,7 +20,7 @@ Core of Mars Lab: CSV → trained model → ONNX, in pure Rust. Ported from llm.
 - `db` — sqlx + SQLite repositories (datasets, jobs, artefacts, metrics,
   idempotency) with idempotent schema migrations and WAL mode.
 
-## Rules
+## Conventions
 
 - No `unwrap()`/`expect()` in production code; return `LabError`.
 - Trainers must stay deterministic where seeded and must not do I/O —
@@ -34,7 +34,7 @@ Core of Mars Lab: CSV → trained model → ONNX, in pure Rust. Ported from llm.
 - Tests currently live in inline `#[cfg(test)]` modules ported from llm.rs;
   repo policy prefers crate-level `tests/` dirs — extract gradually, widening visibility only where needed.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-lab

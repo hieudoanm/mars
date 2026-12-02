@@ -27,7 +27,7 @@ Executes Julia code interactively with shared state across cells. Depends on `ma
 
 `MARS_JULIA` env var wins; otherwise probes `julia --version` on PATH.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always the subprocess.
 - Timeout/cancellation kills the whole process tree and drops the driver;
@@ -41,7 +41,7 @@ Executes Julia code interactively with shared state across cells. Depends on `ma
 - `execution_count` increments only on successful evaluation, matching the
   other backends.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-julia   # requires a julia on PATH; skips otherwise

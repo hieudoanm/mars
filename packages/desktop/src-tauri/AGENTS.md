@@ -17,7 +17,7 @@ language)` and lazily created via `kernel_for`; stdin writers, `python_options`,
 - The frontend boundary is `packages/desktop/src/lib/kernelService.ts`:
   command names and argument casing must match on both sides.
 
-## Rules
+## Conventions
 
 - No `unwrap()`/`expect()` in production code; return `Err(String)`.
 - Do not execute notebook source in the Tauri process — route through
@@ -31,7 +31,7 @@ language)` and lazily created via `kernel_for`; stdin writers, `python_options`,
 - Keep serde payload shapes stable — they are the wire contract with the
   React frontend (`src/types/types.ts` mirrors them).
 
-## Testing
+## Validation
 
 ```bash
 cargo fmt --all --check

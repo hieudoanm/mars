@@ -11,13 +11,13 @@ Alternative `RuntimeBackend` implementation backed by the `evcxr` crate (pinned 
 - `output.rs` — drains stdout/stderr channels; `append_mime_output` collapses single text/html outputs, promotes standalone-SVG HTML (e.g. plotters) into `image/svg+xml` mime bundles.
 - `lib.rs::runtime_hook` — must be called at process start (`mars` CLI calls it in `main`) so Evcxr's re-executed runtime process enters the eval loop.
 
-## Rules
+## Conventions
 
 - This crate is experimental: no `Cargo.lock`/`--locked` support (rejected in `mars-kernel::runtime::create_runtime`); `cargo_lock()` always returns `None`.
 - Any evaluator-process death or timeout requires full context recreation — do not try to resume a tainted session.
 - MIME promotion must not touch bundles that already contain `image/*` keys.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-evcxr

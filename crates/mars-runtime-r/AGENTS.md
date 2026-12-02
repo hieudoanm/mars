@@ -25,7 +25,7 @@ Executes R code interactively with shared state across cells. Depends on `mars-c
 
 `MARS_RSCRIPT` env var wins; otherwise probes `Rscript --version`, then `R --version` on PATH.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always the subprocess.
 - Timeout/cancellation kills the whole process tree and drops the driver;
@@ -39,7 +39,7 @@ Executes R code interactively with shared state across cells. Depends on `mars-c
 - `execution_count` increments only on successful evaluation, matching the
   Rust backend (Jupyter would count errored cells too — documented difference).
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-r   # requires Rscript + jsonlite on PATH; skips otherwise

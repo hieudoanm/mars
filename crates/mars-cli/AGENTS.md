@@ -16,14 +16,14 @@ The `mars` binary. Depends on all other crates; thin orchestration layer — no 
 - `mars mcp serve` — MCP (Model Context Protocol) server on stdio (`mcp.rs::serve_mcp` → `mars-mcp`). Exposes notebook/cell/kernel operations as `tools/call` tools; see `docs/02-platform/mcp.md`.
 - `mars tools list|call <name> [json] [--server <cmd>]` — MCP client commands (`mcp.rs::run_tools` → `mars_mcp::McpClient`). Defaults to spawning this binary as `mars mcp serve`.
 
-## Rules
+## Conventions
 
 - `main` calls `mars_kernel::runtime_hook()` first — required for the Evcxr backend's re-executed process.
 - Exit codes: `0` on success, `1` on any error (message printed as `mars: <error>`); execution failure mid-notebook is an error.
 - Keep commands honest — do not advertise flags or subcommands without functional backing.
 - All file writes go through `mars_document::save_atomic` where applicable.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars
