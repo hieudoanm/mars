@@ -14,8 +14,15 @@
   "tree-sitter": [
     {
       "scope": "source.mars",
-      "file-types": ["mars"]
+      "file-types": [
+        "mars"
+      ]
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  }
 }

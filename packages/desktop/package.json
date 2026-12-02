@@ -85,5 +85,11 @@
     "vite": "8.4.1",
     "vitest": "5.1.2",
     "webdriverio": "10.2.0"
-  }
+  },
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT"
 }
