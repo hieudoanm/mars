@@ -60,7 +60,7 @@ The CLI bypasses the desktop transport but uses the same document, runtime, Jupy
 
 - `packages/desktop` provides the Tauri/React editor. Its UI orchestration is
   separated from domain operations: `useNotebookEditor.ts` owns notebook state, selection, history, and mutations; `useNotebookPersistence.ts` owns file state, autosave, and close/open flows; `useKernelExecution.ts` owns runtime execution; and `useNotebookExecutionCommands.ts` owns derived run ranges. `useEditorPreferences.ts` owns persisted editor settings, `notebookOperations.ts` contains pure cell mutations, `kernelService.ts` owns Tauri kernel/file calls, `useKeyboardShortcuts.ts` owns command-mode shortcuts, `diagnostics.ts` translates compiler locations for CodeMirror, and `OutputView.tsx` owns rich output rendering.
-- The optional `extensions/vscode` extension is a thin editor adapter. It provides
+- The optional `packages/extensions/vscode` extension is a thin editor adapter. It provides
   syntax recognition, cell navigation, and CLI-backed preview/export while keeping execution and persistence in Project Mars itself.
 
 `App.tsx` now composes these hooks and renders the desktop surface; it does not own notebook history, persistence, execution orchestration, editor preference storage, or derived execution-range logic. The desktop app calls Tauri commands backed by `mars-kernel`; it does not reimplement persistence or execution. The CLI uses the same document and runtime crates.

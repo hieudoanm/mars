@@ -34,7 +34,7 @@ IntelliJ Platform plugin for [Project Mars](https://github.com/hieudoanm/mars) n
 ## Build & run
 
 ```bash
-cd extensions/jetbrains
+cd packages/extensions/jetbrains
 ./gradlew runIde   # launches a sandbox IDE with the plugin installed
 ```
 

@@ -12,7 +12,7 @@ package: build
 	rm -rf $(OUT)
 	mkdir -p $(OUT)/pkg
 	cp -R extension.toml Cargo.toml src languages grammars $(OUT)/pkg/
-	cp ../../Cargo.lock $(OUT)/pkg/Cargo.lock
+	cp ../../../Cargo.lock $(OUT)/pkg/Cargo.lock
 	tar -czf $(OUT)/extension-zed-mars.tar.gz -C $(OUT)/pkg \
 		--exclude='*/node_modules' --exclude='*/target' .
 	rm -rf $(OUT)/pkg

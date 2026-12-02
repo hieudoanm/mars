@@ -1,6 +1,6 @@
 # Project Mars Browser Preview
 
-Scope: `extensions/browsers/**`. Follow the repository-level `AGENTS.md` first.
+Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md` first.
 
 ## Architecture
 

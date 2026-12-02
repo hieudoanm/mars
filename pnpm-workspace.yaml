@@ -1,6 +1,6 @@
 packages:
-  - extensions/browsers
-  - extensions/vscode
+  - packages/extensions/browsers
+  - packages/extensions/vscode
   - packages/desktop
   - packages/landing
 

@@ -1,6 +1,6 @@
 # JetBrains Extension
 
-Project Mars ships a Kotlin plugin for JetBrains IDEs at `extensions/jetbrains`, built with the IntelliJ Platform Gradle plugin. It provides:
+Project Mars ships a Kotlin plugin for JetBrains IDEs at `packages/extensions/jetbrains`, built with the IntelliJ Platform Gradle plugin. It provides:
 
 - `.mars` file type with JSON-aware syntax highlighting, folding, and
   structure view
@@ -16,7 +16,7 @@ Project Mars ships a Kotlin plugin for JetBrains IDEs at `extensions/jetbrains`,
 ## Install
 
 ```bash
-cd extensions/jetbrains
+cd packages/extensions/jetbrains
 ./gradlew buildPlugin
 ```
 

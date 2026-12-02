@@ -8,7 +8,7 @@ tags: [zed, extension, grammar, mcp]
 
 # Zed companion
 
-Zed integration for Project Mars lives at `extensions/zed` and provides:
+Zed integration for Project Mars lives at `packages/extensions/zed` and provides:
 
 - `.mars` file association and file icon
 - Tree-sitter syntax highlighting for the Project Mars notebook format, including

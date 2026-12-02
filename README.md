@@ -86,7 +86,7 @@ Demo assets live in [`assets/demo/`](assets/demo/) and are regenerated with [`sc
 
 ## Features & architecture
 
-The repository is a Cargo workspace (`crates/`) plus a pnpm/Turborepo Node workspace (`packages/`, `extensions/`). Domain logic lives in Rust; the desktop frontend stays thin.
+The repository is a Cargo workspace (`crates/`) plus a pnpm/Turborepo Node workspace (`packages/`). Domain logic lives in Rust; the desktop frontend stays thin.
 
 | Crate                                                          | Responsibility                                         |
 | -------------------------------------------------------------- | ------------------------------------------------------ |

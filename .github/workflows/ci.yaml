@@ -490,7 +490,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-vscode-vsix
-          path: extensions/vscode/vsix/*.vsix
+          path: packages/extensions/vscode/vsix/*.vsix
           if-no-files-found: error
 
   extension-zed:
@@ -534,14 +534,14 @@ jobs:
       # Zed builds extensions from source: ship the crate plus languages/ and
       # grammars/ as a tarball (same convention as vectors).
       - name: Package extension
-        working-directory: extensions/zed
+        working-directory: packages/extensions/zed
         run: make package
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-zed
-          path: extensions/zed/download/*.tar.gz
+          path: packages/extensions/zed/download/*.tar.gz
           if-no-files-found: error
 
   extension-jetbrains:
@@ -563,22 +563,22 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('extensions/jetbrains/**/*.gradle*', 'extensions/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/jetbrains/**/*.gradle*', 'packages/extensions/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: Build plugin
-        working-directory: extensions/jetbrains
+        working-directory: packages/extensions/jetbrains
         run: ./gradlew buildPlugin --no-daemon --console=plain
 
       - name: Test plugin
-        working-directory: extensions/jetbrains
+        working-directory: packages/extensions/jetbrains
         run: ./gradlew test koverVerify --no-daemon --console=plain
 
       - name: Upload plugin artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-jetbrains-plugin
-          path: extensions/jetbrains/build/distributions/*.zip
+          path: packages/extensions/jetbrains/build/distributions/*.zip
           if-no-files-found: error
 
   extension-browsers:
@@ -620,7 +620,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-browser
-          path: extensions/browsers/download/extension-browser-mars-*
+          path: packages/extensions/browsers/download/extension-browser-mars-*
           if-no-files-found: error
 
   release:

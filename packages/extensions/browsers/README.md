@@ -24,9 +24,9 @@ pnpm --filter @mars/browser package  # also produces download/*.zip + *.xpi
 ## Install (development)
 
 - Chrome/Edge: `chrome://extensions` → enable Developer mode → "Load unpacked" →
-  select `extensions/browsers/dist/v3`.
+  select `packages/extensions/browsers/dist/v3`.
 - Firefox: `about:debugging` → "This Firefox" → "Load Temporary Add-on" → select
-  `extensions/browsers/dist/v3/manifest.json`.
+  `packages/extensions/browsers/dist/v3/manifest.json`.
 
 ## Test
 

@@ -111,7 +111,7 @@ Requires `rsvg-convert` (librsvg): `brew install librsvg` on macOS, `apt install
   Demo section images from `demo/png/`, language icons from `icons/languages/svg/`
 - **Landing site** — package-local copies under `packages/landing/src/assets/`
 - **Desktop app** — package-local copies under `packages/desktop/src/assets/`
-- **VS Code extension** — package-local copies under `extensions/vscode/assets/`
+- **VS Code extension** — package-local copies under `packages/extensions/vscode/assets/`
 - **Docs** — see [`docs/06-appendix/branding.md`](../docs/06-appendix/branding.md)
 
 Package-local copies are intentional: each app bundles only the assets it needs. When brand artwork changes, update `branding/` first, then sync the copies into the consuming packages.

@@ -207,7 +207,7 @@ importers:
         specifier: 2.11.13
         version: 2.11.13
 
-  extensions/browsers:
+  packages/extensions/browsers:
     dependencies:
       marked:
         specifier: 18.4.0
@@ -256,7 +256,7 @@ importers:
         specifier: 10.8.0
         version: 10.8.0(jiti@2.7.0)(supports-color@8.1.1)
 
-  extensions/vscode:
+  packages/extensions/vscode:
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1

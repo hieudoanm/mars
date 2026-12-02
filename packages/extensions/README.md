@@ -44,7 +44,7 @@ code --install-extension mars.mars
 Or from source:
 
 ```bash
-cd extensions/vscode
+cd packages/extensions/vscode
 pnpm install
 pnpm --filter mars-vscode package
 code --install-extension vsix/mars-vscode.vsix
@@ -74,7 +74,7 @@ code --install-extension vsix/mars-vscode.vsix
 
 ### Documentation
 
-See [extensions/vscode/README.md](./vscode/README.md) for detailed usage instructions and [extensions/vscode/AGENTS.md](./vscode/AGENTS.md) for development rules.
+See [packages/extensions/vscode/README.md](./vscode/README.md) for detailed usage instructions and [packages/extensions/vscode/AGENTS.md](./vscode/AGENTS.md) for development rules.
 
 ## Zed Extension
 
@@ -99,7 +99,7 @@ From the Zed extension marketplace (when published):
 Or from source:
 
 ```bash
-cd extensions/zed
+cd packages/extensions/zed
 # Copy the extension directory to your Zed extensions folder
 ```
 
@@ -123,7 +123,7 @@ Or configure an external tool in Zed to run `mars` on the current file.
 
 ### Documentation
 
-See [extensions/zed/README.md](./zed/README.md) for details.
+See [packages/extensions/zed/README.md](./zed/README.md) for details.
 
 ## JetBrains Extension
 
@@ -140,7 +140,7 @@ The JetBrains plugin (Kotlin) provides:
 ### Installation
 
 ```bash
-cd extensions/jetbrains
+cd packages/extensions/jetbrains
 ./gradlew buildPlugin   # produces build/distributions/*.zip
 ```
 
@@ -158,13 +158,13 @@ IntelliJ IDEA 2024.3+ Community/Ultimate, PyCharm, CLion, RustRover, and other J
 
 ### Documentation
 
-See [extensions/jetbrains/README.md](./jetbrains/README.md) for development status and contribution guidelines.
+See [packages/extensions/jetbrains/README.md](./jetbrains/README.md) for development status and contribution guidelines.
 
 ## Browser Extension
 
 ### Features
 
-The browser extension (`extensions/browsers`) renders `.mars` notebooks on GitHub the way Jupyter notebooks get a preview:
+The browser extension (`packages/extensions/browsers`) renders `.mars` notebooks on GitHub the way Jupyter notebooks get a preview:
 
 - **GitHub blob pages** — `github.com/<owner>/<repo>/blob/.../*.mars` shows a
   rendered notebook view in place of the raw JSON viewer
@@ -183,7 +183,7 @@ From a release (`extension-browser-mars-v3.zip` / `-v3.crx` / `-v2.zip` / `-v3.x
 ./scripts/install.sh --browser --release   # downloads and unpacks the MV3 zip
 ```
 
-Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer mode → **Load unpacked** → `extensions/browsers/dist/v3`; Firefox: `about:debugging` → **Load Temporary Add-on** → `dist/v3/manifest.json`.
+Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer mode → **Load unpacked** → `packages/extensions/browsers/dist/v3`; Firefox: `about:debugging` → **Load Temporary Add-on** → `dist/v3/manifest.json`.
 
 ### Current Status
 
@@ -191,7 +191,7 @@ Or load unpacked manually — Chrome/Edge: `chrome://extensions` → Developer m
 
 ### Documentation
 
-See [extensions/browsers/README.md](./browsers/README.md) for build and test instructions, and [extensions/browsers/AGENTS.md](./browsers/AGENTS.md) for development rules.
+See [packages/extensions/browsers/README.md](./browsers/README.md) for build and test instructions, and [packages/extensions/browsers/AGENTS.md](./browsers/AGENTS.md) for development rules.
 
 ## Common Requirements
 
@@ -238,7 +238,7 @@ Legend:
 ### VS Code Extension
 
 ```bash
-cd extensions/vscode
+cd packages/extensions/vscode
 pnpm install
 pnpm --filter mars-vscode check
 pnpm --filter mars-vscode lint
@@ -257,7 +257,7 @@ cargo build --release --target wasm32-wasip1 -p mars-zed
 ### JetBrains Extension
 
 ```bash
-cd extensions/jetbrains
+cd packages/extensions/jetbrains
 ./gradlew compileKotlin
 ./gradlew buildPlugin
 ```

@@ -18,7 +18,7 @@ members = [
     "crates/mars-cli",
     "crates/mars-lab",
     "packages/desktop/src-tauri",
-    "extensions/zed",
+    "packages/extensions/zed",
 ]
 resolver = "2"
 

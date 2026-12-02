@@ -37,7 +37,7 @@ For full notebook editing and execution, use the Project Mars desktop app or the
    ```
 
 2. In Zed, open **Settings → Extensions**, choose **Load Local Extension**, and
-   select `extensions/zed` from this repository.
+   select `packages/extensions/zed` from this repository.
 
 3. Open a `.mars` notebook to get Project Mars highlighting.
 
@@ -57,7 +57,7 @@ cargo build --target wasm32-wasip1 -p mars-zed
 ## Project layout
 
 ```text
-extensions/zed/
+packages/extensions/zed/
 ├── extension.toml                    Extension manifest and grammar registration
 ├── src/lib.rs                        WebAssembly extension implementation
 ├── languages/mars/config.toml        `.mars` language association and editor defaults
