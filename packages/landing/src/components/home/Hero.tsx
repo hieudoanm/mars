@@ -88,7 +88,7 @@ const Hero: FC = () => {
           aria-hidden='true'
         />
         <div className='border-orange/25 max-sm-nav:w-90 absolute h-48 w-132 -rotate-25 rounded-full border' />
-        <div className='max-sm-nav:w-75 absolute h-35 w-112 rotate-36 rounded-full border border-slate-400/20' />
+        <div className='max-sm-nav:w-75 border-base-content/20 absolute h-35 w-112 rotate-36 rounded-full border' />
         <div className='animate-float drop-shadow-hero max-sm-nav:h-55 max-sm-nav:w-55 relative z-10 h-75 w-75'>
           <Image
             className='h-full w-full'
