@@ -13,6 +13,6 @@ Assets:
 - [`assets/branding/svg/og.svg`](../../assets/branding/svg/og.svg) — 1280×640 Open Graph/social
   preview image.
 
-PNG exports are available under [`assets/branding/png/`](../../assets/branding/png/) at the same dimensions. The desktop app uses copies under `packages/desktop/public/branding/`, and the VS Code package includes copies under `packages/extensions/vscode/assets/`.
+PNG exports are available under [`assets/branding/png/`](../../assets/branding/png/) at the same dimensions. The desktop app uses copies under `packages/desktop/public/branding/`, and the VS Code package includes copies under `packages/extensions/editors/vscode/assets/`.
 
 All SVGs are self-contained with no external fonts, images, or network dependencies. Keep the square marks on dark or transparent surfaces; use the Open Graph asset as a full-bleed social preview.

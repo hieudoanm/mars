@@ -1,6 +1,6 @@
 # Project Mars Zed extension
 
-Scope: `packages/extensions/zed/**`. Follow the repository-level `AGENTS.md` first; these instructions apply to the Zed WebAssembly extension and its grammar.
+Scope: `packages/extensions/editors/zed/**`. Follow the repository-level `AGENTS.md` first; these instructions apply to the Zed WebAssembly extension and its grammar.
 
 ## Architecture and compatibility
 

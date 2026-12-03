@@ -16,7 +16,7 @@ The Node workspace contains:
 
 - `@mars/desktop` — React/Vite frontend and Tauri shell (hosts both the
   Notebook and Lab product views).
-- `mars-vscode` (`packages/extensions/vscode`) — VS Code language and notebook companion.
+- `mars-vscode` (`packages/extensions/editors/vscode`) — VS Code language and notebook companion.
 - `@mars/landing` — Next.js static landing page with Markdown docs.
 
 Project Mars ships two products from this repository: **Mars Notebook** (the interactive notebook platform) and **Mars Lab** (Machine Learning in Rust — CSV datasets to ONNX models via the `mars-lab` crate, the `mars lab` CLI, and the desktop Lab view).

@@ -1,6 +1,6 @@
 # Project Mars VS Code extension
 
-Scope: `packages/extensions/vscode/**`. Follow the repository-level `AGENTS.md` first; these rules cover the VS Code notebook integration.
+Scope: `packages/extensions/editors/vscode/**`. Follow the repository-level `AGENTS.md` first; these rules cover the VS Code notebook integration.
 
 ## Architecture and extension contracts
 

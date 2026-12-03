@@ -44,7 +44,7 @@ code --install-extension mars.mars
 Or from source:
 
 ```bash
-cd packages/extensions/vscode
+cd packages/extensions/editors/vscode
 pnpm install
 pnpm --filter mars-vscode package
 code --install-extension vsix/mars-vscode.vsix
@@ -74,7 +74,7 @@ code --install-extension vsix/mars-vscode.vsix
 
 ### Documentation
 
-See [packages/extensions/vscode/README.md](./vscode/README.md) for detailed usage instructions and [packages/extensions/vscode/AGENTS.md](./vscode/AGENTS.md) for development rules.
+See [packages/extensions/editors/vscode/README.md](./editors/vscode/README.md) for detailed usage instructions and [packages/extensions/editors/vscode/AGENTS.md](./editors/vscode/AGENTS.md) for development rules.
 
 ## Zed Extension
 
@@ -99,7 +99,7 @@ From the Zed extension marketplace (when published):
 Or from source:
 
 ```bash
-cd packages/extensions/zed
+cd packages/extensions/editors/zed
 # Copy the extension directory to your Zed extensions folder
 ```
 
@@ -123,7 +123,7 @@ Or configure an external tool in Zed to run `mars` on the current file.
 
 ### Documentation
 
-See [packages/extensions/zed/README.md](./zed/README.md) for details.
+See [packages/extensions/editors/zed/README.md](./editors/zed/README.md) for details.
 
 ## JetBrains Extension
 
@@ -140,7 +140,7 @@ The JetBrains plugin (Kotlin) provides:
 ### Installation
 
 ```bash
-cd packages/extensions/jetbrains
+cd packages/extensions/editors/jetbrains
 ./gradlew buildPlugin   # produces build/distributions/*.zip
 ```
 
@@ -158,7 +158,7 @@ IntelliJ IDEA 2024.3+ Community/Ultimate, PyCharm, CLion, RustRover, and other J
 
 ### Documentation
 
-See [packages/extensions/jetbrains/README.md](./jetbrains/README.md) for development status and contribution guidelines.
+See [packages/extensions/editors/jetbrains/README.md](./editors/jetbrains/README.md) for development status and contribution guidelines.
 
 ## Browser Extension
 
@@ -238,7 +238,7 @@ Legend:
 ### VS Code Extension
 
 ```bash
-cd packages/extensions/vscode
+cd packages/extensions/editors/vscode
 pnpm install
 pnpm --filter mars-vscode check
 pnpm --filter mars-vscode lint
@@ -257,7 +257,7 @@ cargo build --release --target wasm32-wasip1 -p mars-zed
 ### JetBrains Extension
 
 ```bash
-cd packages/extensions/jetbrains
+cd packages/extensions/editors/jetbrains
 ./gradlew compileKotlin
 ./gradlew buildPlugin
 ```

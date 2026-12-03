@@ -16,7 +16,7 @@ Rules for editing files under `assets/`. For the full catalog of what each file 
 - Do not modify logo proportions, recolor elements, add effects, or redraw
   brand marks. `branding/` changes propagate to the whole project.
 - When brand artwork changes, update `assets/branding/` first, then sync the
-  package-local copies consumed by `packages/landing`, `packages/desktop`, `packages/extensions/vscode`, and the repo README (see "Package-local copies" in `README.md` for the exact destinations).
+  package-local copies consumed by `packages/landing`, `packages/desktop`, `packages/extensions/editors/vscode`, and the repo README (see "Package-local copies" in `README.md` for the exact destinations).
 - `sync-assets.sh` refreshes `packages/landing/public/` (logo.svg, og.png at
   1200x630, favicon.ico via ImageMagick). Run it after branding edits that affect the landing site.
 

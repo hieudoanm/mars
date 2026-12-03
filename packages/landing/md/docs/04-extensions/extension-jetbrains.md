@@ -8,7 +8,7 @@ tags: [jetbrains, extension, kotlin, kernel]
 
 # JetBrains Extension
 
-Project Mars ships a Kotlin plugin for JetBrains IDEs at `packages/extensions/jetbrains`, built
+Project Mars ships a Kotlin plugin for JetBrains IDEs at `packages/extensions/editors/jetbrains`, built
 with the IntelliJ Platform Gradle plugin. It provides:
 
 - `.mars` file type with JSON-aware syntax highlighting, folding, and
@@ -28,7 +28,7 @@ with the IntelliJ Platform Gradle plugin. It provides:
 ## Install
 
 ```bash
-cd packages/extensions/jetbrains
+cd packages/extensions/editors/jetbrains
 ./gradlew buildPlugin
 ```
 
