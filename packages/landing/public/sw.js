@@ -1,18 +1,18 @@
 const CACHE_VERSION = 'mars-landing-v2';
 const PRECACHE = `${CACHE_VERSION}-precache`;
 const RUNTIME = `${CACHE_VERSION}-runtime`;
-const OFFLINE_URL = '/';
+const OFFLINE_URL = '/mars/';
 
 const PRECACHE_URLS = [
-  '/',
-  '/docs/',
-  '/downloads/',
-  '/blog/',
-  '/manifest.json',
-  '/icons/mars-logo-file.svg',
-  '/icons/mars-logo-file.png',
-  '/icons/mars-logo.png',
-  '/icons/mars-orbit.svg',
+  '/mars/',
+  '/mars/docs/',
+  '/mars/downloads/',
+  '/mars/blog/',
+  '/mars/manifest.json',
+  '/mars/icons/mars-logo-file.svg',
+  '/mars/icons/mars-logo-file.png',
+  '/mars/icons/mars-logo.png',
+  '/mars/icons/mars-orbit.svg',
 ];
 
 self.addEventListener('install', (event) => {
