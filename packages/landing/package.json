@@ -7,7 +7,7 @@
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
     "prebuild": "rimraf .next out",
-    "build": "next build --webpack",
+    "build": "next build",
     "typecheck": "tsc --noEmit",
     "predev": "kill-port 3000",
     "dev": "next dev --port 3000",
