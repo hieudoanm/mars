@@ -583,7 +583,8 @@ jobs:
 
   extension-browsers:
     name: Extension - Browsers
-    runs-on: ubuntu-latest
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -615,6 +616,11 @@ jobs:
 
       - name: Package extension
         run: pnpm --filter @mars/browser run package
+
+      # Requires macOS + Xcode — produces
+      # download/extension-browser-mars-safari.zip (ad-hoc signed).
+      - name: Package Safari extension
+        run: pnpm --filter @mars/browser run safari
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
