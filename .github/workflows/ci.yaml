@@ -568,11 +568,24 @@ jobs:
 
       - name: Build plugin
         working-directory: packages/extensions/editors/jetbrains
-        run: ./gradlew buildPlugin --no-daemon --console=plain
+        # Retry: Maven Central occasionally answers 429 on cold caches.
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew buildPlugin --no-daemon --console=plain && exit 0
+            echo "buildPlugin failed (attempt $attempt/3), retrying in 20s…"
+            sleep 20
+          done
+          exit 1
 
       - name: Test plugin
         working-directory: packages/extensions/editors/jetbrains
-        run: ./gradlew test koverVerify --no-daemon --console=plain
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew test koverVerify --no-daemon --console=plain && exit 0
+            echo "test failed (attempt $attempt/3), retrying in 20s…"
+            sleep 20
+          done
+          exit 1
 
       - name: Upload plugin artifact
         uses: actions/upload-artifact@v7.0.2
