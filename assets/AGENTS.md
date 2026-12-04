@@ -45,3 +45,9 @@ git status             # PNGs should show as modified, never as hand-edited
 ```
 
 There is no automated asset lint; visual review of the rendered PNG is the check. Assets themselves have no test suite — the repository-wide 80% line/function coverage rule applies to code, not artwork.
+
+## Brand mark
+
+- The logo/favicon glyph must come from a **`react-icons/pi` (Phosphor) icon
+  SVG** — the same icon set the landing page uses — not a hand-drawn path.
+  Keep the existing background/stroke styling when swapping glyphs.
