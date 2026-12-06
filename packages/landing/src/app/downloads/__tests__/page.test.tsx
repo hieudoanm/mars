@@ -34,12 +34,12 @@ describe('DownloadsPage', () => {
   });
 
   it('renders CLI binary downloads', () => {
-    render(<DownloadsPage />);
+    const { container } = render(<DownloadsPage />);
     expect(screen.getByText('Linux x86_64')).toBeInTheDocument();
     expect(screen.getByText('Windows x64')).toBeInTheDocument();
-    const cliLinks = screen
-      .getAllByRole('link')
-      .filter((a) => a.getAttribute('href')?.includes('cli-mars-'));
+    // macOS CLI variants live inside a collapsed download menu, so count
+    // anchors in the DOM rather than by accessible role.
+    const cliLinks = container.querySelectorAll('a[href*="cli-mars-"]');
     expect(cliLinks).toHaveLength(4);
   });
 

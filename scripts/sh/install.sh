@@ -5,9 +5,10 @@ export NODE_NO_WARNINGS=1
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DESKTOP_DIR="$REPO_ROOT/packages/desktop"
-VSCODE_DIR="$REPO_ROOT/extensions/vscode"
-ZED_DIR="$REPO_ROOT/extensions/zed"
-JETBRAINS_DIR="$REPO_ROOT/extensions/jetbrains"
+VSCODE_DIR="$REPO_ROOT/packages/extensions/editors/vscode"
+ZED_DIR="$REPO_ROOT/packages/extensions/editors/zed"
+JETBRAINS_DIR="$REPO_ROOT/packages/extensions/editors/jetbrains"
+BROWSER_DIR="$REPO_ROOT/packages/extensions/browsers"
 LOCAL_BIN="$HOME/.local/bin"
 CARGO_BIN="$HOME/.cargo/bin"
 MARS_CARGO_FEATURES="${MARS_CARGO_FEATURES:-}"
@@ -20,6 +21,7 @@ INSTALL_VSCODE=0
 INSTALL_DESKTOP=0
 INSTALL_ZED=0
 INSTALL_JETBRAINS=0
+INSTALL_BROWSER=0
 RELEASE_MODE=0
 
 # ---------------------------------------------------------------------------
@@ -142,11 +144,12 @@ usage() {
 Usage: ./scripts/install.sh [options]
 
 Options:
-  --all                Install CLI, VS Code, Zed, JetBrains, and desktop (default)
+  --all                Install CLI, VS Code, Zed, JetBrains, browser, and desktop (default)
   --cli                Install only the Project Mars CLI
   --vscode             Install only the VS Code extension
   --zed                Install only the Zed extension
   --jetbrains          Install only the JetBrains plugin
+  --browser            Download the browser extension package (Chrome/Edge/Firefox)
   --desktop            Install only the desktop app
   --release            Download prebuilt release assets instead of building
                        from source (combine with target flags to limit scope)
@@ -171,6 +174,7 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=1
       INSTALL_ZED=1
       INSTALL_JETBRAINS=1
+      INSTALL_BROWSER=1
       shift
       ;;
     --cli)
@@ -179,6 +183,7 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=0
       INSTALL_ZED=0
       INSTALL_JETBRAINS=0
+      INSTALL_BROWSER=0
       shift
       ;;
     --vscode)
@@ -187,6 +192,7 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=0
       INSTALL_ZED=0
       INSTALL_JETBRAINS=0
+      INSTALL_BROWSER=0
       shift
       ;;
     --desktop)
@@ -195,6 +201,7 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=1
       INSTALL_ZED=0
       INSTALL_JETBRAINS=0
+      INSTALL_BROWSER=0
       shift
       ;;
     --zed)
@@ -203,6 +210,7 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=0
       INSTALL_ZED=1
       INSTALL_JETBRAINS=0
+      INSTALL_BROWSER=0
       shift
       ;;
     --jetbrains)
@@ -211,6 +219,16 @@ while [[ $# -gt 0 ]]; do
       INSTALL_DESKTOP=0
       INSTALL_ZED=0
       INSTALL_JETBRAINS=1
+      INSTALL_BROWSER=0
+      shift
+      ;;
+    --browser)
+      INSTALL_CLI=0
+      INSTALL_VSCODE=0
+      INSTALL_DESKTOP=0
+      INSTALL_ZED=0
+      INSTALL_JETBRAINS=0
+      INSTALL_BROWSER=1
       shift
       ;;
     --release|--prebuilt)
@@ -230,18 +248,19 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Default to all if nothing was specified
-if [[ "$INSTALL_CLI" -eq 0 && "$INSTALL_VSCODE" -eq 0 && "$INSTALL_DESKTOP" -eq 0 && "$INSTALL_ZED" -eq 0 && "$INSTALL_JETBRAINS" -eq 0 ]]; then
+if [[ "$INSTALL_CLI" -eq 0 && "$INSTALL_VSCODE" -eq 0 && "$INSTALL_DESKTOP" -eq 0 && "$INSTALL_ZED" -eq 0 && "$INSTALL_JETBRAINS" -eq 0 && "$INSTALL_BROWSER" -eq 0 ]]; then
   log "No target flags given; defaulting to --all"
   INSTALL_CLI=1
   INSTALL_VSCODE=1
   INSTALL_DESKTOP=1
   INSTALL_ZED=1
   INSTALL_JETBRAINS=1
+  INSTALL_BROWSER=1
 fi
 
 # One dependency step (skipped in release mode), one step per selected target,
 # and the summary.
-STEP_TOTAL=$((INSTALL_CLI + INSTALL_VSCODE + INSTALL_DESKTOP + INSTALL_ZED + INSTALL_JETBRAINS + 1))
+STEP_TOTAL=$((INSTALL_CLI + INSTALL_VSCODE + INSTALL_DESKTOP + INSTALL_ZED + INSTALL_JETBRAINS + INSTALL_BROWSER + 1))
 if [[ "$RELEASE_MODE" -eq 0 ]]; then
   STEP_TOTAL=$((STEP_TOTAL + 1))
 fi
@@ -255,7 +274,7 @@ log "Repository: $REPO_ROOT"
 log "Platform:   $(uname -s) $(uname -m)"
 log "Shell:      bash $BASH_VERSION"
 log "Time:       $(date '+%Y-%m-%d %H:%M:%S %Z')"
-log "Targets:    CLI=$INSTALL_CLI VS Code=$INSTALL_VSCODE Desktop=$INSTALL_DESKTOP Zed=$INSTALL_ZED JetBrains=$INSTALL_JETBRAINS"
+log "Targets:    CLI=$INSTALL_CLI VS Code=$INSTALL_VSCODE Desktop=$INSTALL_DESKTOP Zed=$INSTALL_ZED JetBrains=$INSTALL_JETBRAINS Browser=$INSTALL_BROWSER"
 if [[ "$RELEASE_MODE" -eq 1 ]]; then
   log "Mode:       release (prebuilt assets from GitHub Releases)"
 else
@@ -288,6 +307,9 @@ if [[ "$RELEASE_MODE" -eq 1 ]]; then
   fi
   if [[ "$INSTALL_JETBRAINS" -eq 1 ]]; then
     require_command unzip "Please install unzip to extract the JetBrains plugin archive."
+  fi
+  if [[ "$INSTALL_BROWSER" -eq 1 ]]; then
+    require_command unzip "Please install unzip to extract the browser extension package."
   fi
   if [[ "$INSTALL_DESKTOP" -eq 1 && "$(uname -s)" != "Darwin" && "$(uname -s)" != "Linux" ]]; then
     warn "Desktop release assets are only published for macOS and Linux;"
@@ -379,6 +401,10 @@ else
       info "Removing $VSCODE_DIR/node_modules"
       rm -rf "$VSCODE_DIR/node_modules"
     fi
+    if [[ "$INSTALL_BROWSER" -eq 1 ]]; then
+      info "Removing $BROWSER_DIR/node_modules"
+      rm -rf "$BROWSER_DIR/node_modules"
+    fi
     if [[ "$INSTALL_DESKTOP" -eq 1 ]]; then
       info "Installing desktop dependencies"
       (
@@ -390,6 +416,13 @@ else
       info "Installing VS Code extension dependencies"
       (
         cd "$VSCODE_DIR"
+        run npm install --no-audit --no-fund --package-lock=false
+      )
+    fi
+    if [[ "$INSTALL_BROWSER" -eq 1 ]]; then
+      info "Installing browser extension dependencies"
+      (
+        cd "$BROWSER_DIR"
         run npm install --no-audit --no-fund --package-lock=false
       )
     fi
@@ -505,9 +538,21 @@ if [[ "$INSTALL_ZED" -eq 1 ]]; then
 
   if [[ "$RELEASE_MODE" -eq 1 ]]; then
     ZED_TMP="$(mktemp -d)"
-    WASM="$ZED_TMP/extension.wasm"
-    download_asset "extension-zed-mars.wasm" "$WASM"
-    info "Downloaded extension wasm: $WASM ($(human_size "$WASM"))"
+    ZED_TARBALL="$ZED_TMP/extension-zed-mars.tar.gz"
+    download_asset "extension-zed-mars.tar.gz" "$ZED_TARBALL"
+    info "Downloaded extension source package: $ZED_TARBALL ($(human_size "$ZED_TARBALL"))"
+
+    # The published Zed package is a source tarball (crate + languages/ +
+    # grammars/) — Zed compiles the WASM itself — so stage it where
+    # `zed: install dev extension` can pick it up.
+    ZED_INSTALL_DIR="$HOME/.local/share/mars/zed-extension/mars"
+    rm -rf "$ZED_INSTALL_DIR"
+    mkdir -p "$(dirname "$ZED_INSTALL_DIR")"
+    tar -xzf "$ZED_TARBALL" -C "$ZED_INSTALL_DIR"
+    success "Zed extension source staged at $ZED_INSTALL_DIR"
+    warn "Zed builds extensions from source — in Zed run 'zed: install dev extension'"
+    warn "and select: $ZED_INSTALL_DIR"
+    finish_step "Zed extension staged"
   else
     cd "$REPO_ROOT"
     if command -v rustup >/dev/null 2>&1; then
@@ -518,42 +563,42 @@ if [[ "$INSTALL_ZED" -eq 1 ]]; then
     run cargo build --release --target wasm32-wasip1 -p mars-zed
 
     WASM="$REPO_ROOT/target/wasm32-wasip1/release/mars_zed.wasm"
+
+    if [ ! -f "$WASM" ]; then
+      error "Expected Zed extension wasm but it does not exist."
+      exit 1
+    fi
+
+    # Stage the installed-extension layout: extension.toml + extension.wasm +
+    # languages/ + grammars/. Zed compiles the Tree-sitter grammar itself.
+    STAGE="$(mktemp -d)/mars"
+    mkdir -p "$STAGE"
+    cp "$ZED_DIR/extension.toml" "$STAGE/"
+    cp "$WASM" "$STAGE/extension.wasm"
+    cp -R "$ZED_DIR/languages" "$STAGE/"
+    cp -R "$ZED_DIR/grammars" "$STAGE/"
+
+    case "$(uname -s)" in
+      Darwin) ZED_EXT_ROOT="$HOME/Library/Application Support/Zed/extensions/installed" ;;
+      Linux)  ZED_EXT_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/zed/extensions/installed" ;;
+      *)      ZED_EXT_ROOT="" ;;
+    esac
+
+    if [ -z "$ZED_EXT_ROOT" ]; then
+      warn "Unsupported platform for automatic Zed install ($(uname -s))"
+      warn "Extension staged at $STAGE — copy it into Zed's extensions/installed/mars directory manually"
+    else
+      ZED_INSTALL_DIR="$ZED_EXT_ROOT/mars"
+      info "Installing to $ZED_INSTALL_DIR"
+      rm -rf "$ZED_INSTALL_DIR"
+      mkdir -p "$ZED_EXT_ROOT"
+      cp -R "$STAGE" "$ZED_INSTALL_DIR"
+      rm -rf "$(dirname "$STAGE")"
+      success "Zed extension installed to $ZED_INSTALL_DIR"
+      warn "Restart Zed (or run 'zed: install dev extension' once) for the extension to load"
+    fi
+    finish_step "Zed extension installed"
   fi
-
-  if [ ! -f "$WASM" ]; then
-    error "Expected Zed extension wasm but it does not exist."
-    exit 1
-  fi
-
-  # Stage the installed-extension layout: extension.toml + extension.wasm +
-  # languages/ + grammars/. Zed compiles the Tree-sitter grammar itself.
-  STAGE="$(mktemp -d)/mars"
-  mkdir -p "$STAGE"
-  cp "$ZED_DIR/extension.toml" "$STAGE/"
-  cp "$WASM" "$STAGE/extension.wasm"
-  cp -R "$ZED_DIR/languages" "$STAGE/"
-  cp -R "$ZED_DIR/grammars" "$STAGE/"
-
-  case "$(uname -s)" in
-    Darwin) ZED_EXT_ROOT="$HOME/Library/Application Support/Zed/extensions/installed" ;;
-    Linux)  ZED_EXT_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/zed/extensions/installed" ;;
-    *)      ZED_EXT_ROOT="" ;;
-  esac
-
-  if [ -z "$ZED_EXT_ROOT" ]; then
-    warn "Unsupported platform for automatic Zed install ($(uname -s))"
-    warn "Extension staged at $STAGE — copy it into Zed's extensions/installed/mars directory manually"
-  else
-    ZED_INSTALL_DIR="$ZED_EXT_ROOT/mars"
-    info "Installing to $ZED_INSTALL_DIR"
-    rm -rf "$ZED_INSTALL_DIR"
-    mkdir -p "$ZED_EXT_ROOT"
-    cp -R "$STAGE" "$ZED_INSTALL_DIR"
-    rm -rf "$(dirname "$STAGE")"
-    success "Zed extension installed to $ZED_INSTALL_DIR"
-    warn "Restart Zed (or run 'zed: install dev extension' once) for the extension to load"
-  fi
-  finish_step "Zed extension installed"
 else
   log "Skipping Zed extension install (--zed not selected)"
 fi
@@ -624,6 +669,57 @@ if [[ "$INSTALL_JETBRAINS" -eq 1 ]]; then
   finish_step "JetBrains plugin installed"
 else
   log "Skipping JetBrains plugin install (--jetbrains not selected)"
+fi
+
+# ---------------------------------------------------------------------------
+# Browser extension
+# ---------------------------------------------------------------------------
+
+BROWSER_LOAD_DIR=""
+if [[ "$INSTALL_BROWSER" -eq 1 ]]; then
+  step "Installing the browser extension"
+
+  if [[ "$RELEASE_MODE" -eq 1 ]]; then
+    BROWSER_TMP="$(mktemp -d)"
+    BROWSER_ZIP="$BROWSER_TMP/extension-browser-mars-v3.zip"
+    download_asset "extension-browser-mars-v3.zip" "$BROWSER_ZIP"
+    info "Downloaded extension: $BROWSER_ZIP ($(human_size "$BROWSER_ZIP"))"
+
+    BROWSER_EXT_ROOT="$HOME/.local/share/mars/browser-extension"
+    BROWSER_LOAD_DIR="$BROWSER_EXT_ROOT/v3"
+    info "Extracting to $BROWSER_LOAD_DIR"
+    rm -rf "$BROWSER_LOAD_DIR"
+    mkdir -p "$BROWSER_LOAD_DIR"
+    unzip -q "$BROWSER_ZIP" -d "$BROWSER_LOAD_DIR"
+  else
+    cd "$BROWSER_DIR"
+    info "Removing old build output (dist/, .build/, download/)"
+    rm -rf dist .build download
+    if command -v pnpm >/dev/null 2>&1; then
+      info "Running: pnpm --filter @mars/browser package"
+      run pnpm --filter @mars/browser package
+    else
+      info "Running: npm install && npm run package"
+      run npm install --no-audit --no-fund --package-lock=false
+      run npm run package
+    fi
+
+    BROWSER_LOAD_DIR="$BROWSER_DIR/dist/v3"
+    if [ ! -f "$BROWSER_LOAD_DIR/manifest.json" ]; then
+      error "Expected browser extension manifest at $BROWSER_LOAD_DIR/manifest.json"
+      exit 1
+    fi
+    info "Built extension: $BROWSER_LOAD_DIR"
+  fi
+
+  success "Project Mars browser extension ready at $BROWSER_LOAD_DIR"
+  warn "Browsers cannot be configured from a script — load it manually:"
+  warn "  Chrome/Edge:  chrome://extensions → Developer mode → Load unpacked → $BROWSER_LOAD_DIR"
+  warn "  Firefox:      about:debugging → This Firefox → Load Temporary Add-on → $BROWSER_LOAD_DIR/manifest.json"
+  warn "  Legacy (MV2): use dist/v2 or the extension-browser-mars-v2.* release assets"
+  finish_step "Browser extension packaged"
+else
+  log "Skipping browser extension install (--browser not selected)"
 fi
 
 # ---------------------------------------------------------------------------
@@ -761,6 +857,9 @@ if [[ -n "$JETBRAINS_INSTALLED" ]]; then
 fi
 if [[ -n "$JETBRAINS_PLUGIN_ZIP" && -z "$JETBRAINS_INSTALLED" ]]; then
   success "JetBrains plugin:  $JETBRAINS_PLUGIN_ZIP (manual install required)"
+fi
+if [[ -n "$BROWSER_LOAD_DIR" ]]; then
+  success "Browser extension: $BROWSER_LOAD_DIR (manual install required)"
 fi
 if [[ "$RELEASE_MODE" -eq 0 && -n "$MARS_CARGO_FEATURES" ]]; then
   success "Cargo features:    $MARS_CARGO_FEATURES"

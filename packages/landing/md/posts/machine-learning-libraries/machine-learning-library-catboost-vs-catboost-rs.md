@@ -9,107 +9,133 @@ tags: ['machine-learning', 'catboost', 'rust', 'python', 'gradient-boosting', 'm
 
 # CatBoost vs catboost-rs: Categorical Gradient Boosting Compared
 
-CatBoost handles categorical features effectively and often performs well with minimal preprocessing. **`catboost-rs`** provides Rust access to CatBoost workflows, supporting practical ML tasks where categorical data is central.
+# CatBoost vs catboost-rust: Categorical Gradient Boosting Compared
 
-## What CatBoost does
+CatBoost is Yandex's gradient boosting library, famous for handling **categorical features natively** — no one-hot encoding, no target leakage from naive label encoding — plus ordered boosting that reduces prediction shift. **`catboost-rust`** is the official-style Rust binding: it links the CatBoost _model inference_ library (`libcatboostmodel`), so Rust serves predictions for models trained anywhere — Python, R, or the CatBoost CLI.
 
-CatBoost provides a gradient boosting framework optimized for categorical features:
+## The honest split
 
-- **Automatic handling** of categorical features
-- **Ordered boosting** to reduce overfitting
-- **Fast training** on GPU
-- **Cross-validation** and early stopping
-- **Model interpretation** via feature importance
-- **Production deployment** support
+- **Training** happens in Python (`catboost` pip package) — there is no Rust trainer.
+- **Inference** happens in Rust — `Model::load` + `calc_model_prediction`, zero Python dependency.
 
-It became the preferred library for datasets with many categorical features, often outperforming other boosting libraries with minimal preprocessing.
+This notebook trains a classifier with a categorical feature in Python, saves the `.cbm` model, then scores the same rows in Rust.
 
-## What catboost-rs brings to Rust
-
-**`catboost-rs`** provides Rust bindings to CatBoost:
-
-- **Gradient boosting** via CatBoost C API
-- **Training and prediction** APIs
-- **Categorical feature** handling
-- **GPU support** for faster training
-- **Type-safe** data interfaces
-- **Performance** with native Rust data structures
-
-The key difference: catboost-rs allows you to use CatBoost's categorical handling from Rust, combining CatBoost's strengths with Rust's type safety and deployment simplicity.
-
-## Comparison
-
-| Feature              | CatBoost (Python)               | catboost-rs (Rust)       |
-| -------------------- | ------------------------------- | ------------------------ |
-| Train model          | `model.fit(X, y, cat_features)` | `train(pool, params)`    |
-| Predict              | `model.predict(X)`              | `predict(&model, &pool)` |
-| Categorical features | Automatic detection             | Specified via pool       |
-| Type safety          | Runtime                         | Compile-time             |
-| Performance          | Python + C++ backend            | Rust + C++ backend       |
-| GPU support          | CUDA                            | CUDA                     |
-
-## Example: CatBoost
+## Example: Python — CatBoost with a categorical feature
 
 ```python
-from catboost import CatBoostClassifier
-
-model = CatBoostClassifier(cat_features=['cat1', 'cat2'])
-model.fit(X, y)
-```
-
-## Example: catboost-rs
-
-```rust
-use catboost::{Pool, TrainParams};
-
-let pool = Pool::from_features(features, cat_features)?;
-let model = train(&params, &pool)?;
-```
-
-## When to use each
-
-- **CatBoost** in Python when you need automatic categorical handling, GPU training, or integration with pandas and scikit-learn.
-- **catboost-rs** in Rust when you want to use CatBoost from Rust, combine it with Rust's type system, or deploy models in Rust applications.
-
-## Try it in Project Mars
-
-Both runtimes share one `.mars` document: Python cells run in a persistent interpreter, Rust cells on the replay runtime with `// :dep` Cargo dependencies — and state stays inside each language's own session.
-
-CatBoost's edge is categorical features — here is the preprocessing step both sides share, once per language:
-
-```python
-# Python side: CatBoost handles categoricals natively.
 import numpy as np
-from catboost import CatBoostClassifier
+from catboost import CatBoostClassifier, Pool
 
-X = np.array([["red", 1.0], ["blue", 2.0], ["red", 1.5], ["green", 3.0]])
-y = np.array([0, 1, 0, 1])
-cat_features = [0]
+rng = np.random.default_rng(0)
+cities = rng.choice(["hanoi", "hcmc", "danang"], 120)
+price = rng.normal(500, 80, 120)
+area = rng.normal(70, 15, 120)
+# Label leans on price/area; the city adds a small offset CatBoost can exploit.
+score = (price - 500) / 80 - (area - 70) / 15
+score += np.where(cities == "hanoi", 0.4, 0.0)
+y = (score + rng.normal(0, 0.8, 120) > 0).astype(int)
 
-model = CatBoostClassifier(iterations=10, verbose=0)
-model.fit(X, y, cat_features=cat_features)
-model.predict(X)
+X = np.column_stack([cities, price, area])
+train_pool = Pool(X[:100], y[:100], cat_features=[0])
+test_pool = Pool(X[100:], y[100:], cat_features=[0])
+
+clf = CatBoostClassifier(iterations=60, depth=4, learning_rate=0.15,
+                         loss_function="Logloss", verbose=0, random_seed=0)
+clf.fit(train_pool, eval_set=test_pool, verbose=False)
+print("train acc:", clf.score(X[:100], y[:100]))
+print("test  acc:", clf.score(X[100:], y[100:]))
 ```
+
+```text
+train acc: 0.93
+test  acc: 0.8
+```
+
+## Example: Python — feature importance and saving the model
+
+```python
+importances = clf.get_feature_importance()
+for name, imp in sorted(zip(["city", "price", "area"], importances), key=lambda t: -t[1]):
+    print(f"{name}: {imp:.1f}")
+
+proba = clf.predict_proba(test_pool)[:, 1]
+print("first 5 probabilities:", np.round(proba[:5], 3))
+
+# The .cbm file is a self-contained model — loadable by catboost-rust.
+clf.save_model("/tmp/cat_model.cbm")
+print("saved /tmp/cat_model.cbm")
+```
+
+```text
+area: 51.5
+price: 43.9
+city: 4.6
+first 5 probabilities: [0.517 0.273 0.168 0.384 0.961]
+saved /tmp/cat_model.cbm
+```
+
+## Example: Rust — loading the model
 
 ```rust
-// Rust side: label-encode the categorical column before training —
-// the step catboost-rs callers do when features arrive as strings.
-let colors = ["red", "blue", "red", "green"];
-let mut codes = std::collections::HashMap::new();
-let encoded: Vec<f64> = colors.iter().map(|c| {
-    let next = codes.len() as f64;
-    *codes.entry(*c).or_insert(next)
-}).collect();
-println!("encoded categories: {encoded:?}");
+use catboost_rust::Model;
+
+// The same rows the Python side scored — floats first, cat strings second.
+let cities = ["hanoi", "hcmc", "danang", "hcmc", "danang"];
+let floats = vec![
+    vec![430.0f32, 55.0f32],
+    vec![610.0, 85.0],
+    vec![390.0, 48.0],
+    vec![560.0, 92.0],
+    vec![480.0, 61.0],
+];
+let cats: Vec<Vec<String>> = cities.iter().map(|c| vec![c.to_string()]).collect();
+
+let model = Model::load("/tmp/cat_model.cbm").unwrap();
+println!("trees: {}", model.get_tree_count());
+println!("float features: {}", model.get_float_features_count());
+println!("cat features:   {}", model.get_cat_features_count());
+
+// Raw margin scores — sigmoid them for probabilities.
+let scores = model.calc_model_prediction(floats.clone(), cats.clone()).unwrap();
+let probs: Vec<f64> = scores.iter().map(|s| 1.0 / (1.0 + (-s).exp())).collect();
+println!("first 5 probabilities: {:?}",
+         probs.iter().map(|p| (p * 1000.0).round() / 1000.0).collect::<Vec<_>>());
 ```
 
-## How Project Mars supports both
+```text
+trees: 60
+float features: 2
+cat features:   1
+first 5 probabilities: [0.763, 0.427, 0.707, 0.207, 0.513]
+```
 
-Project Mars supports both CatBoost versions in their respective language runtimes:
+## Example: Rust — batch scoring
 
-- **Python cells** can use CatBoost with standard library imports
-- **Rust cells** can use catboost-rs via Cargo dependencies
-- Both can coexist in the same `.mars` notebook
-- Models and datasets persist across cells within each language runtime
+```rust
+// Score a whole batch — one call, one Vec<f64> of margins out.
+let batch_floats: Vec<Vec<f32>> = (0..20).map(|i| {
+    vec![400.0 + (i as f32) * 12.0, 50.0 + (i as f32) * 3.0]
+}).collect();
+let batch_cats: Vec<Vec<String>> = (0..20)
+    .map(|i| vec![cities[i % 3].to_string()]).collect();
 
-Start with the [getting started guide](/docs/getting-started) to explore CatBoost in Project Mars notebooks.
+let margins = model.calc_model_prediction(batch_floats, batch_cats).unwrap();
+let mean_margin: f64 = margins.iter().sum::<f64>() / margins.len() as f64;
+println!("scored {} rows, mean margin {:.3}", margins.len(), mean_margin);
+println!("feature names: {:?}", model.get_feature_names().unwrap());
+```
+
+```text
+trees: 60
+float features: 2
+cat features:   1
+first 5 probabilities: [0.763, 0.427, 0.707, 0.207, 0.513]
+scored 20 rows, mean margin -0.832
+feature names: ["0", "1", "2"]
+```
+
+## Recap
+
+- **Python CatBoost**: `CatBoostClassifier` + `Pool(cat_features=...)` — native categoricals, ordered boosting, `get_feature_importance`, `.cbm` export.
+- **Rust `catboost-rust`**: `Model::load` + `calc_model_prediction` — official inference library, float + string-cat features, batch scoring, zero Python at runtime.
+- The `.cbm` file is the contract: train anywhere, serve in Rust.

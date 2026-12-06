@@ -729,21 +729,34 @@ fn new_with_template_and_example() {
             "--template",
             "rust",
             "--example",
-            "rust/01-getting-started/getting-started",
+            "rust/02-machine-learning/machine-learning",
         ]))
         .is_err()
     );
 
-    // Examples resolve from the repo checkout (tests run inside the repo).
+    // Examples resolve from MARS_EXAMPLES_DIR or on-disk `examples/mars`
+    // directories — the repo no longer ships built-in examples, so the test
+    // provides its own fixture tree.
+    let examples_dir = dir.join("examples-fixture");
+    let fixture = examples_dir.join("demo").join("fixture.mars");
+    std::fs::create_dir_all(fixture.parent().expect("fixture parent")).expect("fixture dir");
+    write_notebook(&fixture, &markdown_only_notebook());
+    let previous = std::env::var_os("MARS_EXAMPLES_DIR");
+    unsafe { std::env::set_var("MARS_EXAMPLES_DIR", &examples_dir) };
+
     let example_path = dir.join("example.mars");
-    run_cli(args(&[
+    let result = run_cli(args(&[
         "notebook",
         "new",
         &example_path.to_string_lossy(),
         "--example",
-        "rust/01-getting-started/getting-started",
-    ]))
-    .expect("new --example");
+        "demo/fixture",
+    ]));
+    match previous {
+        Some(v) => unsafe { std::env::set_var("MARS_EXAMPLES_DIR", v) },
+        None => unsafe { std::env::remove_var("MARS_EXAMPLES_DIR") },
+    }
+    result.expect("new --example");
     let example = load(&example_path).expect("load example");
     assert!(!example.cells.is_empty());
 
@@ -1118,14 +1131,14 @@ fn doctor_reads_cell_level_language_metadata() {
 fn new_example_ambiguous_name_is_an_error() {
     let dir = temp_dir("example-ambiguous");
     let path = dir.join("ambiguous.mars");
-    // `getting-started` exists under rust/, python/, r/, julia/, cpp/.
+    // `machine-learning` exists under rust/ and cpp/.
     assert!(
         run_cli(args(&[
             "notebook",
             "new",
             &path.to_string_lossy(),
             "--example",
-            "getting-started",
+            "machine-learning",
         ]))
         .is_err()
     );

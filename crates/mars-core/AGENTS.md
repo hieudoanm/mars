@@ -11,13 +11,13 @@ Foundational crate with no internal dependencies. All other crates depend on it.
 - `PaperSize` — standard paper sizes (A0–A6, B4/B5, Letter, Legal, Tabloid) in PostScript points, used for PDF export.
 - `CoreError` — minimal error type (`InvalidCellId`).
 
-## Rules
+## Conventions
 
 - Keep this crate dependency-light and free of execution, document, or I/O concerns.
 - All types must be `Serialize`/`Deserialize` with stable wire formats — they cross the kernel protocol and the `.mars` JSON format.
 - Add new output kinds to `Output` only when they are genuinely distinct; prefer `MimeBundle` for extensibility.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-core

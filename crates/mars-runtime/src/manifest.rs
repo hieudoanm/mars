@@ -2,8 +2,12 @@ use crate::error::RuntimeError;
 use std::collections::BTreeMap;
 
 pub fn cargo_manifest(dependencies: &BTreeMap<String, String>) -> String {
-    let mut manifest = String::from(
-        "[package]\nname = \"mars-session\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\n",
+    cargo_manifest_named(dependencies, "mars-session")
+}
+
+pub fn cargo_manifest_named(dependencies: &BTreeMap<String, String>, package: &str) -> String {
+    let mut manifest = format!(
+        "[package]\nname = \"{package}\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\n"
     );
     for (name, version) in dependencies {
         manifest.push_str(name);
@@ -15,6 +19,11 @@ pub fn cargo_manifest(dependencies: &BTreeMap<String, String>) -> String {
         }
         manifest.push('\n');
     }
+    // Session binaries are ephemeral and statically link large dependency
+    // trees (e.g. polars). Skipping debuginfo and incremental compilation
+    // shrinks the link input dramatically, which is the dominant per-notebook
+    // compile cost once dependencies are cached in the shared target dir.
+    manifest.push_str("\n[profile.dev]\ndebug = 0\nincremental = false\n");
     manifest
 }
 

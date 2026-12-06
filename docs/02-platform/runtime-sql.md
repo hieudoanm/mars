@@ -2,17 +2,13 @@
 
 ## Overview
 
-Project Mars ships an in-process SQL backend (`mars-runtime-sql`) so any code
-cell can run SQL without an external database server. The backend owns a
-persistent SQLite session per notebook session: `SELECT`, DDL, and DML are all
-supported, and state created in one cell is visible to later cells.
+Project Mars ships an in-process SQL backend (`mars-runtime-sql`) so any code cell can run SQL without an external database server. The backend owns a persistent SQLite session per notebook session: `SELECT`, DDL, and DML are all supported, and state created in one cell is visible to later cells.
 
 There is nothing to install — SQLite is embedded.
 
 ## Running SQL cells
 
-Set `cell.metadata.language` to `"sql"`. In the desktop app the language
-picker offers SQL directly; in `.mars` files the metadata looks like:
+Set `cell.metadata.language` to `"sql"`. In the desktop app the language picker offers SQL directly; in `.mars` files the metadata looks like:
 
 ```json
 {
@@ -22,14 +18,11 @@ picker offers SQL directly; in `.mars` files the metadata looks like:
 }
 ```
 
-`SELECT` (and `WITH`/`EXPLAIN`-style row-returning statements) render their
-final result as a notebook table. Non-`SELECT` statements return a short text
-confirmation instead.
+`SELECT` (and `WITH`/`EXPLAIN`-style row-returning statements) render their final result as a notebook table. Non-`SELECT` statements return a short text confirmation instead.
 
 ## Pre-loading tables from CSV
 
-Tables can be declared in notebook metadata. Paths resolve relative to the
-`.mars` file:
+Tables can be declared in notebook metadata. Paths resolve relative to the `.mars` file:
 
 ```json
 "metadata": {
@@ -42,10 +35,7 @@ Tables can be declared in notebook metadata. Paths resolve relative to the
 }
 ```
 
-Each named CSV becomes a SQL table at session start, so
-`SELECT * FROM sales` works immediately. Sessions are picked up
-automatically by `mars notebook run`, `mars kernel serve`, the MCP server,
-and the desktop app.
+Each named CSV becomes a SQL table at session start, so `SELECT * FROM sales` works immediately. Sessions are picked up automatically by `mars notebook run`, `mars kernel serve`, the MCP server, and the desktop app.
 
 ## Session semantics
 
@@ -58,7 +48,4 @@ and the desktop app.
 
 ## When to use it
 
-SQL cells are the fastest way to explore tabular data inside a notebook —
-join, aggregate, and filter without leaving the document. For heavier
-analytics or production pipelines, pair them with the Mars Lab product
-(`mars lab …`), which trains models from the same CSV files.
+SQL cells are the fastest way to explore tabular data inside a notebook — join, aggregate, and filter without leaving the document. For heavier analytics or production pipelines, pair them with the Mars Lab product (`mars lab …`), which trains models from the same CSV files.

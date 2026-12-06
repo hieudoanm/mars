@@ -1,5 +1,11 @@
-import { applyCommMessages, getWidget, subscribeWidgets } from '../widgetStore';
+import { listenKernelStream, sendKernelComm } from '../kernelService';
+import { applyCommMessages, getWidget, sendWidgetComm, subscribeWidgets } from '../widgetStore';
 import type { CommMessage } from '../../types/types';
+
+vi.mock('../kernelService', () => ({
+  listenKernelStream: vi.fn(),
+  sendKernelComm: vi.fn(),
+}));
 
 const comm = (
   partial: Partial<CommMessage> & Pick<CommMessage, 'comm_id' | 'comm_type'>,
@@ -63,5 +69,27 @@ describe('widgetStore', () => {
     expect(getWidget('c1')).toBeUndefined();
     expect(listener).toHaveBeenCalled();
     unsubscribe();
+  });
+
+  it('starts the kernel bridge once and ignores comms for unknown widgets', async () => {
+    await sendWidgetComm('missing', 'comm_msg', { method: 'update' });
+    await sendWidgetComm('missing', 'comm_msg', { method: 'update' });
+    expect(listenKernelStream).toHaveBeenCalledTimes(1);
+    expect(sendKernelComm).not.toHaveBeenCalled();
+  });
+
+  it('sends widget comms and applies returned comm traffic', async () => {
+    applyCommMessages(
+      [comm({ comm_id: 'w-send', comm_type: 'comm_open', data: { state: { value: 1 } } })],
+      'sess',
+      'rust',
+    );
+    const data = { method: 'update', state: { value: 5 } };
+    vi.mocked(sendKernelComm).mockResolvedValue([
+      comm({ comm_id: 'w-send', comm_type: 'comm_msg', data }),
+    ]);
+    await sendWidgetComm('w-send', 'comm_msg', data);
+    expect(sendKernelComm).toHaveBeenCalledWith('sess', 'w-send', 'comm_msg', data, 'rust');
+    expect(getWidget('w-send')?.state.value).toBe(5);
   });
 });

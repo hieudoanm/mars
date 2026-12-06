@@ -133,22 +133,46 @@ let greeting = "hello from Rust";
 println!("{greeting}");
 ```
 
+```text
+hello from Rust
+```
+
 ```python
 print("hello from Python")
 "python cells share one persistent interpreter session"
+```
+
+```text
+hello from Python
+```
+
+```text
+'python cells share one persistent interpreter session'
 ```
 
 ```r
 cat("hello from R\n")
 ```
 
+```text
+hello from R
+```
+
 ```julia
 println("hello from Julia")
+```
+
+```text
+hello from Julia
 ```
 
 ```cpp
 #include <iostream>
 std::cout << "hello from C++" << std::endl;
+```
+
+```text
+hello from C++
 ```
 
 ## Get Started
@@ -158,6 +182,6 @@ Explore these languages in Project Mars:
 - [Getting started guide](/docs/getting-started)
 - [Runtime documentation](/docs/02-platform/runtime.md)
 - [Language-specific runtime docs](/docs/02-platform/runtime-rust.md)
-- [Examples](https://github.com/hieudoanm/mars/tree/main/examples)
+- [Example projects](https://hieudoanm.github.io/mars/blog/machine-learning-projects/)
 
 Each language has its own strengths, and Project Mars brings them all together in a unified notebook environment.

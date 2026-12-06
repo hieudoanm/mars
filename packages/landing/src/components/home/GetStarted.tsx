@@ -1,10 +1,11 @@
 'use client';
 
-import type { FC } from 'react';
-import Link from 'next/link';
-import { Reveal } from '@/components/shared/Reveal';
-import { repositoryUrl } from '../../lib/site';
 import marsLogoFile from '@/assets/svg/mars-logo-file.svg';
+import { Reveal } from '@/components/shared/Reveal';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { FC } from 'react';
+import { repositoryUrl } from '../../lib/site';
 
 const sectionShell = 'mx-auto w-full max-w-shell px-6 max-sm-nav:px-4';
 const eyebrow =
@@ -25,10 +26,12 @@ const GetStarted: FC = () => {
       <Reveal
         className={`${sectionShell} max-sm-nav:gap-5 max-sm-nav:py-19 md-nav:grid-cols-12 relative grid grid-cols-1 items-center gap-7.5 py-26`}
         y={20}>
-        <img
+        <Image
           className='animate-float drop-shadow-float max-sm-nav:h-18 max-sm-nav:w-18 md-nav:col-span-2 h-23 w-23'
           src={marsLogoFile.src}
           alt=''
+          width={512}
+          height={512}
         />
         <div className='md-nav:col-span-7'>
           <div className={eyebrow}>The surface is waiting</div>
