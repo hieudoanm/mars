@@ -9,109 +9,232 @@ tags: ['machine-learning', 'lightgbm', 'rust', 'python', 'gradient-boosting', 'm
 
 # LightGBM vs lightgbm: Fast Gradient Boosting Compared
 
-LightGBM is valued for speed and efficiency on large tabular datasets. The **`lightgbm`** Rust bindings enable Rust developers to use this proven boosting approach in data pipelines and notebook experiments without leaving the Rust ecosystem.
+LightGBM is a gradient boosting framework optimised for speed and memory on large tabular datasets — histogram-based binning, leaf-wise tree growth, and native handling of categorical features. **The `lightgbm` Rust crate** exposes the same C++ engine: you hand it a `Dataset` and a JSON parameter blob, exactly mirroring the Python `params` dict.
 
-## What LightGBM does
+## Why LightGBM
 
-LightGBM provides an efficient gradient boosting framework:
+- **Histogram binning** — continuous features become ≤255 discrete bins; splits scan bins, not rows
+- **Leaf-wise growth** — picks the leaf with max gain rather than level-wise splits
+- **`num_leaves` instead of `max_depth`** — capacity control without depth limits
+- **Categorical features natively** — no one-hot encoding needed
+- **Fast** — typically trains in seconds where XGBoost takes minutes on big data
 
-- **Leaf-wise** tree growth for better accuracy
-- **Histogram-based** algorithms for speed
-- **GPU acceleration** for training
-- **Handling large datasets** with memory efficiency
-- **Categorical feature** support
-- **Cross-validation** and early stopping
+This notebook trains the same binary classifier on both sides and compares the knobs that matter.
 
-It became the preferred library for large-scale tabular ML where training speed matters.
-
-## What lightgbm brings to Rust
-
-**`lightgbm`** provides Rust bindings to LightGBM:
-
-- **Gradient boosting** via LightGBM C API
-- **Training and prediction** APIs
-- **Dataset handling** with Rust data structures
-- **GPU support** via CUDA
-- **Type-safe** data interfaces
-- **Performance** with native Rust data structures
-
-The key difference: lightgbm allows you to use LightGBM's efficient gradient boosting from Rust, combining LightGBM's speed with Rust's type safety and memory efficiency.
-
-## Comparison
-
-| Feature     | LightGBM (Python)           | lightgbm (Rust)          |
-| ----------- | --------------------------- | ------------------------ |
-| Train model | `lgb.train(params, dtrain)` | `train(params, dataset)` |
-| Predict     | `model.predict(X)`          | `predict(&model, &data)` |
-| Dataset     | `lgb.Dataset(X, y)`         | Rust data structures     |
-| Type safety | Runtime                     | Compile-time             |
-| Performance | Python + C++ backend        | Rust + C++ backend       |
-| GPU support | CUDA                        | CUDA                     |
-
-## Example: LightGBM
+## Example: Python — dataset and LGBMClassifier
 
 ```python
-import lightgbm as lgb
-
-dtrain = lgb.Dataset(X, label=y)
-params = {'num_leaves': 31, 'learning_rate': 0.05}
-model = lgb.train(params, dtrain)
-```
-
-## Example: lightgbm
-
-```rust
-use lightgbm::{Dataset, TrainParams};
-
-let dataset = Dataset::from_dense(&features, &labels)?;
-let model = train(&params, &dataset)?;
-```
-
-## When to use each
-
-- **LightGBM** in Python when you need fast gradient boosting, large dataset support, or integration with pandas and scikit-learn.
-- **lightgbm** in Rust when you want to use LightGBM from Rust, combine it with Rust's type system, or deploy models in Rust applications.
-
-## Try it in Project Mars
-
-Both runtimes share one `.mars` document: Python cells run in a persistent interpreter, Rust cells on the replay runtime with `// :dep` Cargo dependencies — and state stays inside each language's own session.
-
-LightGBM's speed comes from histogram binning — the idea, once per language:
-
-```python
-# LightGBM side: the sklearn-style API on a small frame.
 import numpy as np
-from lightgbm import LGBMClassifier
+import lightgbm as lgb
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
 
-rng = np.random.default_rng(0)
-X = rng.normal(size=(200, 5))
-y = (X[:, 0] + X[:, 1] > 0).astype(int)
+X, y = make_classification(n_samples=400, n_features=6, n_informative=3,
+                           n_redundant=1, random_state=0)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0)
 
-model = LGBMClassifier(n_estimators=20, verbose=-1).fit(X, y)
-model.score(X, y)
+clf = lgb.LGBMClassifier(n_estimators=50, num_leaves=15,
+                         learning_rate=0.1, verbose=-1)
+clf.fit(X_train, y_train)
+print("train acc:", accuracy_score(y_train, clf.predict(X_train)))
+print("test  acc:", accuracy_score(y_test, clf.predict(X_test)))
 ```
+
+```text
+train acc: 0.9966666666666667
+test  acc: 0.91
+```
+
+```text
+[stderr]
+/opt/homebrew/lib/python3.13/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/homebrew/lib/python3.13/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+```
+
+## Example: Rust — Dataset and params
 
 ```rust
-// Histogram binning by hand: sort a feature and count per bucket —
-// the preprocessing step behind LightGBM's speed.
-let mut values: Vec<f64> = (0..100).map(|i| (i % 17) as f64).collect();
-values.sort_by(|a, b| a.partial_cmp(b).unwrap());
-let bins = 4;
-let per_bin = values.len() / bins;
-for b in 0..bins {
-    let lo = b * per_bin;
-    let hi = if b == bins - 1 { values.len() } else { lo + per_bin };
-    println!("bin {b}: {} samples", hi - lo);
+use lightgbm::Dataset;
+use serde_json::json;
+
+// Same synthetic dataset shape as the Python side: 4 features, label from a rule.
+let n = 300usize;
+let mut rows = Vec::with_capacity(n);
+let mut labels = Vec::with_capacity(n);
+for i in 0..n {
+    let f0 = ((i * 37 % 100) as f64) / 100.0;
+    let f1 = ((i * 53 % 100) as f64) / 100.0;
+    let f2 = ((i * 91 % 100) as f64) / 100.0 - 0.5;
+    let f3 = ((i * 17 % 100) as f64) / 100.0 - 0.5;
+    rows.push(vec![f0, f1, f2, f3]);
+    labels.push(if f0 + f1 + 0.3 * f2 > 0.9 { 1.0f32 } else { 0.0 });
 }
+
+// LightGBM's Dataset owns the data — labels go in at construction.
+let dataset = Dataset::from_mat(rows.clone(), labels.clone()).unwrap();
+println!("dataset: {} rows", labels.len());
+
+// Parameters are a plain JSON object — identical in spirit to the Python dict.
+let params = json!({
+    "objective": "binary",
+    "num_leaves": 15,
+    "learning_rate": 0.1,
+    "metric": "binary_logloss",
+    "verbose": -1,
+    "seed": 0,
+});
+println!("params: {}", params);
 ```
 
-## How Project Mars supports both
+```text
+dataset: 300 rows
+params: {"learning_rate":0.1,"metric":"binary_logloss","num_leaves":15,"objective":"binary","seed":0,"verbose":-1}
+```
 
-Project Mars supports both LightGBM versions in their respective language runtimes:
+## Example: Python — the scikit-learn wrapper
 
-- **Python cells** can use LightGBM with standard library imports
-- **Rust cells** can use lightgbm via Cargo dependencies
-- Both can coexist in the same `.mars` notebook
-- Models and datasets persist across cells within each language runtime
+```python
+# LGBMClassifier hides Dataset/params behind fit(); you can still pass
+# raw params through **kwargs-style constructor args.
+clf = lgb.LGBMClassifier(n_estimators=200, num_leaves=15,
+                         learning_rate=0.1, subsample=0.8,
+                         colsample_bytree=0.8, reg_lambda=1.0,
+                         verbose=-1)
+clf.fit(X_train, y_train)
+print("train acc:", accuracy_score(y_train, clf.predict(X_train)))
+print("test  acc:", accuracy_score(y_test, clf.predict(X_test)))
+```
 
-Start with the [getting started guide](/docs/getting-started) to explore LightGBM in Project Mars notebooks.
+```text
+train acc: 1.0
+test  acc: 0.9
+```
+
+```text
+[stderr]
+/opt/homebrew/lib/python3.13/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/homebrew/lib/python3.13/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+```
+
+## Example: Rust — train the booster
+
+```rust
+use lightgbm::Booster;
+
+let booster = Booster::train(dataset, &params).unwrap();
+println!("num features: {}", booster.num_feature().unwrap());
+println!("feature importance: {:?}", booster.feature_importance().unwrap());
+```
+
+```text
+dataset: 300 rows
+params: {"learning_rate":0.1,"metric":"binary_logloss","num_leaves":15,"objective":"binary","seed":0,"verbose":-1}
+num features: 4
+feature importance: [402.0, 434.0, 209.0, 127.0]
+```
+
+## Example: Python — early stopping and evals
+
+```python
+clf = lgb.LGBMClassifier(n_estimators=500, num_leaves=15,
+                         learning_rate=0.1, verbose=-1)
+clf.fit(X_train, y_train,
+        eval_set=[(X_train, y_train), (X_test, y_test)],
+        eval_names=["train", "test"],
+        eval_metric="logloss",
+        callbacks=[lgb.early_stopping(20, verbose=False)])
+print("best iteration:", clf.best_iteration_)
+print("best score:", clf.best_score_)
+hist = clf.evals_result_
+print("logloss@1 :", round(hist["train"]["binary_logloss"][0], 4))
+print("logloss@end:", round(hist["train"]["binary_logloss"][-1], 4))
+```
+
+```text
+best iteration: 52
+best score: defaultdict(<class 'collections.OrderedDict'>, {'train': OrderedDict({'binary_logloss': np.float64(0.060789553422105416)}), 'test': OrderedDict({'binary_logloss': np.float64(0.2666404925840954)})})
+logloss@1 : 0.6341
+logloss@end: 0.0301
+```
+
+## Example: Rust — prediction
+
+```rust
+// Hold out the last 20% as test rows.
+let split = n * 4 / 5;
+let test_rows: Vec<Vec<f64>> = rows[split..].to_vec();
+let test_labels: Vec<f32> = labels[split..].to_vec();
+
+// predict returns one row of scores per input row.
+let scores = booster.predict(test_rows).unwrap();
+// Binary models return one inner Vec holding every score — flatten it.
+let probs: Vec<f64> = scores.iter().flatten().copied().collect();
+let correct = probs.iter().zip(&test_labels)
+    .filter(|(p, y)| (**p >= 0.5) as u8 as f32 == **y).count();
+println!("first 5 probabilities: {:?}",
+         probs.iter().take(5).map(|p| (p * 1000.0).round() / 1000.0).collect::<Vec<_>>());
+println!("test accuracy: {:.3}", correct as f64 / probs.len() as f64);
+```
+
+```text
+dataset: 300 rows
+params: {"learning_rate":0.1,"metric":"binary_logloss","num_leaves":15,"objective":"binary","seed":0,"verbose":-1}
+num features: 4
+feature importance: [402.0, 434.0, 209.0, 127.0]
+first 5 probabilities: [0.998, 0.001, 0.0, 1.0, 0.0]
+test accuracy: 1.000
+```
+
+## Example: Python — categorical features
+
+```python
+# LightGBM treats 'category' dtype as native categorical — no one-hot.
+df = __import__("pandas").DataFrame({
+    "age": np.random.default_rng(0).integers(18, 80, 200),
+    "city": np.random.default_rng(1).choice(["hanoi", "hcmc", "danang"], 200),
+    "income": np.random.default_rng(2).normal(500, 100, 200),
+})
+df["city"] = df["city"].astype("category")
+df["churn"] = (df["income"] < 450).astype(int) + (df["age"] > 60).astype(int)
+df["churn"] = (df["churn"] > 1).astype(int)
+
+clf = lgb.LGBMClassifier(n_estimators=30, verbose=-1)
+clf.fit(df[["age", "city", "income"]], df["churn"])
+print("train acc:", accuracy_score(df["churn"], clf.predict(df[["age", "city", "income"]])))
+print(clf.booster_.feature_importance(importance_type="gain"))
+```
+
+```text
+train acc: 1.0
+[3.62609803e+02 2.69691622e-01 2.76809440e+02]
+```
+
+## Example: Rust — save the model
+
+```rust
+booster.save_file("/tmp/lgbm_model.txt").unwrap();
+let loaded = Booster::from_file("/tmp/lgbm_model.txt").unwrap();
+println!("reloaded booster predicts {} features", loaded.num_feature().unwrap());
+```
+
+```text
+dataset: 300 rows
+params: {"learning_rate":0.1,"metric":"binary_logloss","num_leaves":15,"objective":"binary","seed":0,"verbose":-1}
+num features: 4
+feature importance: [402.0, 434.0, 209.0, 127.0]
+first 5 probabilities: [0.998, 0.001, 0.0, 1.0, 0.0]
+test accuracy: 1.000
+reloaded booster predicts 4 features
+```
+
+## Recap
+
+- **Python LightGBM**: `LGBMClassifier`/`lgb.train` — sklearn API, early stopping, categorical dtype, evals history.
+- **Rust `lightgbm`**: `Dataset::from_mat` + `Booster::train` + JSON params — the same C++ engine, ideal for embedding in Rust services.
+- Both speak the same parameter vocabulary (`num_leaves`, `learning_rate`, `objective`); a tuned Python config ports directly to the Rust `json!` blob.

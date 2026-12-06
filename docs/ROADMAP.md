@@ -1,7 +1,6 @@
 # Project Mars roadmap
 
-Where Project Mars is today and what comes next. This is a living document —
-update it when shipped work changes the picture.
+Where Project Mars is today and what comes next. This is a living document — update it when shipped work changes the picture.
 
 ## Shipped
 
@@ -15,8 +14,7 @@ update it when shipped work changes the picture.
 - rust-analyzer LSP integration (diagnostics, hover, completion, quick fixes)
 - Rich outputs: HTML, LaTeX, images, tables, charts, MIME bundles
 - `mars notebook` CLI: templates, doctor, cell-aware diff, git-aware
-  `--changed-only`/`--watch` runs, JSON reports, HTML/Markdown/slides/`.ipynb`
-  export
+  `--changed-only`/`--watch` runs, JSON reports, HTML/Markdown/slides/`.ipynb` export
 - Jupyter `.ipynb` import/export with metadata preservation
 - MCP server (`mars mcp serve`) for AI assistants
 - VS Code, Zed, and JetBrains extension foundations
@@ -38,16 +36,13 @@ update it when shipped work changes the picture.
 ## Near term
 
 - **Training depth** — async/background training with real progress reporting
-  (currently stage-level events only), hyperparameter sweeps, and model
-  versioning in the artefact store.
+  (currently stage-level events only), hyperparameter sweeps, and model versioning in the artefact store.
 - **Lab charts** — richer chart coverage for task types whose `charts` payload
   is still rendered as raw JSON.
 - **Brand assets** — regenerate raster assets (`og.png`, `logo.png`,
-  `favicon.ico`) from the updated SVG sources now that branding says
-  "Project Mars" / "Mars Notebook" / "Mars Lab".
+  `favicon.ico`) from the updated SVG sources now that branding says "Project Mars" / "Mars Notebook" / "Mars Lab".
 - **Coverage** — keep crates at the 80% line/function threshold enforced by
-  `make coverage`; `mars-lab`'s ported inline tests are still being migrated to
-  crate-level `tests/` directories.
+  `make coverage`; `mars-lab`'s ported inline tests are still being migrated to crate-level `tests/` directories.
 - **JetBrains plugin** — move from planned to shipped (see
   `04-extensions/extension-jetbrains.md`).
 

@@ -22,7 +22,7 @@ describe('BlogPostPage', () => {
   it('renders post content for a valid slug', async () => {
     let result: ReturnType<typeof render> | null = null;
     await act(async () => {
-      result = render(BlogPostPage({ params: Promise.resolve({ slug: 'kernels' }) }));
+      result = render(BlogPostPage({ params: Promise.resolve({ slug: 'notebook-kernels' }) }));
     });
     expect(result!.container).not.toBeEmptyDOMElement();
     expect(result!.container.textContent).toContain(
@@ -70,13 +70,13 @@ describe('generateStaticParams', () => {
 
 describe('generateMetadata', () => {
   it('builds article metadata for a valid slug', async () => {
-    const post = getPost('kernels')!;
+    const post = getPost('notebook-kernels')!;
     const metadata = await generateMetadata({
-      params: Promise.resolve({ slug: 'kernels' }),
+      params: Promise.resolve({ slug: 'notebook-kernels' }),
     });
     expect(metadata.title).toContain(post.title);
-    expect(metadata.alternates?.canonical).toContain('/blog/kernels');
-    expect(metadata.openGraph?.url).toContain('/blog/kernels');
+    expect(metadata.alternates?.canonical).toContain('/blog/notebook-kernels');
+    expect(metadata.openGraph?.url).toContain('/blog/notebook-kernels');
     expect(metadata.openGraph?.title).toContain(post.title);
   });
 

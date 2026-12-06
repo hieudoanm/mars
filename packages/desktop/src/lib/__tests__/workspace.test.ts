@@ -154,4 +154,15 @@ describe('workspace persistence', () => {
     window.localStorage.setItem('mars.workspace.untitled.xyz', 'not json');
     expect(readUntitledNotebook('xyz')).toBeNull();
   });
+
+  it('returns safe defaults when storage reads throw', () => {
+    const getSpy = vi.spyOn(window.localStorage, 'getItem').mockImplementation(() => {
+      throw new Error('denied');
+    });
+    expect(readLastNotebookPath()).toBeNull();
+    expect(readSessionState('/tmp/a.mars')).toBeNull();
+    expect(readRecentPaths()).toEqual([]);
+    expect(hasStoredWorkspaceTabs()).toBe(false);
+    getSpy.mockRestore();
+  });
 });

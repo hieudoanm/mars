@@ -43,35 +43,29 @@ pub struct CellDiagnostic {
 pub fn let_bindings(cells: &[String]) -> Vec<String> {
     let mut names = Vec::new();
     for cell in cells {
-        let bytes = cell.as_bytes();
-        let mut index = 0;
-        while index + 4 <= bytes.len() {
-            if &cell[index..index + 4] == "let " {
-                let before_ok =
-                    index == 0 || matches!(bytes[index - 1], b'\n' | b';' | b'{' | b'}' | b' ');
-                let mut cursor = index + 4;
-                if cell[cursor..].starts_with("mut ") {
-                    cursor += 4;
-                }
-                let rest = &cell[cursor..];
-                let ident: String = rest
-                    .chars()
-                    .take_while(|c| c.is_alphanumeric() || *c == '_')
-                    .collect();
-                let valid_ident = ident
-                    .chars()
-                    .next()
-                    .is_some_and(|c| c.is_alphabetic() || c == '_')
-                    && ident.chars().all(|c| c.is_alphanumeric() || c == '_')
-                    && !matches!(ident.as_str(), "_" | "mut");
-                let ident_len = ident.len();
-                if before_ok && valid_ident && !names.contains(&ident) {
-                    names.push(ident);
-                }
-                index = cursor + ident_len;
-                continue;
+        for (index, _) in cell.match_indices("let ") {
+            let before_ok = cell[..index]
+                .chars()
+                .next_back()
+                .is_none_or(|c| matches!(c, '\n' | ';' | '{' | '}' | ' '));
+            let mut cursor = index + 4;
+            if cell[cursor..].starts_with("mut ") {
+                cursor += 4;
             }
-            index += 1;
+            let rest = &cell[cursor..];
+            let ident: String = rest
+                .chars()
+                .take_while(|c| c.is_alphanumeric() || *c == '_')
+                .collect();
+            let valid_ident = ident
+                .chars()
+                .next()
+                .is_some_and(|c| c.is_alphabetic() || c == '_')
+                && ident.chars().all(|c| c.is_alphanumeric() || c == '_')
+                && !matches!(ident.as_str(), "_" | "mut");
+            if before_ok && valid_ident && !names.contains(&ident) {
+                names.push(ident);
+            }
         }
     }
     names
@@ -161,11 +155,9 @@ fn run_program(
     let execution_path = if session.dependencies.is_empty() {
         binary_path
     } else {
-        session
-            .workdir
-            .join("target")
+        crate::compilation::cargo_target_dir()
             .join("debug")
-            .join("mars-session")
+            .join(crate::compilation::session_bin_name(&session.workdir))
     };
     configured_command(&execution_path)
         .stdin(Stdio::null())

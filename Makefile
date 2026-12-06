@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 
-.PHONY: all fmt check clippy test test-runtime test-jupyter coverage coverage-tauri build desktop-build e2e benchmark clean install-cli run-examples
+.PHONY: all fmt check clippy test test-runtime test-jupyter coverage coverage-tauri build desktop-build e2e benchmark clean install-cli
 
 COVERAGE_PACKAGES := mars-core mars-document mars-runtime mars-runtime-evcxr \
 	mars-runtime-julia mars-runtime-python mars-runtime-r mars-runtime-cpp \
@@ -59,5 +59,3 @@ clean:
 install-cli:
 	cargo install --path crates/mars-cli --force
 
-run-examples:
-	cd examples/mars && ./run.sh

@@ -1,5 +1,5 @@
 import type { Notebook, NotebookCell } from '../types/types';
-import gettingStartedRaw from '../../../../examples/mars/rust/01-getting-started/getting-started.mars?raw';
+import languageTourRaw from '../../../../packages/landing/mars/posts/languages/language-rust.mars?raw';
 
 const FALLBACK_NOTEBOOK: Notebook = {
   format_version: 2,
@@ -42,7 +42,7 @@ const freshCell = (cell: NotebookCell): NotebookCell => ({
 
 export const createInitialNotebook = (): Notebook => {
   try {
-    const parsed: unknown = JSON.parse(gettingStartedRaw);
+    const parsed: unknown = JSON.parse(languageTourRaw);
     if (typeof parsed !== 'object' || parsed === null) return FALLBACK_NOTEBOOK;
     const candidate = parsed as Partial<Notebook>;
     if (!Array.isArray(candidate.cells) || !candidate.cells.every(isNotebookCell)) {

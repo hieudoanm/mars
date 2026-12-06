@@ -245,8 +245,4 @@ should use the desktop application for full functionality.
 
 ## Example Notebook
 
-An R introduction example is available at `examples/mars/r/r-intro.mars`:
-
-```bash
-mars notebook run examples/mars/r/r-intro.mars --report
-```
+A R introduction notebook is published as a runnable blog post: [R for interactive computing](https://hieudoanm.github.io/mars/blog/language-r/).

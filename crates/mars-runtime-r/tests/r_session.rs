@@ -177,7 +177,7 @@ fn messages_are_reported_as_stderr_output() {
         result
             .outputs
             .iter()
-            .any(|output| matches!(output, Output::Error { name, .. } if name == "stderr"))
+            .any(|output| matches!(output, Output::Text { text } if text.contains("[stderr]") && text.contains("warn")))
     );
 }
 

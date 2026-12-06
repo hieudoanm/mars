@@ -1,4 +1,5 @@
 import type { NextPage } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PiArrowLeft, PiHouse } from 'react-icons/pi';
 
@@ -8,7 +9,13 @@ const NotFound: NextPage = () => {
   return (
     <div className='bg-bg text-ink flex min-h-screen flex-col items-center justify-center px-6 py-20'>
       <div className='max-w-120 text-center'>
-        <img className='mx-auto mb-6 h-12 w-12' src={marsLogo.src} alt='' />
+        <Image
+          className='mx-auto mb-6 h-12 w-12'
+          src={marsLogo.src}
+          alt=''
+          width={512}
+          height={512}
+        />
         <p className='text-orange-2 text-xs-plus font-bold-plus tracking-caps-xl mb-2 uppercase'>
           404
         </p>

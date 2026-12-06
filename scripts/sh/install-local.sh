@@ -16,6 +16,7 @@
 #   ./scripts/install-local.sh                  # CLI only (default)
 #   ./scripts/install-local.sh --cli --desktop  # CLI + desktop app
 #   ./scripts/install-local.sh --vscode --zed   # extensions only
+#   ./scripts/install-local.sh --browser        # browser extension only
 #   INSTALL_DIR=/usr/local/bin ./scripts/install-local.sh
 #
 # Environment:
@@ -33,6 +34,7 @@ INSTALL_VSCODE=0
 INSTALL_DESKTOP=0
 INSTALL_ZED=0
 INSTALL_JETBRAINS=0
+INSTALL_BROWSER=0
 
 usage() {
   cat <<'USAGE'
@@ -44,6 +46,7 @@ Options (same targets as install.sh):
   --vscode       Install only the VS Code extension
   --zed          Install only the Zed extension
   --jetbrains    Install only the JetBrains plugin
+  --browser      Install only the browser extension (Chrome/Edge/Firefox)
   --all          Install every component
   -h, --help     Show this help
 
@@ -63,9 +66,10 @@ while [[ $# -gt 0 ]]; do
     --vscode)     INSTALL_VSCODE=1; INSTALL_CLI=0; INSTALL_DESKTOP=0; INSTALL_ZED=0; INSTALL_JETBRAINS=0; shift ;;
     --desktop)    INSTALL_DESKTOP=1; INSTALL_CLI=0; INSTALL_VSCODE=0; INSTALL_ZED=0; INSTALL_JETBRAINS=0; shift ;;
     --zed)        INSTALL_ZED=1; INSTALL_CLI=0; INSTALL_VSCODE=0; INSTALL_DESKTOP=0; INSTALL_JETBRAINS=0; shift ;;
-    --jetbrains)  INSTALL_JETBRAINS=1; INSTALL_CLI=0; INSTALL_VSCODE=0; INSTALL_DESKTOP=0; INSTALL_ZED=0; shift ;;
+    --jetbrains)  INSTALL_JETBRAINS=1; INSTALL_CLI=0; INSTALL_VSCODE=0; INSTALL_DESKTOP=0; INSTALL_ZED=0; INSTALL_BROWSER=0; shift ;;
+    --browser)    INSTALL_BROWSER=1; INSTALL_CLI=0; INSTALL_VSCODE=0; INSTALL_DESKTOP=0; INSTALL_ZED=0; INSTALL_JETBRAINS=0; shift ;;
     --all)
-      INSTALL_CLI=1; INSTALL_VSCODE=1; INSTALL_DESKTOP=1; INSTALL_ZED=1; INSTALL_JETBRAINS=1
+      INSTALL_CLI=1; INSTALL_VSCODE=1; INSTALL_DESKTOP=1; INSTALL_ZED=1; INSTALL_JETBRAINS=1; INSTALL_BROWSER=1
       shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unknown option $1" >&2; usage >&2; exit 1 ;;
@@ -73,7 +77,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Default to CLI only when nothing was selected.
-if [[ "$INSTALL_CLI" -eq 0 && "$INSTALL_VSCODE" -eq 0 && "$INSTALL_DESKTOP" -eq 0 && "$INSTALL_ZED" -eq 0 && "$INSTALL_JETBRAINS" -eq 0 ]]; then
+if [[ "$INSTALL_CLI" -eq 0 && "$INSTALL_VSCODE" -eq 0 && "$INSTALL_DESKTOP" -eq 0 && "$INSTALL_ZED" -eq 0 && "$INSTALL_JETBRAINS" -eq 0 && "$INSTALL_BROWSER" -eq 0 ]]; then
   INSTALL_CLI=1
 fi
 
@@ -162,6 +166,7 @@ OTHER_ARGS=()
 [[ "$INSTALL_DESKTOP" -eq 1 ]] && OTHER_ARGS+=(--desktop)
 [[ "$INSTALL_ZED" -eq 1 ]] && OTHER_ARGS+=(--zed)
 [[ "$INSTALL_JETBRAINS" -eq 1 ]] && OTHER_ARGS+=(--jetbrains)
+[[ "$INSTALL_BROWSER" -eq 1 ]] && OTHER_ARGS+=(--browser)
 
 if [[ ${#OTHER_ARGS[@]} -gt 0 ]]; then
   if [[ ! -x "$INSTALL_SH" ]]; then
