@@ -6,13 +6,13 @@
   "publisher": "project-mars",
   "icon": "assets/png/mars-logo.png",
   "license": "MIT",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/hieudoanm/mars"
   },
   "engines": {
-    "vscode": "1.148.0"
+    "vscode": "1.149.0"
   },
   "categories": [
     "Programming Languages",
@@ -254,7 +254,7 @@
     "@vscode/vsce": "4.1.1",
     "eslint": "10.16.0",
     "globals": "17.15.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",

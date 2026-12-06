@@ -568,11 +568,24 @@ jobs:
 
       - name: Build plugin
         working-directory: packages/extensions/editors/jetbrains
-        run: ./gradlew buildPlugin --no-daemon --console=plain
+        # Retry: Maven Central occasionally answers 429 on cold caches.
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew buildPlugin --no-daemon --console=plain && exit 0
+            echo "buildPlugin failed (attempt $attempt/3), retrying in 20s…"
+            sleep 20
+          done
+          exit 1
 
       - name: Test plugin
         working-directory: packages/extensions/editors/jetbrains
-        run: ./gradlew test koverVerify --no-daemon --console=plain
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew test koverVerify --no-daemon --console=plain && exit 0
+            echo "test failed (attempt $attempt/3), retrying in 20s…"
+            sleep 20
+          done
+          exit 1
 
       - name: Upload plugin artifact
         uses: actions/upload-artifact@v7.0.2
@@ -583,7 +596,8 @@ jobs:
 
   extension-browsers:
     name: Extension - Browsers
-    runs-on: ubuntu-latest
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -615,6 +629,11 @@ jobs:
 
       - name: Package extension
         run: pnpm --filter @mars/browser run package
+
+      # Requires macOS + Xcode — produces
+      # download/extension-browser-mars-safari.zip (ad-hoc signed).
+      - name: Package Safari extension
+        run: pnpm --filter @mars/browser run safari
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2

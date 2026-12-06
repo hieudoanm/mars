@@ -6,6 +6,7 @@ import Image from 'next/image';
 import type { FC } from 'react';
 import { repositoryUrl } from '../../lib/site';
 
+const BASE = process.env.NODE_ENV === 'production' ? '/mars' : '';
 const sectionShell = 'mx-auto w-full max-w-shell px-6 max-sm-nav:px-4';
 const eyebrow =
   'flex items-center gap-2.5 text-xs-plus font-bold uppercase tracking-caps-xl text-orange-2';
@@ -80,14 +81,14 @@ const Hero: FC = () => {
             })}>
         <Image
           className='max-sm-nav:h-62 max-sm-nav:w-62 pointer-events-none absolute h-90 w-90 opacity-80'
-          src='/icons/mars-orbit.svg'
+          src={`${BASE}/icons/mars-orbit.svg`}
           alt=''
           width={360}
           height={360}
           aria-hidden='true'
         />
         <div className='border-orange/25 max-sm-nav:w-90 absolute h-48 w-132 -rotate-25 rounded-full border' />
-        <div className='max-sm-nav:w-75 absolute h-35 w-112 rotate-36 rounded-full border border-slate-400/20' />
+        <div className='max-sm-nav:w-75 border-base-content/20 absolute h-35 w-112 rotate-36 rounded-full border' />
         <div className='animate-float drop-shadow-hero max-sm-nav:h-55 max-sm-nav:w-55 relative z-10 h-75 w-75'>
           <Image
             className='h-full w-full'
