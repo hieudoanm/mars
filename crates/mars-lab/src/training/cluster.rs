@@ -7,7 +7,6 @@
 #![allow(clippy::needless_range_loop)]
 use linfa::prelude::*;
 use linfa_clustering::KMeans;
-use ndarray::Array2;
 use rand::rngs::StdRng;
 use rand::{RngExt, SeedableRng};
 
@@ -22,14 +21,15 @@ fn empty_centers(dim: usize, k: usize) -> Vec<Vec<f64>> {
 }
 
 /// Convert `&[Vec<f64>]` (n rows, dim cols) into an `Array2<f64>`.
-fn to_array2(x: &[Vec<f64>]) -> Array2<f64> {
+fn to_array2(x: &[Vec<f64>]) -> ndarray16::Array2<f64> {
     let n = x.len();
     let dim = x.first().map(Vec::len).unwrap_or(0);
     let mut flat = Vec::with_capacity(n * dim);
     for row in x {
         flat.extend(row.iter().copied());
     }
-    Array2::from_shape_vec((n, dim), flat).unwrap_or_else(|_| Array2::zeros((n, dim)))
+    ndarray16::Array2::from_shape_vec((n, dim), flat)
+        .unwrap_or_else(|_| ndarray16::Array2::zeros((n, dim)))
 }
 
 /// Hand-rolled K-Means (kept as a fallback when linfa fails).
@@ -158,7 +158,7 @@ pub fn fit_kmeans(
     let k = k.clamp(1, n.max(1));
 
     let data = to_array2(x);
-    let dataset: linfa::DatasetBase<ndarray::Array2<f64>, ndarray::Array1<()>> =
+    let dataset: linfa::DatasetBase<ndarray16::Array2<f64>, ndarray16::Array1<()>> =
         DatasetBase::from(data);
 
     match KMeans::params_with_rng(
