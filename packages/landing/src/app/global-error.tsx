@@ -13,7 +13,7 @@ const GlobalError: FC<GlobalErrorProps> = ({ error, reset }) => {
     <html>
       <body className='bg-bg text-ink'>
         <div className='flex min-h-screen flex-col items-center justify-center px-6 py-20'>
-          <div className='max-w-120 text-center'>
+          <div className='flex max-w-120 flex-col justify-center text-center'>
             <div className='bg-orange/10 text-orange-2 mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full'>
               <PiWarningCircle className='h-8 w-8' />
             </div>

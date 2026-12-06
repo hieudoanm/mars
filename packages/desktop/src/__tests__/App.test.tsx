@@ -42,6 +42,7 @@ vi.mock('@tauri-apps/api/window', () => ({
 }));
 vi.mock('../lib/kernelService', () => ({
   configureKernel: vi.fn(),
+  isKernelConfigured: vi.fn(() => true),
   exportIpynbFile: vi.fn(),
   exportMarkdownFile: vi.fn(),
   importNotebookIpynb: vi.fn(),

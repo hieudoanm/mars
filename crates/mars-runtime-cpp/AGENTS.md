@@ -1,7 +1,6 @@
 # mars-runtime-cpp — C++ Execution Backend
 
-Executes C++ code interactively with shared state across cells. Depends on
-`mars-core` and `mars-runtime`.
+Executes C++ code interactively with shared state across cells. Depends on `mars-core` and `mars-runtime`.
 
 ## Architecture
 
@@ -24,8 +23,7 @@ Executes C++ code interactively with shared state across cells. Depends on
 
 ## Compiler Resolution
 
-`MARS_CPP_COMPILER` env var wins; otherwise probes `clang++`, `g++` with
-`--version`. Prefers `clang++` for better error messages and diagnostics.
+`MARS_CPP_COMPILER` env var wins; otherwise probes `clang++`, `g++` with `--version`. Prefers `clang++` for better error messages and diagnostics.
 
 ## Key modules
 
@@ -38,7 +36,7 @@ Executes C++ code interactively with shared state across cells. Depends on
 - `manifest.rs` — Generates Conan/vcpkg manifest files from notebook
   dependencies.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always subprocess isolation.
 - Timeout and cancellation must kill the whole process tree, not just the direct child.
@@ -48,7 +46,7 @@ Executes C++ code interactively with shared state across cells. Depends on
 - Header-only libraries are handled specially (no linking required).
 - No `unwrap()`/`expect()` in production paths; errors go through `RuntimeError`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime-cpp   # requires clang++ or g++ on PATH

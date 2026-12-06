@@ -29,3 +29,32 @@ fn evaluates_replayed_final_expressions_without_displaying() {
 fn renders_empty_cells_without_panicking() {
     assert!(render_program(&[]).ends_with("fn main() {\n}\n"));
 }
+
+#[test]
+fn keeps_trailing_fn_items_after_comments_as_plain_source() {
+    let cells = vec![
+        "let x = 1;\nprintln!(\"{}\", x);\n// helper comment\nfn helper() -> i32 {\n    42\n}\n"
+            .to_owned(),
+        "x + 1".to_owned(),
+    ];
+    let program = render_program(&cells);
+
+    // The replayed cell must keep its fn item verbatim instead of wrapping it
+    // in `( ... );` as if it were a final expression.
+    assert!(program.contains("fn helper() -> i32 {"));
+    assert!(!program.contains("(fn helper"));
+    assert!(program.contains("println!(\"__MARS_RESULT__={:?}\", (x + 1));"));
+}
+
+#[test]
+fn keeps_trailing_loops_and_fn_items_as_plain_source() {
+    let cells = vec![
+        "let xs = vec![1, 2];\nfor x in &xs {\n    println!(\"{}\", x);\n}\nfn helper() -> i32 {\n    42\n}\n".to_owned(),
+        "xs.len()".to_owned(),
+    ];
+    let program = render_program(&cells);
+
+    assert!(program.contains("for x in &xs {"));
+    assert!(!program.contains("(for x in"));
+    assert!(program.contains("println!(\"__MARS_RESULT__={:?}\", (xs.len()));"));
+}

@@ -50,7 +50,7 @@ const WelcomeView: FC<WelcomeViewProps> = ({
       </Button>
     </div>
     <p className='text-xs text-neutral-600'>
-      New notebooks start with the interactive getting-started tour. Drag a{' '}
+      New notebooks start with an interactive Rust language tour. Drag a{' '}
       <code className='rounded bg-neutral-800 px-1'>.mars</code> or{' '}
       <code className='rounded bg-neutral-800 px-1'>.ipynb</code> file anywhere to open it.
     </p>

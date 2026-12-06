@@ -194,13 +194,19 @@ export const lspDiagnostics = async (session: string): Promise<LspCellDiagnostic
   return invoke<LspCellDiagnostic[]>('lsp_diagnostics', { session });
 };
 
+const configuredKernelSessions = new Set<string>();
+
 export const configureKernel = async (
   session: string,
   content: string,
   baseDir?: string,
 ): Promise<void> => {
   await invoke('configure_kernel', { session, content, baseDir: baseDir ?? null });
+  configuredKernelSessions.add(session);
 };
+
+export const isKernelConfigured = (session: string): boolean =>
+  configuredKernelSessions.has(session);
 
 export const loadNotebookFile = async (
   path: string,

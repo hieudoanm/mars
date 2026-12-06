@@ -42,5 +42,13 @@ examples/*/.venv/
 # WASM Test
 wasm-test/
 .mars-lab-data/
-.tracers-cache/
-.tracers/cache/
+.tracers/
+
+# Training artifacts written to the CWD by notebook/lab runs
+catboost_info/
+
+# Chart files written to the CWD by notebook cells (SVGBackend/BitMapBackend)
+/*.svg
+/*.png
+packages/landing/mars/posts/*.svg
+packages/landing/mars/posts/*.png

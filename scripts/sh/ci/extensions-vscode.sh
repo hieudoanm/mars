@@ -3,7 +3,7 @@
 # ci/extensions-vscode.sh — Local equivalent of the `extension-vscode` CI job.
 #
 # Typechecks, lints, tests, builds, and packages the VS Code extension,
-# leaving the .vsix under extensions/vscode/vsix/.
+# leaving the .vsix under packages/extensions/editors/vscode/vsix/.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -32,4 +32,4 @@ pnpm --filter mars-vscode run build
 echo "==> pnpm --filter mars-vscode package"
 pnpm --filter mars-vscode run package
 
-echo "vscode: OK — VSIX under extensions/vscode/vsix/"
+echo "vscode: OK — VSIX under packages/extensions/editors/vscode/vsix/"

@@ -8,7 +8,7 @@ describe('getPosts', () => {
   });
 
   it('parses frontmatter into post fields', () => {
-    const post = getPost('kernels');
+    const post = getPost('notebook-kernels');
     expect(post).toBeDefined();
     expect(post!.title).toBe('Jupyter Kernels: Language Support Beyond Python');
     expect(post!.author).toBe('Project Mars Team');

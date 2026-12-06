@@ -197,4 +197,12 @@ describe('selectMime widget-view', () => {
     });
     expect(selected).toEqual({ kind: 'javascript', value: 'console.log(1)' });
   });
+
+  it('ignores widget-view payloads without a string model id', () => {
+    const selected = selectMime({
+      'application/vnd.jupyter.widget-view+json': { model_id: 7 },
+      'text/plain': 'fallback',
+    });
+    expect(selected).toEqual({ kind: 'text', value: 'fallback' });
+  });
 });

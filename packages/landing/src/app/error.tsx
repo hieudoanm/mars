@@ -12,7 +12,7 @@ type ErrorProps = Readonly<{
 const ErrorBoundary: FC<ErrorProps> = ({ error, reset }) => {
   return (
     <div className='bg-bg text-ink flex min-h-screen flex-col items-center justify-center px-6 py-20'>
-      <div className='max-w-120 text-center'>
+      <div className='flex max-w-120 flex-col justify-center text-center'>
         <div className='bg-orange/10 text-orange-2 mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full'>
           <PiWarningCircle className='h-8 w-8' />
         </div>
@@ -20,7 +20,7 @@ const ErrorBoundary: FC<ErrorProps> = ({ error, reset }) => {
           Something went wrong
         </h1>
         <p className='text-muted mx-auto mb-8 max-w-80'>{error.message}</p>
-        <div className='flex flex-col items-center gap-3 sm:flex-row'>
+        <div className='flex flex-col items-center justify-center gap-3 sm:flex-row'>
           <button
             className='border-orange bg-orange font-bold-plus text-ink-4 inline-flex items-center gap-2 rounded-lg border px-4.5 py-3.5 text-xs transition-transform duration-200 hover:-translate-y-0.5'
             onClick={() => reset()}>

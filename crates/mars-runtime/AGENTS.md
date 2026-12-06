@@ -20,14 +20,14 @@ Two execution backends implement `RuntimeBackend` (`backend.rs`):
 - `output.rs` — `ExecutionResult`, `ExpressionOutput` (Debug/Display/Discard), `BinaryOutput`, stdout marker normalization, Evcxr content-block parsing. `StreamEvent::Comm` carries `mars_core::CommMessage` widget traffic; `RuntimeBackend::handle_comm` delivers inbound comm messages (default: ignored).
 - `cancellation.rs` — `CancellationToken` wrapping `Arc<AtomicBool>`.
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — always subprocess isolation.
 - Timeout and cancellation must kill the whole process tree, not just the direct child.
 - Keep `RuntimeBackend` implementors honest: `reset()` clears all state; `execution_count` increments only on successful evaluation.
 - No `unwrap()`/`expect()` in production paths; errors go through `RuntimeError`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-runtime

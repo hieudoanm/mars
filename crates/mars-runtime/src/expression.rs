@@ -262,6 +262,89 @@ fn is_expression_candidate(expression: &str) -> bool {
         .iter()
         .any(|prefix| expression.starts_with(prefix))
         && !expression.ends_with(';')
+        && !has_top_level_item_or_statement(expression)
+}
+
+/// The text after the last top-level `;` can still be a sequence of statements
+/// and item definitions rather than a single expression — e.g. a trailing
+/// `for` loop followed by `fn` helpers. Wrapping such text in `( ... );`
+/// produces invalid Rust, so reject any candidate containing an item or
+/// statement keyword at bracket depth zero.
+fn has_top_level_item_or_statement(source: &str) -> bool {
+    const KEYWORDS: &[&str] = &[
+        "fn",
+        "impl",
+        "struct",
+        "enum",
+        "trait",
+        "type",
+        "const",
+        "static",
+        "let",
+        "mod",
+        "use",
+        "pub",
+        "extern",
+        "union",
+        "macro",
+        "macro_rules",
+        "for",
+        "return",
+        "break",
+        "continue",
+        "become",
+        "do",
+        "priv",
+        "unsized",
+        "virtual",
+        "yield",
+        "try",
+    ];
+    let mut depth = 0_i32;
+    let mut string = false;
+    let mut escaped = false;
+    let mut chars = source.char_indices().peekable();
+    while let Some((index, character)) = chars.next() {
+        if string {
+            if escaped {
+                escaped = false;
+            } else if character == '\\' {
+                escaped = true;
+            } else if character == '"' {
+                string = false;
+            }
+            continue;
+        }
+        if character == '/' && chars.peek().is_some_and(|&(_, next)| next == '/') {
+            for (_, next) in chars.by_ref() {
+                if next == '\n' {
+                    break;
+                }
+            }
+            continue;
+        }
+        match character {
+            '"' => string = true,
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' => depth -= 1,
+            _ if depth == 0 && (character == '_' || character.is_alphabetic()) => {
+                let mut end = index + character.len_utf8();
+                while let Some(&(next_index, next)) = chars.peek() {
+                    if next == '_' || next.is_alphanumeric() {
+                        end = next_index + next.len_utf8();
+                        chars.next();
+                    } else {
+                        break;
+                    }
+                }
+                if KEYWORDS.contains(&&source[index..end]) {
+                    return true;
+                }
+            }
+            _ => {}
+        }
+    }
+    false
 }
 
 fn find_last_top_level_semicolon(source: &str) -> Option<usize> {

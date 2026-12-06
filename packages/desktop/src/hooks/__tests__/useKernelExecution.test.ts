@@ -12,6 +12,8 @@ vi.mock('../../lib/kernelService', () => ({
     duration_millis: 5,
   })),
   cancelKernelExecution: vi.fn(async () => {}),
+  configureKernel: vi.fn(async () => {}),
+  isKernelConfigured: vi.fn(() => true),
   listenKernelStream: vi.fn(async () => () => {}),
   resetKernel: vi.fn(async () => {}),
   sendKernelInput: vi.fn(async () => {}),

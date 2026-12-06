@@ -7,7 +7,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-JETBRAINS_DIR="$REPO_ROOT/extensions/jetbrains"
+JETBRAINS_DIR="$REPO_ROOT/packages/extensions/editors/jetbrains"
 cd "$JETBRAINS_DIR"
 
 command -v java >/dev/null 2>&1 || {

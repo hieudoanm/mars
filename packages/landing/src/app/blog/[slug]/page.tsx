@@ -25,7 +25,7 @@ export const generateMetadata = async ({
     post.description ||
     `Read ${post.title} on the ${siteName} blog. Explore insights on Rust, notebooks, data science, and machine learning.`;
   const url = `${siteUrl}/blog/${post.slug}`;
-  const imageUrl = `${siteUrl}/og-image.png`;
+  const imageUrl = `${siteUrl}/og.png`;
 
   return {
     title,

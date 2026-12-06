@@ -19,4 +19,8 @@ describe('csvSnippet', () => {
     expect(snippet).toContain('r##"');
     expect(snippet).toContain('"##');
   });
+
+  it('rejects rows whose comma counts differ by more than one', () => {
+    expect(csvSnippet('a,b\n1,2,3,4')).toBeNull();
+  });
 });

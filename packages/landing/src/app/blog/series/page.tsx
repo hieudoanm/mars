@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName,
     images: [
       {
-        url: `${siteUrl}/og-image.png`,
+        url: `${siteUrl}/og.png`,
         width: 1200,
         height: 630,
         alt: 'Project Mars Blog Series',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: `Series | ${siteName} Blog`,
     description:
       'Explore curated series on programming languages, notebook platforms, Jupyter kernels, data science libraries, and machine learning.',
-    images: [`${siteUrl}/og-image.png`],
+    images: [`${siteUrl}/og.png`],
   },
 };
 
@@ -59,6 +59,7 @@ const series = [
     posts: [
       'notebooks',
       'notebook-mars',
+      'project-mars',
       'notebook-jupyter',
       'notebook-deepnote',
       'notebook-observable',
@@ -71,12 +72,12 @@ const series = [
     description:
       "Explore language-specific Jupyter kernels and how they compare to Project Mars's native multi-language approach.",
     posts: [
-      'kernels',
-      'kernel-evcxr-jupyter',
-      'kernel-ijulia',
-      'kernel-xeus-cling',
-      'kernel-irkernel',
-      'kernel-matlab',
+      'notebook-kernels',
+      'notebook-kernel-evcxr-jupyter',
+      'notebook-kernel-ijulia',
+      'notebook-kernel-xeus-cling',
+      'notebook-kernel-irkernel',
+      'notebook-kernel-matlab',
     ],
   },
   {
@@ -113,7 +114,7 @@ const series = [
       'machine-learning-library-lightgbm-vs-lightgbm',
       'machine-learning-library-catboost-vs-catboost-rs',
       'machine-learning-library-jax-vs-dfdx',
-      'machine-learning-library-transformers-vs-rust-bert',
+      'machine-learning-library-transformers-vs-candle',
       'machine-learning-library-opencv-vs-opencv',
     ],
   },
@@ -131,8 +132,27 @@ const series = [
       'machine-learning-project-customer-churn-prediction',
       'machine-learning-project-credit-card-fraud-detection',
       'machine-learning-project-movie-recommendation',
-      'machine-learning-project-image-classification',
+      'machine-learning-project-knn-digit-classification',
       'machine-learning-project-demand-forecasting',
+    ],
+  },
+  {
+    slug: 'data-science-projects',
+    title: 'Data Science Projects',
+    description:
+      'Hands-on data analysis projects: descriptive statistics, cleaning, EDA, time series, segmentation, A/B testing, anomaly detection, funnels, risk, and networks.',
+    posts: [
+      'data-science-projects',
+      'data-science-project-descriptive-statistics',
+      'data-science-project-data-cleaning',
+      'data-science-project-eda-correlations',
+      'data-science-project-time-series-analysis',
+      'data-science-project-rfm-analysis',
+      'data-science-project-ab-test-analysis',
+      'data-science-project-anomaly-detection',
+      'data-science-project-web-analytics-funnel',
+      'data-science-project-stock-returns-analysis',
+      'data-science-project-network-analysis',
     ],
   },
 ];
