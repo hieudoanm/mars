@@ -299,8 +299,7 @@ impl RuntimeBackend for SqlSession {
                 if column_count > 0 {
                     let columns = statement
                         .column_names()
-                        .iter()
-                        .map(|name| (*name).to_owned())
+                        .map(str::to_owned)
                         .collect::<Vec<_>>();
                     let mut rows = Vec::new();
                     let mut query = statement.query([]).map_err(backend_error)?;
