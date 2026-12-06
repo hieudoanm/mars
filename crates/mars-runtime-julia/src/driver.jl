@@ -42,7 +42,28 @@ const REAL_STDOUT = Base.stdout
 const REQUESTS = Channel{Any}(Inf)
 const PENDING_INPUT = Channel{Union{String, Nothing}}(Inf)
 const CURRENT_ID = Ref{Any}(nothing)
+const CURRENT_REQ = Ref{Any}(nothing)
 const M = Module(:MarsKernel)
+
+# Cell stdout/stderr are captured by redirecting Base.stdout/stderr into OS
+# pipes (the only stream types `redirect_stdout`/`redirect_stderr` accept on
+# Julia 1.13+) and pumping the bytes into per-cell ProtocolIO buffers. The
+# pipes and pump tasks live for the driver lifetime; CURRENT_*_IO route bytes
+# to the ProtocolIO of the cell currently executing.
+const OUT_PIPE = Pipe()
+const ERR_PIPE = Pipe()
+const CURRENT_OUT_IO = Ref{Any}(nothing)
+const CURRENT_ERR_IO = Ref{Any}(nothing)
+# Drain sentinels: after each cell, handle_execute appends a 9-byte record
+# (NUL "MARS" + little-endian sequence) to both pipes. The pumps swallow the
+# record and bump DRAIN_ACK only after every byte the cell wrote has been
+# delivered into the cell's ProtocolIO buffers, so the result message cannot
+# overtake trailing stream output regardless of pump scheduling.
+const DRAIN_MAGIC = UInt8[0x00, 0x4d, 0x41, 0x52, 0x53]
+const DRAIN_REC_LEN = 9
+const DRAIN_SEQ = Ref(0)
+const DRAIN_ACK = (Ref(0), Ref(0))
+const SEND_LOCK = ReentrantLock()
 
 const DISPLAY_MIMES = (
     ("text/html", MIME"text/html"()),
@@ -54,22 +75,22 @@ const DISPLAY_MIMES = (
 )
 
 const SILENT_HEADS = Set{Symbol}([
-    :(=),
-    :(function),
-    :(macro),
-    :(module),
-    :(baremodule),
-    :(import),
-    :(using),
-    :(export),
-    :(global),
-    :(local),
-    :(const),
-    :(struct),
-    :(mutable),
-    :(abstract),
-    :(primitive),
-    :(type),
+    Symbol("="),
+    Symbol("function"),
+    Symbol("macro"),
+    Symbol("module"),
+    Symbol("baremodule"),
+    Symbol("import"),
+    Symbol("using"),
+    Symbol("export"),
+    Symbol("global"),
+    Symbol("local"),
+    Symbol("const"),
+    Symbol("struct"),
+    Symbol("mutable"),
+    Symbol("abstract"),
+    Symbol("primitive"),
+    Symbol("type"),
 ])
 
 # ---------------------------------------------------------------------------
@@ -398,9 +419,14 @@ end
 
 function send_msg(msg)
     msg isa Dict || (msg = Dict(msg))
-    haskey(msg, "id") || (msg["id"] = CURRENT_ID[])
-    print(REAL_STDOUT, json_dumps(msg), '\n')
-    flush(REAL_STDOUT)
+    if !haskey(msg, "id") && CURRENT_ID[] !== nothing
+        msg = Dict{String, Any}(msg)
+        msg["id"] = CURRENT_ID[]
+    end
+    lock(SEND_LOCK) do
+        print(REAL_STDOUT, json_dumps(msg), '\n')
+        flush(REAL_STDOUT)
+    end
     return nothing
 end
 
@@ -469,9 +495,18 @@ Base.eof(io::ProtocolIO) = false
 Base.isreadable(io::ProtocolIO) = false
 Base.iswritable(io::ProtocolIO) = true
 
-function Base.unsafe_flush(io::ProtocolIO)
+function Base.flush(io::ProtocolIO)
     emit_ready(io; force = true)
     return nothing
+end
+
+# Julia <= 1.12 flushed custom IOs through the internal `unsafe_flush` hook;
+# 1.13 removed it in favour of the public `flush(io::IO)` above.
+if isdefined(Base, :unsafe_flush)
+    @eval function Base.unsafe_flush(io::ProtocolIO)
+        emit_ready(io; force = true)
+        return nothing
+    end
 end
 
 function emit_ready(io::ProtocolIO; force::Bool = false)
@@ -663,6 +698,8 @@ function handle_execute(req)
     cell_bt = Ref{Any}(nothing)
     cell_value = Ref{Any}(nothing)
     cell_has_value = Ref{Bool}(false)
+    CURRENT_OUT_IO[] = out_io
+    CURRENT_ERR_IO[] = err_io
     try
         if isdefined(Base, :redirect_stderr)
             redirect_stdout(() -> redirect_stderr(() -> try
@@ -672,7 +709,7 @@ function handle_execute(req)
             catch err
                 cell_error[] = err
                 cell_bt[] = catch_backtrace()
-            end end), out_io)
+            end, ERR_PIPE), OUT_PIPE)
         else
             redirect_stdout(() -> try
                 v, hv = eval_cell(source)
@@ -681,14 +718,41 @@ function handle_execute(req)
             catch err
                 cell_error[] = err
                 cell_bt[] = catch_backtrace()
-            end, out_io)
+            end, OUT_PIPE)
         end
     catch err
         cell_error[] = err
         cell_bt[] = catch_backtrace()
     end
+    # Queue a drain sentinel on each pipe and wait until the pumps confirm
+    # every byte the cell wrote has been delivered; a fixed sleep races slow
+    # pumps and drops trailing output.
+    DRAIN_SEQ[] += 1
+    seq = DRAIN_SEQ[]
+    rec = drain_record(seq)
+    ok_out = try
+        write(OUT_PIPE, rec)
+        flush(OUT_PIPE)
+        true
+    catch
+        false
+    end
+    ok_err = try
+        write(ERR_PIPE, rec)
+        flush(ERR_PIPE)
+        true
+    catch
+        false
+    end
+    deadline = time() + 2.0
+    while ((ok_out && DRAIN_ACK[1][] < seq) ||
+           (ok_err && DRAIN_ACK[2][] < seq)) && time() < deadline
+        sleep(0.001)
+    end
     emit_ready(out_io; force = true)
     emit_ready(err_io; force = true)
+    CURRENT_OUT_IO[] = nothing
+    CURRENT_ERR_IO[] = nothing
     if cell_error[] === nothing && cell_has_value[] && cell_value[] !== nothing
         record_ans(cell_value[])
         send_msg(Dict("type" => "display", "data" => display_parts(cell_value[])))
@@ -728,7 +792,7 @@ end
 
 function handle_inspect(req)
     skip = Set([:ans, :ans_prev, :display, :readline])
-    names = sort!(collect(names(M, all = true)); by = string)
+    names = sort!(collect(Base.names(M, all = true)); by = string)
     variables = Any[]
     for s in names
         s isa Symbol || continue
@@ -757,11 +821,25 @@ function handle_inspect(req)
     return nothing
 end
 
+function find_parse_error(ex)
+    ex isa Expr || return nothing
+    if (ex.head === :incomplete || ex.head === :error) && !isempty(ex.args)
+        return ex.args[1]
+    end
+    for a in ex.args
+        a isa Expr || continue
+        r = find_parse_error(a)
+        r === nothing || return r
+    end
+    return nothing
+end
+
 function handle_check(req)
     source = get(req, "source", "")
     err = nothing
     try
-        Meta.parseall(source)
+        parsed = Meta.parseall(source)
+        err = find_parse_error(parsed)
     catch e
         err = e
     end
@@ -787,7 +865,12 @@ end
 # ---------------------------------------------------------------------------
 
 function stdin_reader()
-    for line in eachline(Base.stdin)
+    # NOTE: `eachline(Base.stdin)` on a spawned thread prevents later
+    # `Core.eval` calls from committing module globals on Julia 1.13; a
+    # `readline` loop does not exhibit that behaviour.
+    while !eof(Base.stdin)
+        line = readline(Base.stdin)
+        line === nothing && break
         req = try
             json_parse_line(line)
         catch
@@ -809,6 +892,15 @@ function stdin_reader()
     return nothing
 end
 
+# Pre-declare ans/ans_prev: Julia 1.11+ rejects setglobal! on undeclared
+# module globals (1.9/1.10 silently allowed it).
+for decl in ("global ans = nothing", "global ans_prev = nothing")
+    try
+        Core.eval(M, Meta.parse(decl))
+    catch
+    end
+end
+
 # Install Mars-aware display/readline inside the cell module. The bindings
 # shadow the Base exports imported via the implicit `using Base`.
 for (name, fn) in ((:display, mars_display), (:readline, mars_readline))
@@ -819,11 +911,81 @@ for (name, fn) in ((:display, mars_display), (:readline, mars_readline))
     end
 end
 
-Base.Threads.@spawn(stdin_reader())
+function drain_record(seq::Integer)
+    return UInt8[DRAIN_MAGIC...,
+                seq & 0xff, (seq >> 8) & 0xff,
+                (seq >> 16) & 0xff, (seq >> 24) & 0xff]
+end
 
-while true
-    req = take!(REQUESTS)
-    req === nothing && break
+# Last start position in `work` where a complete DRAIN_REC_LEN-byte record
+# can begin, i.e. length(work) - DRAIN_REC_LEN + 1.
+function find_drain_magic(work::Vector{UInt8}, lo::Int, hi::Int)
+    L = length(work)
+    hi = min(hi, L)
+    i = lo
+    while i <= hi
+        if work[i] == 0x00
+            j = 1
+            while j <= 4 && i + j <= L && work[i + j] == DRAIN_MAGIC[j + 1]
+                j += 1
+            end
+            j > 4 && return i
+        end
+        i += 1
+    end
+    return nothing
+end
+
+function pump_pipe(pipe::Pipe, which::Symbol)
+    ack = which === :stdout ? DRAIN_ACK[1] : DRAIN_ACK[2]
+    pending = UInt8[]
+    while true
+        data = try
+            readavailable(pipe)
+        catch
+            # Pipe endpoints initialise lazily on first redirect use.
+            sleep(0.05)
+            continue
+        end
+        isempty(data) && continue
+        work = isempty(pending) ? data : vcat(pending, data)
+        pending = UInt8[]
+        io = which === :stdout ? CURRENT_OUT_IO[] : CURRENT_ERR_IO[]
+        i = 1
+        L = length(work)
+        limit = L - DRAIN_REC_LEN + 1
+        while limit >= i
+            pos = find_drain_magic(work, i, limit)
+            pos === nothing && break
+            seq = (UInt32(work[pos + 5]) |
+                   (UInt32(work[pos + 6]) << 8) |
+                   (UInt32(work[pos + 7]) << 16) |
+                   (UInt32(work[pos + 8]) << 24))
+            # Acknowledge only after the bytes preceding the sentinel have
+            # been written into the cell's ProtocolIO, so handle_execute
+            # cannot flush and emit its result ahead of trailing output.
+            if io !== nothing && pos > i
+                unsafe_write(io, pointer(work, i), UInt(pos - i))
+            end
+            ack[] = max(ack[], Int(seq))
+            i = pos + DRAIN_REC_LEN
+        end
+        # Forward everything except a tail long enough to hold a partial
+        # sentinel record; the tail is re-scanned together with the next
+        # batch so records split across reads are still recognised.
+        pend_start = max(i, L - DRAIN_REC_LEN + 2)
+        if io !== nothing && pend_start > i
+            unsafe_write(io, pointer(work, i), UInt(pend_start - i))
+        end
+        pending = pend_start <= L ? work[pend_start:L] : UInt8[]
+    end
+end
+
+Base.Threads.@spawn(stdin_reader())
+Base.Threads.@spawn(pump_pipe(OUT_PIPE, :stdout))
+Base.Threads.@spawn(pump_pipe(ERR_PIPE, :stderr))
+
+function dispatch_request(req)
     t = get(req, "type", "")
     if t == "execute"
         handle_execute(req)
@@ -832,6 +994,19 @@ while true
     elseif t == "check"
         handle_check(req)
     end
+    return nothing
+end
+
+while true
+    req = take!(REQUESTS)
+    req === nothing && break
+    CURRENT_REQ[] = req
+    # Dispatch through Core.eval at global scope: on Julia 1.13, `Core.eval`
+    # called from inside a function inherits the caller's soft scope, so cell
+    # assignments would become invisible to `names`/`isdefined` (they only
+    # materialise as module globals when the eval chain bottoms out at global
+    # scope). Routing through this trampoline keeps cell bindings real globals.
+    Core.eval(Main, :(dispatch_request(CURRENT_REQ[])))
 end
 
 exit(0)

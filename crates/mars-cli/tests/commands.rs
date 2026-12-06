@@ -28,6 +28,13 @@ fn markdown_only_notebook() -> Notebook {
 }
 
 #[test]
+fn prints_version() {
+    assert!(run_cli(args(&["--version"])).is_ok());
+    assert!(run_cli(args(&["-V"])).is_ok());
+    assert!(run_cli(args(&["version"])).is_ok());
+}
+
+#[test]
 fn rejects_missing_and_unknown_commands() {
     assert!(run_cli(vec![]).is_err());
     assert!(run_cli(args(&["bogus"])).is_err());
@@ -722,21 +729,34 @@ fn new_with_template_and_example() {
             "--template",
             "rust",
             "--example",
-            "rust/01-getting-started/getting-started",
+            "rust/02-machine-learning/machine-learning",
         ]))
         .is_err()
     );
 
-    // Examples resolve from the repo checkout (tests run inside the repo).
+    // Examples resolve from MARS_EXAMPLES_DIR or on-disk `examples/mars`
+    // directories — the repo no longer ships built-in examples, so the test
+    // provides its own fixture tree.
+    let examples_dir = dir.join("examples-fixture");
+    let fixture = examples_dir.join("demo").join("fixture.mars");
+    std::fs::create_dir_all(fixture.parent().expect("fixture parent")).expect("fixture dir");
+    write_notebook(&fixture, &markdown_only_notebook());
+    let previous = std::env::var_os("MARS_EXAMPLES_DIR");
+    unsafe { std::env::set_var("MARS_EXAMPLES_DIR", &examples_dir) };
+
     let example_path = dir.join("example.mars");
-    run_cli(args(&[
+    let result = run_cli(args(&[
         "notebook",
         "new",
         &example_path.to_string_lossy(),
         "--example",
-        "rust/01-getting-started/getting-started",
-    ]))
-    .expect("new --example");
+        "demo/fixture",
+    ]));
+    match previous {
+        Some(v) => unsafe { std::env::set_var("MARS_EXAMPLES_DIR", v) },
+        None => unsafe { std::env::remove_var("MARS_EXAMPLES_DIR") },
+    }
+    result.expect("new --example");
     let example = load(&example_path).expect("load example");
     assert!(!example.cells.is_empty());
 
@@ -1047,6 +1067,78 @@ fn diff_against_another_mars_file() {
             "diff",
             &current_path.to_string_lossy(),
             &missing.to_string_lossy(),
+        ]))
+        .is_err()
+    );
+}
+
+#[test]
+fn diff_reports_modified_cells() {
+    let dir = temp_dir("diff-modified");
+    // Two notebooks sharing a cell id but with different sources hit the
+    // Modified branch (baseline lookup + line diff).
+    let mut before = Notebook::new();
+    let mut cell = Cell::new(CellType::Code, "let x = 1;");
+    cell.id = mars_core::CellId::from_string("shared-cell").expect("cell id");
+    before.add_cell(cell).expect("cell");
+    let a_path = dir.join("a.mars");
+    write_notebook(&a_path, &before);
+
+    let mut after = Notebook::new();
+    let mut cell = Cell::new(CellType::Code, "let x = 2;");
+    cell.id = mars_core::CellId::from_string("shared-cell").expect("cell id");
+    after.add_cell(cell).expect("cell");
+    let b_path = dir.join("b.mars");
+    write_notebook(&b_path, &after);
+
+    run_cli(args(&[
+        "notebook",
+        "diff",
+        &a_path.to_string_lossy(),
+        &b_path.to_string_lossy(),
+    ]))
+    .expect("diff modified");
+}
+
+#[test]
+fn run_rejects_unknown_notebook_language() {
+    let dir = temp_dir("run-bad-language");
+    let path = dir.join("badlang.mars");
+    let mut notebook = Notebook::new();
+    notebook.metadata.language = "cobol".to_owned();
+    notebook
+        .add_cell(Cell::new(CellType::Code, "print(1);"))
+        .expect("cell");
+    write_notebook(&path, &notebook);
+    assert!(run_cli(args(&["notebook", "run", &path.to_string_lossy()])).is_err());
+}
+
+#[test]
+fn doctor_reads_cell_level_language_metadata() {
+    let dir = temp_dir("doctor-cell-lang");
+    let path = dir.join("celllang.mars");
+    let mut notebook = Notebook::new();
+    notebook.metadata.language = "markdown".to_owned();
+    let mut cell = Cell::new(CellType::Code, "fn main() {}");
+    cell.metadata.insert("language".to_owned(), json!("rust"));
+    notebook.add_cell(cell).expect("cell");
+    write_notebook(&path, &notebook);
+    // Probes rust toolchain; result depends on environment, just must not crash.
+    let _ = run_cli(args(&["notebook", "doctor", &path.to_string_lossy()]));
+}
+
+#[test]
+fn new_example_ambiguous_name_is_an_error() {
+    let dir = temp_dir("example-ambiguous");
+    let path = dir.join("ambiguous.mars");
+    // `machine-learning` exists under rust/ and cpp/.
+    assert!(
+        run_cli(args(&[
+            "notebook",
+            "new",
+            &path.to_string_lossy(),
+            "--example",
+            "machine-learning",
         ]))
         .is_err()
     );

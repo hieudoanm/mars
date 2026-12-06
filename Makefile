@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 
-.PHONY: all fmt check clippy test test-runtime test-jupyter coverage coverage-tauri build desktop-build e2e benchmark clean install-cli run-examples
+.PHONY: all fmt check clippy test test-runtime test-jupyter coverage coverage-tauri build desktop-build e2e benchmark clean install-cli
 
 COVERAGE_PACKAGES := mars-core mars-document mars-runtime mars-runtime-evcxr \
 	mars-runtime-julia mars-runtime-python mars-runtime-r mars-runtime-cpp \
@@ -36,12 +36,10 @@ coverage:
 		--fail-under-lines $(COVERAGE_MIN_LINES) \
 		--fail-under-functions $(COVERAGE_MIN_FUNCTIONS)
 
-# The Tauri host keeps a lower function threshold: AppHandle-bound command
-# wrappers and OS-spawn helpers cannot be driven from integration tests.
 coverage-tauri:
 	cargo llvm-cov -p mars-tauri --tests \
 		--fail-under-lines 80 \
-		--fail-under-functions 60
+		--fail-under-functions 80
 
 build:
 	cargo build --workspace
@@ -61,5 +59,3 @@ clean:
 install-cli:
 	cargo install --path crates/mars-cli --force
 
-run-examples:
-	cd examples/mars && ./run.sh

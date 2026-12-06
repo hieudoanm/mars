@@ -1,12 +1,6 @@
 # Project Mars documentation
 
-This directory contains the project documentation for **Project Mars**, a Rust-powered
-interactive computing platform: **Mars Notebook** provides multi-language support
-(Rust, Python, R, Julia, C++, SQL), Model Context Protocol integration, and rich
-output, while **Mars Lab** is the machine learning studio.
-Documents are grouped into numbered chapter folders (`01-foundations` through
-`06-appendix`) that follow the recommended reading order; within each folder the
-file order is alphabetical.
+This directory contains the project documentation for **Project Mars**, a Rust-powered interactive computing platform: **Mars Notebook** provides multi-language support (Rust, Python, R, Julia, C++, SQL), Model Context Protocol integration, and rich output, while **Mars Lab** is the machine learning studio. Documents are grouped into numbered chapter folders (`01-foundations` through `06-appendix`) that follow the recommended reading order; within each folder the file order is alphabetical.
 
 ## Chapters
 

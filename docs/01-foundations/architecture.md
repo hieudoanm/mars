@@ -1,8 +1,6 @@
 # Architecture
 
-Project Mars is organized as a modular Rust workspace with independent React
-applications. The desktop product is a Tauri 2 shell around a React/Vite
-frontend; the CLI and the desktop backend share the same Rust domain crates.
+Project Mars is organized as a modular Rust workspace with independent React applications. The desktop product is a Tauri 2 shell around a React/Vite frontend; the CLI and the desktop backend share the same Rust domain crates.
 
 ## Repository layers
 
@@ -28,8 +26,7 @@ frontend; the CLI and the desktop backend share the same Rust domain crates.
 ### Node applications
 
 - `@mars/desktop` provides the canonical interactive notebook UI. Tauri
-  commands call the Rust kernel and document services; React does not execute
-  user code or persist notebooks directly.
+  commands call the Rust kernel and document services; React does not execute user code or persist notebooks directly.
 - `@mars/vscode` is an optional editor adapter for `.mars` syntax, cell
   navigation, preview/export, and CLI-backed execution.
 - `@mars/landing` is the Next.js static marketing site with Markdown docs at
@@ -59,28 +56,14 @@ mars-runtime ---> isolated rustc/Cargo child process ---> captured outputs
    +--> desktop OutputView for interactive rich rendering
 ```
 
-The CLI bypasses the desktop transport but uses the same document, runtime,
-Jupyter, and renderer crates. The desktop uses Tauri as an adapter rather than
-placing business logic in the Tauri command handlers.
-- `packages/desktop` provides the Tauri/React editor. Its UI orchestration is
-  separated from domain operations: `useNotebookEditor.ts` owns notebook state,
-  selection, history, and mutations; `useNotebookPersistence.ts` owns file
-  state, autosave, and close/open flows; `useKernelExecution.ts` owns runtime
-  execution; and `useNotebookExecutionCommands.ts` owns derived run ranges.
-  `useEditorPreferences.ts` owns persisted editor settings,
-  `notebookOperations.ts` contains pure cell mutations, `kernelService.ts`
-  owns Tauri kernel/file calls, `useKeyboardShortcuts.ts` owns command-mode
-  shortcuts, `diagnostics.ts` translates compiler locations for CodeMirror,
-  and `OutputView.tsx` owns rich output rendering.
-- The optional `extensions/vscode` extension is a thin editor adapter. It provides
-  syntax recognition, cell navigation, and CLI-backed preview/export while
-  keeping execution and persistence in Project Mars itself.
+The CLI bypasses the desktop transport but uses the same document, runtime, Jupyter, and renderer crates. The desktop uses Tauri as an adapter rather than placing business logic in the Tauri command handlers.
 
-`App.tsx` now composes these hooks and renders the desktop surface; it does not
-own notebook history, persistence, execution orchestration, editor preference
-storage, or derived execution-range logic. The desktop app calls Tauri
-commands backed by `mars-kernel`; it does not reimplement persistence or
-execution. The CLI uses the same document and runtime crates.
+- `packages/desktop` provides the Tauri/React editor. Its UI orchestration is
+  separated from domain operations: `useNotebookEditor.ts` owns notebook state, selection, history, and mutations; `useNotebookPersistence.ts` owns file state, autosave, and close/open flows; `useKernelExecution.ts` owns runtime execution; and `useNotebookExecutionCommands.ts` owns derived run ranges. `useEditorPreferences.ts` owns persisted editor settings, `notebookOperations.ts` contains pure cell mutations, `kernelService.ts` owns Tauri kernel/file calls, `useKeyboardShortcuts.ts` owns command-mode shortcuts, `diagnostics.ts` translates compiler locations for CodeMirror, and `OutputView.tsx` owns rich output rendering.
+- The optional `packages/extensions/editors/vscode` extension is a thin editor adapter. It provides
+  syntax recognition, cell navigation, and CLI-backed preview/export while keeping execution and persistence in Project Mars itself.
+
+`App.tsx` now composes these hooks and renders the desktop surface; it does not own notebook history, persistence, execution orchestration, editor preference storage, or derived execution-range logic. The desktop app calls Tauri commands backed by `mars-kernel`; it does not reimplement persistence or execution. The CLI uses the same document and runtime crates.
 
 ## Boundary rules
 

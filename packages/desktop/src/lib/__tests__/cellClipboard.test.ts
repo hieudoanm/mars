@@ -33,6 +33,16 @@ describe('cellClipboard', () => {
     clearCellClipboard();
     expect(pasteCellFromClipboard()).toBeNull();
   });
+
+  it('omits language when metadata is missing or not a string', () => {
+    clearCellClipboard();
+    copyCellToClipboard(cell({ metadata: {} }));
+    expect(pasteCellFromClipboard()?.language).toBeUndefined();
+
+    copyCellToClipboard(cell({ metadata: { language: 42 } }));
+    expect(pasteCellFromClipboard()?.language).toBeUndefined();
+    clearCellClipboard();
+  });
 });
 
 describe('pasteCellAt', () => {

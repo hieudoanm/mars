@@ -13,4 +13,14 @@ describe('parseCellDirectives', () => {
     const directives = parseCellDirectives('// timeout: 30s\nloop {}');
     expect(directives.timeoutMillis).toBe(30000);
   });
+
+  it('parses unitless timeouts and rejects invalid values', () => {
+    expect(parseCellDirectives('// timeout: 5\nx').timeoutMillis).toBe(5000);
+    expect(parseCellDirectives('// timeout: 0s\nx').timeoutMillis).toBeNull();
+    expect(parseCellDirectives('// timeout: soon\nx').timeoutMillis).toBeNull();
+  });
+
+  it('ignores dep directives with empty specs', () => {
+    expect(parseCellDirectives('// dep:\n// deps:   \nx').dependencies).toEqual([]);
+  });
 });

@@ -131,7 +131,7 @@ const faqSchema = {
 
 const Page: FC & NextPage = () => {
   return (
-    <div className='relative overflow-hidden'>
+    <div className='relative'>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -154,7 +154,7 @@ const Page: FC & NextPage = () => {
       />
       <div className='animate-drift bg-hero-glow-1 pointer-events-none absolute top-20 right-1/12 h-130 w-130 rounded-full blur-xs' />
       <div className='animate-drift-reverse bg-hero-glow-2 pointer-events-none absolute top-150 -left-62 h-138 w-138 rounded-full blur-xs' />
-      <Navbar />
+      <Navbar showSections />
       <main>
         <Hero />
         <Bands />

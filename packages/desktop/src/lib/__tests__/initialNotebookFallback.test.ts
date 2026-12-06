@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../../../../examples/mars/rust/01-getting-started/getting-started.mars?raw', () => ({
+vi.mock('../../../../../packages/landing/mars/posts/languages/language-rust.mars?raw', () => ({
   default: 'not valid json',
 }));
 

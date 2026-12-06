@@ -1,7 +1,6 @@
 # mars-lsp — LSP Client for Project Mars
 
-Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on
-`mars-runtime`.
+Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on `mars-runtime`.
 
 ## Architecture
 
@@ -22,7 +21,7 @@ Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on
 - `transport.rs` — JSON-RPC transport layer
 - `types.rs` — Shared type definitions for LSP messages
 
-## Rules
+## Conventions
 
 - Never execute user code in the host process — rust-analyzer runs in a
   subprocess.
@@ -33,14 +32,15 @@ Minimal rust-analyzer LSP client for Project Mars notebook sessions. Depends on
   coordinates.
 - No `unwrap()`/`expect()` in production paths; errors go through `LspError`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-lsp
 cargo clippy -p mars-lsp --all-targets -- -D warnings
 ```
 
+Line and function coverage must stay at or above 80% — verify with `cargo llvm-cov -p mars-lsp --tests` (workspace gate: `make coverage`).
+
 ## Integration
 
-The LSP client is used by the Project Mars desktop application to provide Rust code
-editing features. It is not exposed as a standalone CLI tool.
+The LSP client is used by the Project Mars desktop application to provide Rust code editing features. It is not exposed as a standalone CLI tool.

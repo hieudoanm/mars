@@ -11,15 +11,17 @@ Owns the `.mars` notebook representation. Depends only on `mars-core`.
 - `persistence` — `to_json_pretty` / `from_json` / `load` / `save_atomic`. Serialization always validates first; loading migrates old `format_version` values and validates after. `save_atomic` writes a sibling `.tmp` file then renames — never write notebooks non-atomically.
 - `NotebookHistory` — bounded undo/redo stack of whole `Notebook` snapshots (capacity-based, clears redo on record).
 
-## Rules
+## Conventions
 
 - The document model must stay language-agnostic — do not couple cell sources or metadata to Rust specifically.
 - New serialization fields must be `#[serde(default)]`/`skip_serializing_if` so old files keep loading.
 - Format changes require bumping `CURRENT_FORMAT_VERSION` and adding a migration in `migrate_value`.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-document
 cargo clippy -p mars-document --all-targets -- -D warnings
 ```
+
+Line and function coverage must stay at or above 80% — verify with `cargo llvm-cov -p mars-document --tests` (workspace gate: `make coverage`).

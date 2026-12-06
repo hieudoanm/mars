@@ -1,9 +1,6 @@
 # Project Mars desktop
 
-The Project Mars desktop application is the primary notebook experience for Project Mars. It
-combines a React/CodeMirror interface with a Tauri 2 host, keeping notebook
-persistence and isolated Rust execution in the Rust workspace rather than in
-the browser process.
+The Project Mars desktop application is the primary notebook experience for Project Mars. It combines a React/CodeMirror interface with a Tauri 2 host, keeping notebook persistence and isolated Rust execution in the Rust workspace rather than in the browser process.
 
 ## What it provides
 
@@ -17,14 +14,9 @@ the browser process.
 - Render Markdown, KaTeX math, sanitized HTML, tables, images, MIME bundles,
   and Vega/Vega-Lite chart specifications.
 - Provide CodeMirror Rust/Markdown editing, diagnostics, completion,
-  bracket-matching, folding, keyboard shortcuts, undo/redo, autosave, and an
-  unsaved-change confirmation flow.
+  bracket-matching, folding, keyboard shortcuts, undo/redo, autosave, and an unsaved-change confirmation flow.
 
-The default `replay` runtime recompiles accumulated successful code in a
-separate process. This preserves bindings between cells without running
-notebook code inside the desktop application process. Earlier side effects are
-replayed; see the root [runtime documentation](../../docs/02-platform/runtime.md) for
-the trade-offs and experimental Evcxr option.
+The default `replay` runtime recompiles accumulated successful code in a separate process. This preserves bindings between cells without running notebook code inside the desktop application process. Earlier side effects are replayed; see the root [runtime documentation](../../docs/02-platform/runtime.md) for the trade-offs and experimental Evcxr option.
 
 ## Requirements
 
@@ -54,9 +46,7 @@ For browser-only UI work, run Vite instead:
 pnpm --filter @mars/desktop dev
 ```
 
-The browser mode cannot perform native Tauri file or kernel operations unless
-those APIs are mocked. Native development is the correct path for testing
-open/save and execution end to end.
+The browser mode cannot perform native Tauri file or kernel operations unless those APIs are mocked. Native development is the correct path for testing open/save and execution end to end.
 
 ## Validation
 
@@ -100,10 +90,7 @@ packages/desktop/
 └── playwright.config.ts
 ```
 
-The frontend accesses native operations only through `src/lib/kernelService.ts`.
-The command implementations in `src-tauri/src/lib.rs` use `mars-document` for
-validated atomic persistence, `mars-kernel` for execution, and `mars-renderer`
-for Markdown export. Keep that boundary intact when adding features.
+The frontend accesses native operations only through `src/lib/kernelService.ts`. The command implementations in `src-tauri/src/lib.rs` use `mars-document` for validated atomic persistence, `mars-kernel` for execution, and `mars-renderer` for Markdown export. Keep that boundary intact when adding features.
 
 ## Keyboard shortcuts
 

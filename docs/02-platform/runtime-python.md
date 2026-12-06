@@ -27,10 +27,7 @@ Example `.mars` metadata:
 }
 ```
 
-`packages` are installed into the resolved interpreter at driver startup via
-`pip install` (failures are reported on the stream channel but never abort
-the session). `mars kernel serve` clients pass the same shape via
-`Execute.options.python`.
+`packages` are installed into the resolved interpreter at driver startup via `pip install` (failures are reported on the stream channel but never abort the session). `mars kernel serve` clients pass the same shape via `Execute.options.python`.
 
 Verify installation:
 
@@ -197,12 +194,6 @@ See `crates/mars-runtime-python/AGENTS.md` for architecture rules and implementa
 
 ## Widget comms
 
-When the `comm` package is importable (it ships with ipywidgets), the driver
-replaces `comm.create_comm` with a bridge that publishes Jupyter-style comm
-messages (`comm_open`/`comm_msg`/`comm_close`) to the front end. Widget state
-updates flow back through `KernelRequest::Comm`. This makes `ipywidgets`
-controls (sliders, buttons, dropdowns, progress bars, …) interactive in the
-desktop app; unsupported widget models render a state placeholder.
+When the `comm` package is importable (it ships with ipywidgets), the driver replaces `comm.create_comm` with a bridge that publishes Jupyter-style comm messages (`comm_open`/`comm_msg`/`comm_close`) to the front end. Widget state updates flow back through `KernelRequest::Comm`. This makes `ipywidgets` controls (sliders, buttons, dropdowns, progress bars, …) interactive in the desktop app; unsupported widget models render a state placeholder.
 
-Comm delivery is rejected while a cell is executing — front-end widget
-events queue until the cell finishes.
+Comm delivery is rejected while a cell is executing — front-end widget events queue until the cell finishes.

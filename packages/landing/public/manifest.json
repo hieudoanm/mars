@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Project Mars — Rust-powered interactive notebooks",
   "short_name": "Project Mars",
   "description": "A Rust-powered interactive notebook for exploring ideas, executing code, and discovering possibilities.",
   "lang": "en-US",
   "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "any",
@@ -16,25 +16,25 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icons/mars-logo-file.svg",
+      "src": "icons/mars-logo-file.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons/mars-logo-file.png",
+      "src": "icons/mars-logo-file.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/mars-logo.png",
+      "src": "icons/mars-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/mars-orbit.svg",
+      "src": "icons/mars-orbit.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -45,10 +45,10 @@
       "name": "Documentation",
       "short_name": "Docs",
       "description": "Read Project Mars documentation and guides.",
-      "url": "/docs/",
+      "url": "docs/",
       "icons": [
         {
-          "src": "/icons/mars-logo-file.png",
+          "src": "icons/mars-logo-file.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -58,10 +58,10 @@
       "name": "Downloads",
       "short_name": "Download",
       "description": "Download Project Mars for macOS, Windows, and Linux.",
-      "url": "/downloads/",
+      "url": "downloads/",
       "icons": [
         {
-          "src": "/icons/mars-logo-file.png",
+          "src": "icons/mars-logo-file.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -71,10 +71,10 @@
       "name": "Blog",
       "short_name": "Blog",
       "description": "Read essays on Rust, notebooks, and Project Mars.",
-      "url": "/blog/",
+      "url": "blog/",
       "icons": [
         {
-          "src": "/icons/mars-logo-file.png",
+          "src": "icons/mars-logo-file.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -83,7 +83,7 @@
   ],
   "screenshots": [
     {
-      "src": "/icons/mars-og.png",
+      "src": "icons/mars-og.png",
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",

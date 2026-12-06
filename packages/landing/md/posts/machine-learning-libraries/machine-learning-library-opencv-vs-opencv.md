@@ -9,105 +9,196 @@ tags: ['machine-learning', 'opencv', 'rust', 'python', 'computer-vision', 'mars'
 
 # OpenCV vs opencv: Computer Vision Compared
 
-OpenCV is a foundational computer vision library. The Rust **`opencv`** crate exposes OpenCV functionality for image processing, feature detection, and video workflows, making it a natural companion for ML systems that operate on visual data.
+# OpenCV vs opencv: Computer Vision in Python vs Rust
 
-## What OpenCV does
+**OpenCV** (`cv2` in Python) is the industry's computer-vision library. The Rust **`opencv`** crate generates bindings over the same C++ OpenCV library, so both sides call literally the same algorithms.
 
-OpenCV provides a comprehensive computer vision toolkit:
+This notebook builds a synthetic test image in Python, then runs identical ops — color conversion, edge detection, blur, contours — through both APIs.
 
-- **Image processing** (filtering, transformations, geometric operations)
-- **Feature detection** (SIFT, ORB, Harris corners)
-- **Object detection** (Haar cascades, deep learning models)
-- **Video I/O** and processing
-- **Camera calibration** and 3D vision
-- **Machine learning** integration (SVM, random forest)
-
-It became the default library for computer vision in Python, used across robotics, medical imaging, and automated inspection.
-
-## What opencv brings to Rust
-
-**`opencv`** provides Rust bindings to OpenCV:
-
-- **Image processing** via OpenCV C API
-- **Feature detection** and matching
-- **Video capture** and processing
-- **Camera calibration** functions
-- **Type-safe** image data structures
-- **Performance** with native Rust data structures
-
-The key difference: opencv allows you to use OpenCV's proven computer vision capabilities from Rust, combining OpenCV's breadth with Rust's type safety and memory safety.
-
-## Comparison
-
-| Feature           | OpenCV (Python)                  | opencv (Rust)                  |
-| ----------------- | -------------------------------- | ------------------------------ |
-| Load image        | `cv2.imread('image.jpg')`        | `imread('image.jpg')?`         |
-| Edge detection    | `cv2.Canny(image, ...)`          | `canny(&image, ...)`           |
-| Feature detection | `orb.detectAndCompute(...)`      | `ORB::detect_and_compute(...)` |
-| Type safety       | Runtime                          | Compile-time                   |
-| Performance       | Python + C++ backend             | Rust + C++ backend             |
-| Integration       | NumPy, PyTorch, TensorFlow, etc. | ndarray, image crates, etc.    |
-
-## Example: OpenCV
+## Setup: a shared test image
 
 ```python
 import cv2
-
-image = cv2.imread('image.jpg')
-edges = cv2.Canny(image, 100, 200)
-```
-
-## Example: opencv
-
-```rust
-use opencv::prelude::*;
-
-let image = imread('image.jpg')?;
-let edges = canny(&image, 100.0, 200.0, None, None)?;
-```
-
-## When to use each
-
-- **OpenCV** in Python when you need the full OpenCV ecosystem, rapid prototyping, or integration with NumPy and deep learning frameworks.
-- **opencv** in Rust when you want to use OpenCV from Rust, combine it with Rust's type system, or deploy computer vision applications in Rust.
-
-## Try it in Project Mars
-
-Both runtimes share one `.mars` document: Python cells run in a persistent interpreter, Rust cells on the replay runtime with `// :dep` Cargo dependencies — and state stays inside each language's own session.
-
-A classic vision op — RGB to grayscale — once per language:
-
-```python
-# OpenCV side: cvtColor on a small RGB array.
 import numpy as np
-import cv2
 
-img = np.array([[[255, 0, 0], [0, 255, 0]],
-                [[0, 0, 255], [255, 255, 255]]], dtype=np.uint8)
+# Synthetic image: two-tone background + green box + magenta circle.
+img = np.zeros((200, 300, 3), dtype=np.uint8)
+img[:, :150] = (60, 120, 200)                       # BGR bluish left half
+cv2.rectangle(img, (80, 40), (220, 160), (0, 200, 0), -1)
+cv2.circle(img, (150, 100), 30, (200, 0, 200), -1)
+cv2.imwrite('/tmp/opencv-test.png', img)
+print("shape:", img.shape, "saved /tmp/opencv-test.png")
+```
 
-gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
-gray.tolist()
+```text
+shape: (200, 300, 3) saved /tmp/opencv-test.png
 ```
 
 ```rust
-// :dep ndarray = "0.16"
+use opencv::core as oc;
+use opencv::imgcodecs;
+use opencv::prelude::*;
+use opencv::imgproc;
+use opencv::core::Mat;
 
-use ndarray::array;
-
-// Same op with ndarray: luminance = 0.299R + 0.587G + 0.114B.
-let img = array![[[255.0, 0.0, 0.0], [0.0, 255.0, 0.0]],
-                 [[0.0, 0.0, 255.0], [255.0, 255.0, 255.0]]];
-let gray = &img * array![[[0.299, 0.587, 0.114]]];
-println!("grayscale sum: {:.1}", gray.sum());
+// Read the exact same file — same decoder, same pixels.
+let img = imgcodecs::imread("/tmp/opencv-test.png", imgcodecs::IMREAD_COLOR).unwrap();
+println!("__MARS_RESULT__={:?}", (img.rows(), img.cols(), img.channels()));
 ```
 
-## How Project Mars supports both
+```text
+(200, 300, 3)
+```
 
-Project Mars supports both OpenCV versions in their respective language runtimes:
+## Color conversion
 
-- **Python cells** can use OpenCV with standard library imports
-- **Rust cells** can use opencv via Cargo dependencies
-- Both can coexist in the same `.mars` notebook
-- Images and video frames persist across cells within each language runtime
+```python
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+print("gray shape:", gray.shape, "mean:", round(gray.mean(), 2))
+```
 
-Start with the [getting started guide](/docs/getting-started) to explore OpenCV in Project Mars notebooks.
+```text
+gray shape: (200, 300) mean: 80.83
+```
+
+```rust
+let mut gray = Mat::default();
+imgproc::cvt_color(&img, &mut gray, imgproc::COLOR_BGR2GRAY, 0, oc::AlgorithmHint::ALGO_HINT_DEFAULT).unwrap();
+let mean = oc::mean(&gray, &Mat::default()).unwrap();
+println!("__MARS_RESULT__={:?}", (gray.rows(), gray.cols(), mean[0]));
+```
+
+```text
+(200, 300, 3)
+(200, 300, 80.83055)
+```
+
+## Edge detection
+
+```python
+edges = cv2.Canny(gray, 100, 200)
+print("edge pixels:", int((edges > 0).sum()))
+```
+
+```text
+edge pixels: 538
+```
+
+```rust
+let mut edges = Mat::default();
+imgproc::canny(&gray, &mut edges, 100.0, 200.0, 3, false).unwrap();
+println!("__MARS_RESULT__={:?}", oc::count_non_zero(&edges).unwrap());
+```
+
+```text
+(200, 300, 3)
+(200, 300, 80.83055)
+538
+```
+
+## Blur
+
+```python
+blurred = cv2.GaussianBlur(img, (9, 9), 1.5)
+print("blurred mean BGR:", blurred.mean(axis=(0, 1)).round(1).tolist())
+```
+
+```text
+blurred mean BGR: [30.9, 90.5, 81.2]
+```
+
+```rust
+let mut blurred = Mat::default();
+imgproc::gaussian_blur(&img, &mut blurred, oc::Size::new(9, 9), 1.5, 1.5, oc::BORDER_DEFAULT, oc::AlgorithmHint::ALGO_HINT_DEFAULT).unwrap();
+let m = oc::mean(&blurred, &Mat::default()).unwrap();
+println!("__MARS_RESULT__={:?}", (m[0], m[1], m[2]));
+```
+
+```text
+(200, 300, 3)
+(200, 300, 80.83055)
+538
+(30.9328, 90.5269, 81.16946666666666)
+```
+
+## Threshold + contours
+
+```python
+_, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+print("contours found:", len(contours))
+```
+
+```text
+contours found: 1
+```
+
+```rust
+let mut binary = Mat::default();
+imgproc::threshold(&gray, &mut binary, 127.0, 255.0, imgproc::THRESH_BINARY).unwrap();
+let mut contours = oc::Vector::<oc::Vector<oc::Point>>::new();
+let mut hierarchy = oc::Vector::<Mat>::new();
+imgproc::find_contours(&binary, &mut contours,
+                       imgproc::RETR_EXTERNAL, imgproc::CHAIN_APPROX_SIMPLE,
+                       oc::Point::new(0, 0)).unwrap();
+println!("__MARS_RESULT__={:?}", contours.len());
+```
+
+```text
+(200, 300, 3)
+(200, 300, 80.83055)
+538
+(30.9328, 90.5269, 81.16946666666666)
+1
+```
+
+## Drawing results
+
+```python
+vis = img.copy()
+cv2.drawContours(vis, contours, -1, (0, 255, 255), 2)
+cv2.imwrite('/tmp/opencv-python.png', vis)
+print("saved /tmp/opencv-python.png")
+```
+
+```text
+saved /tmp/opencv-python.png
+```
+
+```rust
+let mut vis = img.clone();
+imgproc::draw_contours(&mut vis, &contours, -1, oc::Scalar::new(0.0, 255.0, 255.0, 0.0), // BGR yellow, same as Python
+                       2, imgproc::LINE_8, &Mat::default(), 0, oc::Point::new(0, 0)).unwrap();
+imgcodecs::imwrite("/tmp/opencv-rust.png", &vis,
+                   &oc::Vector::<i32>::new()).unwrap();
+println!("__MARS_RESULT__={:?}", "saved /tmp/opencv-rust.png");
+```
+
+```text
+(200, 300, 3)
+(200, 300, 80.83055)
+538
+(30.9328, 90.5269, 81.16946666666666)
+1
+"saved /tmp/opencv-rust.png"
+```
+
+## Round-trip check
+
+```python
+# Read back what Rust wrote — proves the PNGs match pixel-for-pixel-ish.
+rust_img = cv2.imread('/tmp/opencv-rust.png')
+print("rust output shape:", rust_img.shape)
+print("max pixel diff vs python vis:", int(np.abs(vis.astype(int) - rust_img.astype(int)).max()))
+```
+
+```text
+rust output shape: (200, 300, 3)
+max pixel diff vs python vis: 0
+```
+
+## Recap
+
+- **Python OpenCV**: `cv2` numpy-based API — the reference implementation everyone learns.
+- **Rust opencv**: generated bindings over the same C++ library — identical algorithms, `Result`-based errors, no Python runtime.
+- Same function names modulo case (`cvtColor`/`cvt_color`), same underlying code — choose by language, not capability.

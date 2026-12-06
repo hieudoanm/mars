@@ -1,20 +1,26 @@
-
 # Getting started
 
-Project Mars has multiple surfaces: a desktop application, a command-line interface,
-and a VS Code extension. All of them use the same notebook format and execution
-core. Project Mars supports Rust, Python, and R runtimes.
+Project Mars has multiple surfaces: a desktop application, a command-line interface, and a VS Code extension. All of them use the same notebook format and execution core. Project Mars supports Rust, Python, and R runtimes.
 
 ## Install the CLI
 
-From the repository root:
+Prebuilt binaries are on [GitHub Releases](https://github.com/hieudoanm/mars/releases/latest). Install the CLI with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/mars/master/scripts/sh/install.sh | bash -s -- --release --cli
+```
+
+The script downloads the `mars` binary for your platform and installs it to `~/.local/bin`. Make sure that directory is on your `PATH`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+To build from source instead, run the same script without `--release` (or `cargo install --path crates/mars-cli` from the repository root):
 
 ```bash
 ./scripts/install.sh --cli
 ```
-
-The script builds a fresh release binary and installs `mars` to
-`~/.local/bin`. Make sure that directory is on your `PATH`:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
@@ -42,11 +48,10 @@ mars notebook new analysis.mars r       # R
 
 Open it in the desktop app, VS Code, or edit the JSON directly.
 
-You can also start from an existing example:
+You can also scaffold a starter notebook with a built-in template:
 
 ```bash
-# Copy the getting-started example
-cp examples/mars/rust/01-getting-started/getting-started.mars my-notebook.mars
+mars notebook new my-notebook.mars --template ml
 ```
 
 ## Run a notebook
@@ -55,15 +60,13 @@ cp examples/mars/rust/01-getting-started/getting-started.mars my-notebook.mars
 mars notebook run analysis.mars
 ```
 
-By default, results are written back to the notebook. Use `--no-save` for a
-read-only check:
+By default, results are written back to the notebook. Use `--no-save` for a read-only check:
 
 ```bash
 mars notebook run analysis.mars --no-save --report
 ```
 
-Code cells execute in order and share bindings. A later cell can use a value
-defined earlier:
+Code cells execute in order and share bindings. A later cell can use a value defined earlier:
 
 ```rust
 let numbers = vec![1, 2, 3, 4, 5];
@@ -73,8 +76,7 @@ total
 
 ## Multi-language execution
 
-Notebooks can mix languages by setting `metadata.language` at the notebook or
-cell level:
+Notebooks can mix languages by setting `metadata.language` at the notebook or cell level:
 
 ```bash
 # Create a Python notebook
@@ -86,6 +88,7 @@ mars notebook new analysis.mars julia
 ```
 
 Each language runs in its own persistent session:
+
 - **Python**: Supports `await`, matplotlib figure capture, and `_repr_*` display methods
 - **R**: Supports plot capture and `.GlobalEnv` binding persistence
 - **Julia**: Supports MIME bundle output, interactive `readline()`, and Julia plotting libraries
@@ -98,8 +101,7 @@ mars notebook export analysis.mars md analysis.md
 mars notebook export analysis.mars ipynb analysis.ipynb
 ```
 
-Markdown export preserves Markdown cells, fences Rust code, and converts
-tables, LaTeX, images, and offline charts into portable Markdown.
+Markdown export preserves Markdown cells, fences Rust code, and converts tables, LaTeX, images, and offline charts into portable Markdown.
 
 When the output path is omitted, Project Mars derives one from the input file name:
 
@@ -116,8 +118,7 @@ mars notebook export analysis.mars ipynb   # Creates analysis.ipynb
 ./scripts/install.sh --cli --vscode
 ```
 
-The VS Code extension executes cells through the `mars` CLI, so keep the CLI
-installed unless it is already available on `PATH`.
+The VS Code extension executes cells through the `mars` CLI, so keep the CLI installed unless it is already available on `PATH`.
 
 ## Desktop application
 
@@ -145,34 +146,37 @@ Or from the workspace:
 pnpm --filter @mars/desktop dev
 ```
 
-## Explore examples
+## Explore example projects
 
-The repository includes example notebooks demonstrating different aspects of Project Mars:
+The blog publishes fully executed `.mars` notebooks — real projects you can read, run, and export. Every post embeds its recorded outputs, so you can see the results without installing anything. Series overviews: [10 Machine Learning Projects](https://hieudoanm.github.io/mars/blog/machine-learning-projects/) and [10 Data Science Projects](https://hieudoanm.github.io/mars/blog/data-science-projects/).
 
-| Example                                                                                                       | Description                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [01-getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/01-getting-started)       | A 57-cell tour of basic Rust: variables, types, control flow, collections, structs, enums, traits, closures, and more |
-| [02-machine-learning](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/02-machine-learning)     | Machine learning workflow using Rust libraries (polars, ndarray, linfa)                                               |
-| [03-plotting](https://github.com/hieudoanm/mars/tree/main/examples/mars/rust/03-plotting)                     | Vector plotting with plotters, rendered as SVG image output                                                           |
-| [r-intro.mars](https://github.com/hieudoanm/mars/tree/main/examples/mars/r)                                   | R language introduction with plot capture                                                                             |
-| [julia-intro.mars](https://github.com/hieudoanm/mars/tree/main/examples/mars/julia)                           | Julia language introduction with MIME bundle output                                                                   |
-| [python getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/python/01-getting-started) | Comprehensive Python tour: types, collections, functions, exceptions, classes, and stdlib tools                       |
-| [julia getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/julia/01-getting-started)   | Comprehensive Julia tour: arrays, broadcasting, dispatch, structs, and stdlib tools                                   |
-| [r getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/r/01-getting-started)           | Comprehensive R tour: vectors, data frames, apply family, environments, and statistics                                |
-| [cpp getting-started](https://github.com/hieudoanm/mars/tree/main/examples/mars/cpp/01-getting-started)       | C++ curriculum documentation (not yet executable — no C++ backend)                                                    |
+### Machine learning projects
 
-Run all Project Mars examples from the examples directory:
+- [Iris Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-iris-classification/)
+- [k-NN Digit Classification](https://hieudoanm.github.io/mars/blog/machine-learning-project-knn-digit-classification/)
+- [MNIST Digit Recognition](https://hieudoanm.github.io/mars/blog/machine-learning-project-mnist-digit-recognition/)
+- [Spam Classifier](https://hieudoanm.github.io/mars/blog/machine-learning-project-spam-classifier/)
+- [Sentiment Analysis](https://hieudoanm.github.io/mars/blog/machine-learning-project-sentiment-analysis/)
+- [House Price Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-house-price-prediction/)
+- [Customer Churn Prediction](https://hieudoanm.github.io/mars/blog/machine-learning-project-customer-churn-prediction/)
+- [Credit Card Fraud Detection](https://hieudoanm.github.io/mars/blog/machine-learning-project-credit-card-fraud-detection/)
+- [Movie Recommendation](https://hieudoanm.github.io/mars/blog/machine-learning-project-movie-recommendation/)
+- [Demand Forecasting](https://hieudoanm.github.io/mars/blog/machine-learning-project-demand-forecasting/)
 
-```bash
-cd examples/mars
-./run.sh
-```
+### Data science projects
 
-Or run a single example:
+- [Descriptive Statistics Dashboard](https://hieudoanm.github.io/mars/blog/data-science-project-descriptive-statistics/)
+- [Data Cleaning Pipeline](https://hieudoanm.github.io/mars/blog/data-science-project-data-cleaning/)
+- [EDA & Correlation Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-eda-correlations/)
+- [Time Series Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-time-series-analysis/)
+- [RFM Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-rfm-analysis/)
+- [A/B Test Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-ab-test-analysis/)
+- [Anomaly Detection](https://hieudoanm.github.io/mars/blog/data-science-project-anomaly-detection/)
+- [Web Analytics Funnel](https://hieudoanm.github.io/mars/blog/data-science-project-web-analytics-funnel/)
+- [Stock Returns Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-stock-returns-analysis/)
+- [Network Analysis](https://hieudoanm.github.io/mars/blog/data-science-project-network-analysis/)
 
-```bash
-mars notebook run examples/mars/rust/01-getting-started/getting-started.mars --report
-```
+Language tours covering the basics of Rust, Python, R, Julia, and C++ live in the blog posts under [`packages/landing/mars/posts/languages/`](https://github.com/hieudoanm/mars/tree/main/packages/landing/mars/posts/languages) — each post is a runnable `.mars` notebook.
 
 ## Runtime helpers
 

@@ -4,6 +4,8 @@ import {
   hasInterruptedOutput,
   executeSource,
   cancelKernelExecution,
+  configureKernel,
+  isKernelConfigured,
   kernelStatus,
   listenKernelStream,
   resetKernel,
@@ -21,6 +23,9 @@ type ExecutionOptions = {
   notebookLanguage?: string;
   onExecutionHalted?: (cell: NotebookCell) => void;
   onCellDirectives?: (cell: NotebookCell, dependencies: [string, string][]) => void;
+  /// Serialized notebook used to lazily configure the kernel on first
+  /// execution when the session was never configured (e.g. unsaved notebooks).
+  getNotebookContent?: () => string;
 };
 
 const firstErrorOutput = (outputs: Output[]): Extract<Output, { type: 'error' }> | undefined =>
@@ -72,6 +77,7 @@ export const useKernelExecution = ({
   notebookLanguage = 'rust',
   onExecutionHalted,
   onCellDirectives,
+  getNotebookContent,
 }: ExecutionOptions) => {
   const [isExecuting, setIsExecuting] = useState(false);
   const [activeCellId, setActiveCellId] = useState<string | null>(null);
@@ -175,6 +181,9 @@ export const useKernelExecution = ({
         else stderr += message.data;
         setStream({ cellId: cell.id, stdout, stderr });
       });
+      if (!isKernelConfigured(sessionId) && getNotebookContent) {
+        await configureKernel(sessionId, getNotebookContent());
+      }
       let response: Awaited<ReturnType<typeof executeSource>>;
       try {
         response = await executeSource(sessionId, cell.source, effectiveTimeout, language);

@@ -1,7 +1,7 @@
 //! Notebook templates and example discovery for `mars notebook new`.
 //!
 //! Built-in templates are small starter notebooks generated programmatically.
-//! Examples are the `.mars` files shipped under `examples/mars/` in the
+//! Examples are `.mars` files discovered under `examples/mars/` directories
 //! repository; they are discovered by walking up from the current directory
 //! (or via `MARS_EXAMPLES_DIR`) so `--example` works both in the repo and
 //! for source checkouts.
@@ -131,9 +131,9 @@ pub fn notebook_from_template(name: &str) -> Result<Notebook, String> {
         let mut cell = Cell::new(cell_type, *source);
         if is_code {
             cell.id = CellId::from_string(format!("{name}-{index}"))
-                .map_err(|error| error.to_string())?;
+                .map_err(crate::util::error_string)?;
         }
-        notebook.add_cell(cell).map_err(|error| error.to_string())?;
+        notebook.add_cell(cell).map_err(crate::util::error_string)?;
     }
     Ok(notebook)
 }
@@ -161,7 +161,7 @@ fn example_roots() -> Vec<PathBuf> {
 
 /// Discover example notebooks as `(name, path)` pairs. `name` is the
 /// repo-relative path without the `.mars` extension, e.g.
-/// `rust/01-getting-started/getting-started`.
+/// `rust/02-machine-learning/machine-learning`.
 pub fn list_examples() -> Vec<(String, PathBuf)> {
     let mut examples = Vec::new();
     for root in example_roots() {
@@ -215,7 +215,7 @@ pub fn example_notebook(name: &str) -> Result<Notebook, String> {
         [] => Err(format!(
             "unknown example: {name} (run `mars notebook templates` to list)"
         )),
-        [(_, path)] => mars_document::load(path).map_err(|error| error.to_string()),
+        [(_, path)] => mars_document::load(path).map_err(crate::util::error_string),
         many => Err(format!(
             "ambiguous example: {name} matches {} — use a longer path",
             many.iter()
