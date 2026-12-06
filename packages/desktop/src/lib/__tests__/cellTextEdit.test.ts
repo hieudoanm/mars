@@ -61,4 +61,18 @@ describe('applyTextEdits', () => {
   it('returns the source unchanged for empty edits', () => {
     expect(applyTextEdits('unchanged', [])).toBe('unchanged');
   });
+
+  it('clamps edits past the end of the source', () => {
+    expect(
+      applyTextEdits('ab\ncd', [
+        edit({ startLine: 9, startCharacter: 0, endLine: 9, endCharacter: 0, newText: 'X' }),
+      ]),
+    ).toBe('ab\ncdX');
+  });
+
+  it('clamps characters past the end of a line', () => {
+    expect(
+      applyTextEdits('ab\ncd', [edit({ startCharacter: 0, endCharacter: 99, newText: 'X' })]),
+    ).toBe('X\ncd');
+  });
 });

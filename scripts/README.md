@@ -35,8 +35,7 @@ Rebuilds and installs every Project Mars component.
 ./scripts/sh/install.sh
 ```
 
-Equivalent to `./scripts/sh/install.sh --all`. Each run builds fresh artifacts —
-it does not reuse an existing VSIX or desktop bundle.
+Equivalent to `./scripts/sh/install.sh --all`. Each run builds fresh artifacts — it does not reuse an existing VSIX or desktop bundle.
 
 What it does:
 
@@ -66,9 +65,7 @@ What it does:
 
 ### Installing prebuilt release assets
 
-`--release` skips all source builds and downloads the matching assets from the
-latest GitHub release (`releases/latest/download/<asset>`), using the
-`<component>-mars-<target>` naming scheme:
+`--release` skips all source builds and downloads the matching assets from the latest GitHub release (`releases/latest/download/<asset>`), using the `<component>-mars-<target>` naming scheme:
 
 ```bash
 ./scripts/sh/install.sh --release              # everything, prebuilt
@@ -77,8 +74,7 @@ latest GitHub release (`releases/latest/download/<asset>`), using the
 ```
 
 - Platform is auto-detected (`cli-mars-x86_64-unknown-linux-gnu`,
-  `cli-mars-aarch64-apple-darwin`, `cli-mars-x86_64-apple-darwin`,
-  `cli-mars-x86_64-pc-windows-msvc.exe`).
+  `cli-mars-aarch64-apple-darwin`, `cli-mars-x86_64-apple-darwin`, `cli-mars-x86_64-pc-windows-msvc.exe`).
 - Desktop: macOS installs the `.dmg`'s `.app` to `/Applications` (or
   `~/Applications`); Linux installs the `.AppImage` as `~/.local/bin/mars-desktop`.
 - Only `curl` is required up front; `code` for `--vscode`, `unzip` for
@@ -95,15 +91,14 @@ MARS_CARGO_FEATURES=experimental-evcxr ./scripts/sh/install.sh
 ### Requirements
 
 - Rust and Cargo — needed for CLI, desktop, and Zed builds
-- Node.js 26.13.1 (pinned in `.nvmrc`) with pnpm 12.21.0 (`packageManager`) —
+- Node.js 26.13.1 (pinned in `.nvmrc`) with pnpm 12.23.0 (`packageManager`) —
   needed for extensions and the desktop app
 - VS Code with `code` on `PATH` — needed for `--vscode`
 - JDK 17+ (Temurin recommended) — needed for `--jetbrains`
 - Tauri desktop prerequisites — needed for `--desktop`; see
   [`docs/05-development/development.md`](../docs/05-development/development.md)
 
-On macOS, `--desktop` produces `Project Mars.app` (installed) plus a DMG under
-`target/release/bundle/` (left in place for distribution).
+On macOS, `--desktop` produces `Project Mars.app` (installed) plus a DMG under `target/release/bundle/` (left in place for distribution).
 
 ### Notes
 
@@ -128,8 +123,7 @@ Fast installer for local development.
 - Accepts the same target flags as `install.sh` (`--cli`, `--vscode`,
   `--desktop`, `--zed`, `--jetbrains`, `--all`).
 - CLI builds happen from the working tree with stale-build detection
-  (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, or any
-  `crates/**/*.rs` newer than the binary triggers a rebuild).
+  (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, or any `crates/**/*.rs` newer than the binary triggers a rebuild).
 - Honors `MARS_CARGO_FEATURES` for the CLI build.
 - `INSTALL_DIR` overrides the install prefix (default `~/.local/bin`).
 - Mirrors the binary to `~/.cargo/bin/mars` when that directory exists.
@@ -137,8 +131,7 @@ Fast installer for local development.
 
 ## screenshot.sh
 
-Captures the desktop UI screenshots used in the README into
-[`assets/demo/png/`](../assets/demo/png/):
+Captures the desktop UI screenshots used in the README into [`assets/demo/png/`](../assets/demo/png/):
 
 ```bash
 ./scripts/sh/screenshot.sh
@@ -161,8 +154,7 @@ Captures the desktop UI screenshots used in the README into
 
 ## ci/
 
-Local equivalents of the jobs in
-[`.github/workflows/ci.yaml`](../.github/workflows/ci.yaml) — one script per job:
+Local equivalents of the jobs in [`.github/workflows/ci.yaml`](../.github/workflows/ci.yaml) — one script per job:
 
 | Script                       | CI job                | What it runs                                                                                                    |
 | ---------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -189,5 +181,4 @@ Local equivalents of the jobs in
 ## demo-sessions/
 
 - `demo-sessions/mars.json` is the terminal-session script consumed by
-  `assets/demo/svg-to-gif.sh` to produce the README demo assets under
-  `assets/demo/`.
+  `assets/demo/svg-to-gif.sh` to produce the README demo assets under `assets/demo/`.

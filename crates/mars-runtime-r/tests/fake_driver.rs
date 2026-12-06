@@ -202,11 +202,17 @@ fn captures_stdout_and_display() {
 }
 
 #[test]
-fn stderr_stream_becomes_error_output() {
+fn stderr_stream_becomes_text_output() {
     let Some(mut session) = session() else { return };
     let result = execute(&mut session, "FAKE_STDERR");
     assert!(result.outputs.iter().any(|o| matches!(o,
-        Output::Error { name, message, .. } if name == "stderr" && message.contains("warn text"))));
+        Output::Text { text } if text.contains("[stderr]") && text.contains("warn text"))));
+    assert!(
+        !result
+            .outputs
+            .iter()
+            .any(|o| matches!(o, Output::Error { .. }))
+    );
     assert!(!result.interrupted);
     assert_eq!(result.execution_count, 1);
 }

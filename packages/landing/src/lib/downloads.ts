@@ -111,34 +111,52 @@ export const extensionDownloads: DownloadItem[] = [
         label: 'Direct .vsix',
         href: releaseDownloadUrl('extension-vscode-mars.vsix'),
       },
-      {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/vscode`,
-      },
     ],
   },
   {
     platform: 'Zed',
-    description: 'Syntax highlighting, grammar support, and MCP integration',
+    description:
+      'Syntax highlighting and grammar support (source package — Zed builds the extension)',
     links: [
       {
-        label: 'Direct .wasm',
-        href: releaseDownloadUrl('extension-zed-mars.wasm'),
-      },
-      {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/zed`,
+        label: 'Source package (.tar.gz)',
+        href: releaseDownloadUrl('extension-zed-mars.tar.gz'),
       },
     ],
   },
   {
     platform: 'JetBrains',
     description: 'File type, cell execution, and kernel tool window',
+    links: [{ label: 'Plugin zip', href: releasePageUrl }],
+  },
+];
+
+export const browserExtensionDownloads: DownloadItem[] = [
+  {
+    platform: 'Chromium',
+    description: 'Chrome, Edge, Brave and other Chromium browsers — Manifest V3',
     links: [
-      { label: 'Plugin zip', href: releasePageUrl },
       {
-        label: 'Source on GitHub',
-        href: `${repositoryUrl}/tree/master/extensions/jetbrains`,
+        label: 'Chrome (.crx)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.crx'),
+      },
+      {
+        label: 'Zip (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.zip'),
+      },
+    ],
+  },
+  {
+    platform: 'Firefox',
+    description: 'Mozilla Firefox (Gecko) — MV3 recommended, MV2 for legacy',
+    links: [
+      {
+        label: 'Firefox (.xpi)',
+        href: releaseDownloadUrl('extension-browser-mars-v3.xpi'),
+      },
+      {
+        label: 'MV2 (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-v2.zip'),
       },
     ],
   },

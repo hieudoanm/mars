@@ -19,16 +19,15 @@ Serde-typed wire protocol between clients (CLI, desktop) and the kernel. Depends
     delivery (`comm_msg`/`comm_close`) for widget state sync.
 - `KernelResponse`: `Execution { outputs, execution_count, duration_millis }`, `Status { status, execution_count }`, `Reset { status }`, `Cancelled`, `Variables { variables }`, `Diagnostics { diagnostics }`, `Input`, `Comm { comms }`, `Error { message }`.
 - `KernelEvent`: `StatusChanged`, `Output` — for future streaming/event channels.
-  `KernelStreamEvent` (emitted as `EventEnvelope` during `Execute`) covers
-  `Phase`, `Chunk`, `Prompt`, and `Comm` (widget comm traffic).
+  `KernelStreamEvent` (emitted as `EventEnvelope` during `Execute`) covers `Phase`, `Chunk`, `Prompt`, and `Comm` (widget comm traffic).
 
-## Rules
+## Conventions
 
 - Wire format is JSON, one message per line (see `mars kernel serve`).
 - Any change to these enums is a protocol change: keep `#[serde(default)]` on new optional fields and never rename existing variants without a migration story.
 - This crate must stay free of runtime/document dependencies — types only.
 
-## Testing
+## Validation
 
 ```bash
 cargo test -p mars-protocol

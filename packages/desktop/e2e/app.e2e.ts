@@ -82,7 +82,7 @@ describe('Mars desktop (tauri-driver)', () => {
   });
 
   it('executes Rust cells through the real kernel', async () => {
-    // "New notebook" seeds the getting-started tour (26 Rust cells). Typing
+    // "New notebook" seeds the Rust language tour post (28 Rust cells). Typing
     // into CodeMirror's contenteditable is unreliable under WebKitWebDriver,
     // so run all cells and wait for a marker the tour actually prints.
     await clickButton('Run all (F6)');
@@ -93,7 +93,7 @@ describe('Mars desktop (tauri-driver)', () => {
           const outputs = await $$('[data-component="CodeBlock"]');
           for (const output of outputs) {
             try {
-              if ((await output.getText()).includes('language = Rust')) return true;
+              if ((await output.getText()).includes('statistics and regression')) return true;
             } catch {
               // element detached mid-render; keep polling
             }

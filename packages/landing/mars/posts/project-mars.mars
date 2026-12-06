@@ -1,0 +1,111 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "Project Mars: Machine Learning in Rust",
+    "language": "rust",
+    "dependencies": {
+      "ndarray": "0.16",
+      "serde_json": "1"
+    },
+    "cargo_lock": "",
+    "python": {}
+  },
+  "cells": [
+    {
+      "id": "cell-1",
+      "cell_type": "markdown",
+      "source": "# Project Mars: Machine Learning in Rust\n\nProject Mars is a Jupyter notebook alternative built specifically for Rust, plus an ML studio. This post is itself a `.mars` notebook — markdown cells and Rust cells in one versioned JSON document with stable cell IDs, so `git diff` shows real changes instead of `.ipynb` noise.\n\n- **What it is:** executable notebooks + ML studio, Rust-first\n- **Why it exists:** Jupyter + evcxr has fundamental design mismatches with Rust\n- **What you get:** single binary, deterministic replay, typed protocol, headless CLI",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-2",
+      "cell_type": "markdown",
+      "source": "## The evcxr problem\n\nevcxr is a solid Rust kernel for Jupyter. It works — you can write Rust in a notebook cell, add crates with `:dep`, and see results inline. But after using it seriously for real ML work, I kept hitting walls that aren't bugs — they're design mismatches between Rust's execution model and Jupyter's assumptions.\n\n### Can't interrupt the kernel\n\n- Jupyter's stop button does nothing with evcxr — Rust threads can't be safely killed\n- No `pthread_cancel` equivalent that won't risk undefined behavior\n- One `loop {}` or blocking call bricks your session\n- Only recovery: restart kernel → lose every variable, import, intermediate result\n- Root cause: Rust's ownership model prevents safe mid-execution thread termination\n\n### Compile time per cell\n\n- Every new type, function, or dependency triggers `rustc`\n- `:dep rand = \"0.8\"` means downloading + compiling rand + all transitive deps\n- No precompiled cache — large crates take minutes\n- Compare: `import numpy` in Python is instant (precompiled `.so`)\n- First Rust cell in a fresh session feels like waiting for a build\n\n### Plotting is awkward\n\n- Python has matplotlib-inline — renders plots directly in notebook output\n- Rust has no equivalent\n- plotters → SVG → HTML output works but is buggy (wrong MIME type, blank renders)\n- No first-class plotting story for Rust in Jupyter\n\n### No debugger\n\n- JupyterLab has built-in debugger for Python (`pdb`, `ipdb`)\n- evcxr has nothing equivalent\n- Back to `println!` debugging or dropping into a separate IDE\n- Notebook becomes write-and-pray for anything non-trivial\n\n### Ownership breaks notebook flow\n\n- Notebook mental model: variables persist across cells\n- Rust ownership: moving `x` in cell 5 makes it unavailable in cell 6\n- Must clone or borrow explicitly — breaks \"state lives in the notebook\"\n- Fundamental tension: borrow checker vs. cell-as-scope model\n\n### Async is fragile\n\n- evcxr auto-starts Tokio runtime for `await`\n- Stuck on pre-1.0 tokio due to rustc dynamic library changes\n- Modern async Rust is out of luck\n- `?` operator works but error handling across cells is clunky\n\n**Root cause:** Jupyter was designed for interpreted, dynamically-typed languages with GC and runtime introspection. Rust is compiled, statically-typed, memory-safe without GC. The impedance mismatch is real — no amount of patching evcxr can fully resolve it.\n\n> **Deeper dive:** See [evcxr_jupyter: Rust Kernel for Interactive Computing](/blog/notebook-kernel-evcxr-jupyter) for a technical comparison of evcxr vs. Mars's native runtime.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-3",
+      "cell_type": "markdown",
+      "source": "## What I built\n\nProject Mars is two products in one repo, designed from the ground up for Rust (and other compiled languages) rather than retrofitting Rust into a Python-centric tool.\n\n### Mars Notebook\n\n- **Format:** `.mars` is versioned JSON with stable cell IDs (UUIDs that survive reordering)\n  - `git diff` shows \"cell-abc123 changed\" not \"line 47 in escaped JSON\"\n  - Review notebook changes in PRs like code\n- **Languages:** Rust first-class + Python, R, Julia, C++, SQLite/SQL — all mixable in one document\n  - Each language runs in isolated child process behind `RuntimeBackend` trait\n  - Rust uses deterministic replay engine (recompile + re-execute for identical results)\n  - evcxr available as opt-in alternative for interactive Rust\n- **Execution:** `mars-kernel` owns sessions, `mars-protocol` defines typed messages, `mars-renderer` outputs HTML/Markdown/slides/PDF/`.ipynb`\n- **Editing:** `mars-lsp` provides rust-analyzer diagnostics, hover, completion, quick fixes in Tauri 2 desktop app\n- **CLI:** `mars notebook …` works fully headless — create, run, inspect, diff, export\n  - Notebooks as CI artifacts: `mars notebook run analysis.mars` in GitHub Actions\n- **AI integration:** `mars-mcp` exposes notebook operations over MCP — assistants can read/run/create notebooks\n\n> **Format details:** See [Notebook Format](/docs/notebook-format) for the `.mars` specification.\n\n### Mars Lab\n\nML studio that turns CSV datasets into trained ONNX models:\n\n1. **CSV upload** — Mars profiles columns (types, missing values, distributions)\n2. **Column mapping** — designate target, features, categorical vs. numeric\n3. **Algorithm selection** — 83 classical algorithms across six task types:\n   - Classification, regression, semi-supervised learning\n   - Clustering, anomaly detection, offline reinforcement learning\n4. **Training** — Mars trains the model and tracks metrics/charts\n5. **ONNX export** — export for deployment anywhere ONNX runs\n\n- **Storage:** SQLite (sqlx, WAL) for datasets, jobs, metrics, artefacts\n- **Surfaces:** `mars lab …` CLI + Lab view in desktop app\n- **Scope:** deliberately classical — no deep learning (PyTorch/TensorFlow already exist)\n- **Why:** fast, local, auditable studio for tabular ML — in Rust\n\n> **Lab docs:** See [Mars Lab Overview](/docs/lab-overview) and [Lab Algorithms](/docs/lab-algorithms) for the full algorithm catalogue.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "## A Rust cell in Mars\n\nHere's what a Rust cell looks like in a Mars notebook. The `// :dep` directive pulls in crates from crates.io, and the cell runs on Mars's replay runtime — each cell is compiled with `rustc` against the notebook's declared dependencies, and the `Cargo.lock` snapshot keeps reruns reproducible.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "// :dep ndarray = \"0.16\"\n// :dep serde_json = \"1\"\n\nuse ndarray::Array2;\nuse serde_json::json;\n\n// ndarray is the Rust counterpart of NumPy's ndarray.\nlet a = Array2::from_shape_vec((2, 2), vec![1.0, 2.0, 3.0, 4.0]).unwrap();\nlet product = a.dot(&a);\n\nprintln!(\"{product:?}\");\n\n// Structured data stays type-checked end to end — no dynamic surprises.\nlet payload = json!({ \"mean_sepal_length\": 5.84, \"samples\": 150 });\nprintln!(\"{}\", payload[\"mean_sepal_length\"]);",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "[[7.0, 10.0],\n [15.0, 22.0]], shape=[2, 2], strides=[2, 1], layout=Cc (0x5), const ndim=2\n5.84\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "## What Rust gave me over Python\n\nBuilding this taught me where Rust actually shines in ML work. These aren't theoretical — I hit them daily while building Mars.\n\n### Shipping: one binary, no Python env, no CUDA toolkit\n\n- Python ML needs: interpreter + virtualenv + pip deps + CUDA toolkit + GPU drivers\n- Mars ships as single static-ish binary — download, run, works\n- No `pip install`, no `conda create`, no \"works on my machine\"\n- `mars lab train --dataset iris.csv` works on macOS, Linux, Windows out of the box\n\n### Determinism: cells re-execute to identical results\n\n- Python REPL: state accumulates unpredictably across cells\n- Mars replay engine: serializes cell state, re-executes deterministically\n- `Cargo.lock` pins exact dependency versions — byte-identical output\n- `mars notebook run analysis.mars` in CI gives same result every time\n\n### Type safety: compile errors, not runtime bugs\n\n- `mars-protocol` defines typed messages — malformed request = compile error, not panic\n- Rust type system catches ownership violations, null derefs, data races at compile time\n- Python: `df['col']` and hope it exists\n- Rust: type system tells you at compile time if the field exists\n\n### Performance: native compilation, no GC\n\n- Rust compiles to native machine code — no garbage collector\n- `ndarray` = NumPy counterpart, `linfa` = scikit-learn equivalent — no interpreter overhead\n- 1M-row CSV processing: milliseconds in Rust vs. seconds in Python\n\n### Concurrency: true parallelism\n\n- Python GIL: no real threading without multiprocessing hacks\n- Rust fearless concurrency: type system guarantees no data races\n- Mars runs cells in parallel; `std::thread`/`tokio` work without fighting the runtime\n\n### Memory safety: no segfaults from safe code\n\n- Ownership model prevents use-after-free, double-free, dangling pointers at compile time\n- Shared notebooks: fewer crashes, more trust\n- Safe Rust can't introduce memory bugs — compiler won't let you",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "markdown",
+      "source": "## What Python still does better\n\nHonesty matters. Rust isn't a panacea — Python still wins in areas that matter for ML work.\n\n### Iteration speed: REPL loop is instant\n\n- Python: type a line, see result, tweak, repeat — no compile step\n- Mars mitigates with replay engine + evcxr backend, but still not as instant\n- Prototyping: Python's \"type and see\" beats Rust's \"write, compile, run\"\n\n### Ecosystem: mature autograd, pandas-polish, interactive debugging\n\n- **Autograd:** PyTorch's autograd is battle-tested; Rust has `dfdx`/`burn` (young)\n- **Data wrangling:** pandas has 15+ years of edge-case handling; `polars` is fast but younger\n- **Interactive debugging:** IPython debugger + rich display + widgets; Rust = `println!` + debugger\n- **Visualization:** matplotlib/plotly/seaborn ecosystem is enormous; Rust has `plotters`/`charming`\n\n### Research: dynamic typing lets you prototype fast\n\n- Python: `df['new_col'] = df['a'] + df['b']` — no type declarations needed\n- Pivot mid-notebook, try different approaches, annotate types later\n- Rust: commit to types upfront — great for shipping, friction for exploration\n\n### The Jupyter ecosystem itself\n\n- Jupyter = ecosystem: nbconvert, papermill, Voilà, Binder, JupyterLab extensions, thousands of kernels\n- Mars is building its own ecosystem — still young\n- Need a specific Jupyter extension? Python's ecosystem has it\n\n### When Python is the right choice\n\n- **Open-ended research** — exploring new ideas, trying multiple approaches\n- **Deep learning** — PyTorch/TensorFlow have no Rust equivalent\n- **Data analysis with messy data** — pandas handles edge cases Rust libraries don't\n- **Teaching** — Python's simplicity makes it better for beginners\n- **Quick prototypes** — when you need results fast, not a polished tool\n\nMars isn't trying to replace Python. It's for people who want to ship tools — notebooks, studios, pipelines — in a language that's fast, safe, and reproducible.\n\n> **Compare directly:** See [Jupyter vs Project Mars](/blog/data-science-library-jupyter-vs-mars) and [Notebook Platforms Compared](/blog/notebooks) for detailed comparisons.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "## Mars Lab: CSV to ONNX in one studio\n\nMars Lab turns a CSV file into a trained ONNX model without leaving the notebook:\n\n- Pick a dataset → choose from 83 classical algorithms → train → inspect metrics → export ONNX\n- 83 algorithms across six task types: classification, regression, semi-supervised learning, clustering, anomaly detection, offline RL\n- CLI works headless — notebooks as CI artifacts\n\n```rust\n// Mars Lab pipeline: CSV → profile → map columns → train → metrics → ONNX\n// mars lab train --dataset iris.csv --algorithm knn --output iris.onnx\n```\n\n> **Try a project:** See [Iris Classification](/blog/machine-learning-project-iris-classification) for a hands-on Mars Lab tutorial.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "// Mars Lab pipeline: CSV → profile → map columns → train → metrics → ONNX\n// 83 algorithms across six task types: classification, regression,\n// semi-supervised learning, clustering, anomaly detection, offline RL.\n\n// The CLI works headless — notebooks as CI artifacts.\n// mars lab train --dataset iris.csv --algorithm knn --output iris.onnx",
+      "metadata": {},
+      "execution_count": 2,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Mars Lab pipeline: CSV → profile → map columns → train → metrics → ONNX\n83 algorithms across six task types: classification, regression,\nsemi-supervised learning, clustering, anomaly detection, offline RL.\n\nThe CLI works headless — notebooks as CI artifacts.\nmars lab train --dataset iris.csv --algorithm knn --output iris.onnx\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "## Everywhere it runs\n\n- **Headless `mars` CLI** — `mars notebook run` executes and writes results back; notebooks as CI artifacts\n- **Tauri 2 desktop app** — Notebook + Lab views, VS Code/Zed/JetBrains extensions\n- **Chrome/Firefox extensions** — render `.mars` files on GitHub like nbviewer\n- **MCP server** — assistants can read/run/create notebooks over stdio\n\n> **Docs:** See [Getting Started](/docs/getting-started), [CLI Reference](/docs/cli), and [MCP Integration](/docs/mcp).",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "markdown",
+      "source": "## Try it\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/hieudoanm/mars/master/scripts/sh/install.sh | bash -s -- --release --cli\nmars notebook new hello.mars rust\nmars notebook run hello.mars\n```\n\n- **GitHub:** <https://github.com/hieudoanm/mars>\n- **Website:** <https://hieudoanm.github.io/mars/>\n\nI'd genuinely love feedback, especially from people who live in notebooks daily. Happy to answer questions about the format, the kernel protocol, or anything else.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "## Why not just use Jupyter + evcxr?\n\n- If Jupyter+evcxr works for you, keep it\n- Mars is for people who hit the same walls: Python-centric UX, `.ipynb` diff noise, no headless story, Rust feeling like an add-on\n- `.ipynb` imports losslessly if you want to bring notebooks over\n\nThe goal isn't to replace Jupyter — it's to give Rust a notebook platform designed for Rust from the start, not retrofitted into a Python-centric tool.\n\n> **Continue reading:**\n> - [Why Project Mars?](/blog/notebook-mars) — the original \"why we built this\" post\n> - [evcxr_jupyter vs Mars Runtime](/blog/notebook-kernel-evcxr-jupyter) — technical kernel comparison\n> - [Notebook Platforms Compared](/blog/notebooks) — Jupyter, Deepnote, Observable, Hex, Mars\n> - [Rust in Data Science](/blog/language-rust) — why Rust for ML work\n> - [Series index](/blog/series) — all blog series and posts",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

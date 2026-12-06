@@ -27,6 +27,7 @@ import { useCellInteractions } from './hooks/useCellInteractions';
 import { cellSourceHash } from './lib/cellHash';
 import { isRunnableCodeCell } from './lib/cellLanguage';
 import { createInitialNotebook } from './lib/initialNotebook';
+import { serializeNotebook } from './lib/notebookOperations';
 import { useNotebookCommands } from './hooks/useNotebookCommands';
 import type { LspInlayHint } from './lib/kernelService';
 
@@ -102,6 +103,7 @@ const NotebookSession: FC<NotebookSessionProps> = ({
       });
       ui.setStatus(`Added ${dependencies.length} cell directive(s) to dependencies`);
     },
+    getNotebookContent: () => serializeNotebook(editor.notebook),
     onExecutionHalted: (cell) => {
       editor.setSelectedId(cell.id);
       editor.setMode('command');

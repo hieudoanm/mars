@@ -54,6 +54,15 @@ const OUT_PIPE = Pipe()
 const ERR_PIPE = Pipe()
 const CURRENT_OUT_IO = Ref{Any}(nothing)
 const CURRENT_ERR_IO = Ref{Any}(nothing)
+# Drain sentinels: after each cell, handle_execute appends a 9-byte record
+# (NUL "MARS" + little-endian sequence) to both pipes. The pumps swallow the
+# record and bump DRAIN_ACK only after every byte the cell wrote has been
+# delivered into the cell's ProtocolIO buffers, so the result message cannot
+# overtake trailing stream output regardless of pump scheduling.
+const DRAIN_MAGIC = UInt8[0x00, 0x4d, 0x41, 0x52, 0x53]
+const DRAIN_REC_LEN = 9
+const DRAIN_SEQ = Ref(0)
+const DRAIN_ACK = (Ref(0), Ref(0))
 const SEND_LOCK = ReentrantLock()
 
 const DISPLAY_MIMES = (
@@ -715,8 +724,31 @@ function handle_execute(req)
         cell_error[] = err
         cell_bt[] = catch_backtrace()
     end
-    # Let the pipe pumps deliver bytes still buffered in the OS pipes.
-    sleep(0.02)
+    # Queue a drain sentinel on each pipe and wait until the pumps confirm
+    # every byte the cell wrote has been delivered; a fixed sleep races slow
+    # pumps and drops trailing output.
+    DRAIN_SEQ[] += 1
+    seq = DRAIN_SEQ[]
+    rec = drain_record(seq)
+    ok_out = try
+        write(OUT_PIPE, rec)
+        flush(OUT_PIPE)
+        true
+    catch
+        false
+    end
+    ok_err = try
+        write(ERR_PIPE, rec)
+        flush(ERR_PIPE)
+        true
+    catch
+        false
+    end
+    deadline = time() + 2.0
+    while ((ok_out && DRAIN_ACK[1][] < seq) ||
+           (ok_err && DRAIN_ACK[2][] < seq)) && time() < deadline
+        sleep(0.001)
+    end
     emit_ready(out_io; force = true)
     emit_ready(err_io; force = true)
     CURRENT_OUT_IO[] = nothing
@@ -879,7 +911,34 @@ for (name, fn) in ((:display, mars_display), (:readline, mars_readline))
     end
 end
 
+function drain_record(seq::Integer)
+    return UInt8[DRAIN_MAGIC...,
+                seq & 0xff, (seq >> 8) & 0xff,
+                (seq >> 16) & 0xff, (seq >> 24) & 0xff]
+end
+
+# Last start position in `work` where a complete DRAIN_REC_LEN-byte record
+# can begin, i.e. length(work) - DRAIN_REC_LEN + 1.
+function find_drain_magic(work::Vector{UInt8}, lo::Int, hi::Int)
+    L = length(work)
+    hi = min(hi, L)
+    i = lo
+    while i <= hi
+        if work[i] == 0x00
+            j = 1
+            while j <= 4 && i + j <= L && work[i + j] == DRAIN_MAGIC[j + 1]
+                j += 1
+            end
+            j > 4 && return i
+        end
+        i += 1
+    end
+    return nothing
+end
+
 function pump_pipe(pipe::Pipe, which::Symbol)
+    ack = which === :stdout ? DRAIN_ACK[1] : DRAIN_ACK[2]
+    pending = UInt8[]
     while true
         data = try
             readavailable(pipe)
@@ -889,9 +948,36 @@ function pump_pipe(pipe::Pipe, which::Symbol)
             continue
         end
         isempty(data) && continue
+        work = isempty(pending) ? data : vcat(pending, data)
+        pending = UInt8[]
         io = which === :stdout ? CURRENT_OUT_IO[] : CURRENT_ERR_IO[]
-        io === nothing && continue
-        unsafe_write(io, pointer(data), UInt(length(data)))
+        i = 1
+        L = length(work)
+        limit = L - DRAIN_REC_LEN + 1
+        while limit >= i
+            pos = find_drain_magic(work, i, limit)
+            pos === nothing && break
+            seq = (UInt32(work[pos + 5]) |
+                   (UInt32(work[pos + 6]) << 8) |
+                   (UInt32(work[pos + 7]) << 16) |
+                   (UInt32(work[pos + 8]) << 24))
+            # Acknowledge only after the bytes preceding the sentinel have
+            # been written into the cell's ProtocolIO, so handle_execute
+            # cannot flush and emit its result ahead of trailing output.
+            if io !== nothing && pos > i
+                unsafe_write(io, pointer(work, i), UInt(pos - i))
+            end
+            ack[] = max(ack[], Int(seq))
+            i = pos + DRAIN_REC_LEN
+        end
+        # Forward everything except a tail long enough to hold a partial
+        # sentinel record; the tail is re-scanned together with the next
+        # batch so records split across reads are still recognised.
+        pend_start = max(i, L - DRAIN_REC_LEN + 2)
+        if io !== nothing && pend_start > i
+            unsafe_write(io, pointer(work, i), UInt(pend_start - i))
+        end
+        pending = pend_start <= L ? work[pend_start:L] : UInt8[]
     end
 end
 

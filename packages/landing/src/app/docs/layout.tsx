@@ -32,10 +32,7 @@ const DocsLayout: FC<DocsLayoutProps> = ({ children }) => {
 
   return (
     <div className='flex min-h-screen flex-col'>
-      <Navbar
-        className='max-w-header max-sm-nav:px-4 max-sm-nav:py-5 relative z-20 mx-auto flex w-full items-center justify-between px-6 py-7'
-        showHome
-      />
+      <Navbar className='max-w-header max-sm-nav:px-4 max-sm-nav:py-5 bg-bg/90 sticky top-0 z-20 mx-auto flex w-full items-center justify-between px-6 py-7 backdrop-blur-md' />
 
       <main
         className={`${sectionShell} max-lg-nav:gap-5.5 max-lg-nav:py-8 max-lg-nav:pb-18 lg-nav:grid-cols-12 grid flex-1 grid-cols-1 items-start gap-12 py-14 pb-22`}>

@@ -376,11 +376,12 @@ impl RSession {
             outputs.push(Output::Text { text: stdout_text });
         }
         outputs.extend(displays.iter().filter_map(|parts| display_output(parts)));
+        // stderr is a stream, not a failure: warnings and diagnostics written
+        // there must not mark the cell as failed (Jupyter semantics). Genuine
+        // exceptions arrive via the driver's error result instead.
         if !stderr_text.is_empty() {
-            outputs.push(Output::Error {
-                name: "stderr".to_owned(),
-                message: stderr_text,
-                traceback: Vec::new(),
+            outputs.push(Output::Text {
+                text: format!("[stderr]\n{stderr_text}"),
             });
         }
         if let Some((name, message, traceback)) = error {

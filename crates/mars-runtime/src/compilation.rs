@@ -2,8 +2,33 @@ use crate::error::RuntimeError;
 use crate::execution::configured_command;
 use crate::output::BinaryOutput;
 use std::{
-    collections::BTreeMap, fs, path::Path, process::Stdio, sync::atomic::AtomicBool, time::Duration,
+    collections::BTreeMap,
+    fs,
+    path::{Path, PathBuf},
+    process::Stdio,
+    sync::atomic::AtomicBool,
+    time::Duration,
 };
+
+/// Shared cargo target directory so dependency builds are reused across
+/// notebook sessions instead of being recompiled per session. Honors
+/// `CARGO_TARGET_DIR`; otherwise defaults to a per-boot temp directory.
+pub fn cargo_target_dir() -> PathBuf {
+    std::env::var_os("CARGO_TARGET_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| std::env::temp_dir().join("mars-target"))
+}
+
+/// Unique binary name per session workdir. Sessions share the cargo target
+/// directory, so each needs a distinct binary to avoid concurrent sessions
+/// overwriting each other's output.
+pub fn session_bin_name(workdir: &Path) -> String {
+    workdir
+        .file_name()
+        .and_then(|name| name.to_str())
+        .map(|name| format!("mars-session-{}", name.trim_start_matches("mars-runtime-")))
+        .unwrap_or_else(|| "mars-session".to_owned())
+}
 
 pub struct CompileOptions<'a> {
     pub dependencies: &'a BTreeMap<String, String>,
@@ -41,11 +66,14 @@ pub fn compile_command(
         path: source_directory.clone(),
         source,
     })?;
-    fs::write(workdir.join("Cargo.toml"), cargo_manifest(dependencies)).map_err(|source| {
-        RuntimeError::Io {
-            path: workdir.join("Cargo.toml"),
-            source,
-        }
+    let bin_name = session_bin_name(workdir);
+    fs::write(
+        workdir.join("Cargo.toml"),
+        cargo_manifest_named(dependencies, &bin_name),
+    )
+    .map_err(|source| RuntimeError::Io {
+        path: workdir.join("Cargo.toml"),
+        source,
     })?;
     if let Some(lock) = cargo_lock {
         fs::write(workdir.join("Cargo.lock"), lock).map_err(|source| RuntimeError::Io {
@@ -61,6 +89,8 @@ pub fn compile_command(
         "build".to_owned(),
         "--manifest-path".to_owned(),
         workdir.join("Cargo.toml").to_string_lossy().into_owned(),
+        "--target-dir".to_owned(),
+        cargo_target_dir().to_string_lossy().into_owned(),
     ];
     if offline {
         args.push("--offline".to_owned());
@@ -101,4 +131,4 @@ pub fn compile_program(
 }
 
 pub use crate::diagnostics::format_compiler_diagnostics;
-pub use crate::manifest::{cargo_manifest, validate_dependencies};
+pub use crate::manifest::{cargo_manifest, cargo_manifest_named, validate_dependencies};

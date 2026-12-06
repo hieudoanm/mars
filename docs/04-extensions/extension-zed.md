@@ -1,14 +1,12 @@
-
 # Zed companion
 
-Zed integration for Project Mars lives at `extensions/zed` and provides:
+Zed integration for Project Mars lives at `packages/extensions/editors/zed` and provides:
 
 - `.mars` file association and file icon
 - Tree-sitter syntax highlighting for the Project Mars notebook format, including
   embedded Rust and Markdown conventions
 - An MCP **context server** that launches `mars mcp serve`, exposing Project Mars
-  notebook, cell, and kernel tools to Zed's Agent Panel (requires the `mars`
-  CLI on `PATH`)
+  notebook, cell, and kernel tools to Zed's Agent Panel (requires the `mars` CLI on `PATH`)
 
 ## Current limitations
 
@@ -35,8 +33,7 @@ Or configure a Zed task to run `mars` on the current file.
 
 ## Future plans
 
-Full Zed notebook integration is planned but not yet implemented. The Project Mars
-roadmap includes a Zed extension that will provide:
+Full Zed notebook integration is planned but not yet implemented. The Project Mars roadmap includes a Zed extension that will provide:
 
 - Interactive Markdown and code cell editing in the Zed notebook interface
 - Run individual cells or the entire notebook
@@ -46,6 +43,4 @@ roadmap includes a Zed extension that will provide:
 - Persist execution counts and outputs in the `.mars` file
 - Export a notebook to HTML or Markdown through the Project Mars CLI
 
-In the meantime, use the VS Code extension or the desktop application for
-full notebook functionality. See the [VS Code extension](./extension-vscode.md) and
-[Getting started](../01-foundations/getting-started.md) documentation for more information.
+In the meantime, use the VS Code extension or the desktop application for full notebook functionality. See the [VS Code extension](./extension-vscode.md) and [Getting started](../01-foundations/getting-started.md) documentation for more information.
