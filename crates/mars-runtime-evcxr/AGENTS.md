@@ -1,6 +1,6 @@
 # mars-runtime-evcxr — Experimental Evcxr Backend
 
-Alternative `RuntimeBackend` implementation backed by the `evcxr` crate (pinned `=0.22.0`). Depends on `mars-core` and `mars-runtime`.
+Alternative `RuntimeBackend` implementation backed by the `evcxr` crate (pinned `=0.23.0`). Depends on `mars-core` and `mars-runtime`.
 
 ## Responsibilities
 
