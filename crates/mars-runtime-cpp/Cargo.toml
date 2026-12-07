@@ -7,7 +7,7 @@ edition.workspace = true
 mars-core = { path = "../mars-core" }
 mars-runtime = { path = "../mars-runtime" }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.156"
+serde_json = "=1.0.157"
 tempfile = "=3.27.0"
 which = "=8.0.7"
 uuid = { version = "=1.29.3", features = ["v4"] }
