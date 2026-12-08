@@ -111,7 +111,8 @@ release_target_triple() {
   case "$(uname -s)" in
     Linux)
       case "$(uname -m)" in
-        x86_64|amd64) echo "x86_64-unknown-linux-gnu" ;;
+        x86_64|amd64)   echo "x86_64-unknown-linux-gnu" ;;
+        arm64|aarch64)  echo "aarch64-unknown-linux-gnu" ;;
         *) return 1 ;;
       esac
       ;;
@@ -123,7 +124,11 @@ release_target_triple() {
       esac
       ;;
     MINGW*|MSYS*|CYGWIN*)
-      echo "x86_64-pc-windows-msvc"
+      case "$(uname -m)" in
+        x86_64|amd64)   echo "x86_64-pc-windows-msvc" ;;
+        arm64|aarch64)  echo "aarch64-pc-windows-msvc" ;;
+        *) return 1 ;;
+      esac
       ;;
     *)
       return 1
@@ -442,16 +447,15 @@ if [[ "$INSTALL_CLI" -eq 1 ]]; then
 
   if [[ "$RELEASE_MODE" -eq 1 ]]; then
     CLI_TMP="$(mktemp -d)"
-    if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* || "$(uname -s)" == CYGWIN* ]]; then
-      CLI_ASSET="cli-mars-x86_64-pc-windows-msvc.exe"
-    else
-      triple="$(release_target_triple)" || {
-        error "No prebuilt CLI for this platform ($(uname -s) $(uname -m))."
-        error "See $RELEASE_BASE/ for available assets."
-        exit 1
-      }
-      CLI_ASSET="cli-mars-${triple}"
-    fi
+    triple="$(release_target_triple)" || {
+      error "No prebuilt CLI for this platform ($(uname -s) $(uname -m))."
+      error "See $RELEASE_BASE/ for available assets."
+      exit 1
+    }
+    CLI_ASSET="cli-mars-${triple}"
+    case "$(uname -s)" in
+      MINGW*|MSYS*|CYGWIN*) CLI_ASSET="${CLI_ASSET}.exe" ;;
+    esac
     CLI_BINARY="$CLI_TMP/$CLI_ASSET"
     download_asset "$CLI_ASSET" "$CLI_BINARY"
     chmod +x "$CLI_BINARY"

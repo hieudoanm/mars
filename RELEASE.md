@@ -31,12 +31,14 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/mars/master/scripts/sh/in
 
 ### CLI (`mars` binary)
 
-| Platform            | Asset                                              |
-| ------------------- | -------------------------------------------------- |
-| Linux x86_64        | [cli-mars-x86_64-unknown-linux-gnu][cli-linux]     |
-| macOS Apple Silicon | [cli-mars-aarch64-apple-darwin][cli-macos-arm]     |
-| macOS Intel         | [cli-mars-x86_64-apple-darwin][cli-macos-intel]    |
-| Windows x64         | [cli-mars-x86_64-pc-windows-msvc.exe][cli-windows] |
+| Platform            | Asset                                                   |
+| ------------------- | ------------------------------------------------------- |
+| Linux x86_64        | [cli-mars-x86_64-unknown-linux-gnu][cli-linux]          |
+| Linux ARM64         | [cli-mars-aarch64-unknown-linux-gnu][cli-linux-arm]     |
+| macOS Apple Silicon | [cli-mars-aarch64-apple-darwin][cli-macos-arm]          |
+| macOS Intel         | [cli-mars-x86_64-apple-darwin][cli-macos-intel]         |
+| Windows x64         | [cli-mars-x86_64-pc-windows-msvc.exe][cli-windows]      |
+| Windows ARM64       | [cli-mars-aarch64-pc-windows-msvc.exe][cli-windows-arm] |
 
 The CLI is a single static-ish binary — no runtime dependencies beyond the language tools you actually use (`python3`, `Rscript`, `julia`, `clang++`/`g++`). Run `mars notebook doctor` to probe them.
 
@@ -46,6 +48,9 @@ Copy-paste downloads (`curl -fLO` saves the file under its release name):
 # Linux x86_64
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-unknown-linux-gnu
 
+# Linux ARM64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-unknown-linux-gnu
+
 # macOS — Apple Silicon
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-apple-darwin
 
@@ -54,6 +59,9 @@ curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x8
 
 # Windows x64 (in PowerShell use: curl.exe -fLO <url>)
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-pc-windows-msvc.exe
+
+# Windows ARM64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-pc-windows-msvc.exe
 ```
 
 ### Desktop app
@@ -173,9 +181,11 @@ Project Mars is pre-1.0 (`0.0.1`) — APIs and formats may change between releas
 [releases]: https://github.com/hieudoanm/mars/releases
 [blog]: https://hieudoanm.github.io/mars/blog/
 [cli-linux]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-unknown-linux-gnu
+[cli-linux-arm]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-unknown-linux-gnu
 [cli-macos-arm]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-apple-darwin
 [cli-macos-intel]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-apple-darwin
 [cli-windows]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-pc-windows-msvc.exe
+[cli-windows-arm]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-pc-windows-msvc.exe
 [dmg-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.dmg
 [appzip-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.app.zip
 [dmg-intel]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.dmg
