@@ -66,12 +66,14 @@ curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aa
 
 ### Desktop app
 
-| Platform            | Assets                                            |
-| ------------------- | ------------------------------------------------- |
-| macOS Apple Silicon | [.dmg][dmg-arm] · [.app.zip][appzip-arm]          |
-| macOS Intel         | [.dmg][dmg-intel] · [.app.zip][appzip-intel]      |
-| Linux x86_64        | [.deb][deb] · [.rpm][rpm] · [.AppImage][appimage] |
-| Windows x64         | [.msi][msi] · [NSIS setup (.exe)][nsis]           |
+| Platform            | Assets                                                        |
+| ------------------- | ------------------------------------------------------------- |
+| macOS Apple Silicon | [.dmg][dmg-arm] · [.app.zip][appzip-arm]                      |
+| macOS Intel         | [.dmg][dmg-intel] · [.app.zip][appzip-intel]                  |
+| Linux x86_64        | [.deb][deb] · [.rpm][rpm] · [.AppImage][appimage]             |
+| Linux ARM64         | [.deb][deb-arm] · [.rpm][rpm-arm] · [.AppImage][appimage-arm] |
+| Windows x64         | [.msi][msi] · [NSIS setup (.exe)][nsis]                       |
+| Windows ARM64       | [.msi][msi-arm] · [NSIS setup (.exe)][nsis-arm]               |
 
 The desktop app embeds the kernel — no separate CLI install needed. It hosts both products: Notebook (editor, LSP diagnostics, variable inspector, slides export) and Lab (dataset → train → ONNX).
 
@@ -91,9 +93,18 @@ curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mar
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.rpm
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.AppImage
 
+# Linux ARM64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.deb
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.rpm
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.AppImage
+
 # Windows x64 (in PowerShell use: curl.exe -fLO <url>)
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc.msi
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc-setup.exe
+
+# Windows ARM64
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-pc-windows-msvc.msi
+curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-pc-windows-msvc-setup.exe
 ```
 
 ### Extensions
@@ -193,8 +204,13 @@ Project Mars is pre-1.0 (`0.0.1`) — APIs and formats may change between releas
 [deb]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.deb
 [rpm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.rpm
 [appimage]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.AppImage
+[deb-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.deb
+[rpm-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.rpm
+[appimage-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-unknown-linux-gnu.AppImage
 [msi]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc.msi
 [nsis]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-pc-windows-msvc-setup.exe
+[msi-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-pc-windows-msvc.msi
+[nsis-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-pc-windows-msvc-setup.exe
 [vsix]: https://github.com/hieudoanm/mars/releases/latest/download/extension-vscode-mars.vsix
 [wasm]: https://github.com/hieudoanm/mars/releases/latest/download/extension-zed-mars.tar.gz
 [browser-v3]: https://github.com/hieudoanm/mars/releases/latest/download/extension-browser-mars-v3.zip

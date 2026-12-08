@@ -181,8 +181,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  desktop-quality:
-    name: Desktop - Quality
+  desktop-tauri-quality:
+    name: Desktop Tauri - Quality
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -226,10 +226,10 @@ jobs:
           flags: desktop
           fail_ci_if_error: false
 
-  desktop-e2e:
-    name: Desktop - E2E (tauri-driver)
+  desktop-tauri-e2e:
+    name: Desktop Tauri - E2E (tauri-driver)
     runs-on: ubuntu-latest
-    needs: desktop-quality
+    needs: desktop-tauri-quality
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -282,21 +282,23 @@ jobs:
           path: packages/desktop/e2e/artifacts
           if-no-files-found: ignore
 
-  desktop-build:
-    name: Desktop - Build (${{ matrix.os }})
+  desktop-tauri-build:
+    name: Desktop Tauri - Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     # Release bundles are only needed for the master-branch release job;
-    # PRs are covered by the `desktop-quality` job.
+    # PRs are covered by the `desktop-tauri-quality` job.
     if: github.event_name != 'pull_request'
-    needs: desktop-quality
+    needs: desktop-tauri-quality
     strategy:
       fail-fast: false
       matrix:
         os:
           - macos-latest
-          - macos-15-intel
+          - macos-26-intel
           - ubuntu-latest
+          - ubuntu-26.04-arm
           - windows-latest
+          - windows-11-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -368,10 +370,39 @@ jobs:
         working-directory: packages/desktop
         run: pnpm exec tauri build --bundles deb,rpm,appimage
 
+      - name: Rename Linux bundles for release
+        if: runner.os == 'Linux'
+        working-directory: target/release/bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.os }}" in
+            ubuntu-26.04-arm) triple=aarch64-unknown-linux-gnu ;;
+            *) triple=x86_64-unknown-linux-gnu ;;
+          esac
+          shopt -s nullglob
+          for f in deb/*.deb; do mv "$f" "deb/desktop-mars-${triple}.deb"; done
+          for f in rpm/*.rpm; do mv "$f" "rpm/desktop-mars-${triple}.rpm"; done
+          for f in appimage/*.AppImage; do mv "$f" "appimage/desktop-mars-${triple}.AppImage"; done
+
       - name: Build Windows bundles
         if: runner.os == 'Windows'
         working-directory: packages/desktop
         run: pnpm exec tauri build --bundles msi,nsis
+
+      - name: Rename Windows bundles for release
+        if: runner.os == 'Windows'
+        working-directory: target/release/bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.os }}" in
+            windows-11-arm) triple=aarch64-pc-windows-msvc ;;
+            *) triple=x86_64-pc-windows-msvc ;;
+          esac
+          shopt -s nullglob
+          for f in msi/*.msi; do mv "$f" "msi/desktop-mars-${triple}.msi"; done
+          for f in nsis/*-setup.exe; do mv "$f" "nsis/desktop-mars-${triple}-setup.exe"; done
 
       - name: Upload macOS artifacts
         if: runner.os == 'macOS'
@@ -651,7 +682,7 @@ jobs:
     needs:
       - cli-build
       - cli-coverage
-      - desktop-build
+      - desktop-tauri-build
       - extension-vscode
       - extension-zed
       - extension-jetbrains
@@ -719,11 +750,26 @@ jobs:
           # Artifacts keep their bundle subdirectories (deb/, rpm/, msi/, ...),
           # so match recursively and move results to the dist root.
           shopt -s nullglob globstar
-          for f in **/*.deb; do mv "$f" desktop-mars-x86_64-unknown-linux-gnu.deb; done
-          for f in **/*.rpm; do mv "$f" desktop-mars-x86_64-unknown-linux-gnu.rpm; done
-          for f in **/*.AppImage; do mv "$f" desktop-mars-x86_64-unknown-linux-gnu.AppImage; done
-          for f in **/*.msi; do mv "$f" desktop-mars-x86_64-pc-windows-msvc.msi; done
-          for f in **/*-setup.exe; do mv "$f" desktop-mars-x86_64-pc-windows-msvc-setup.exe; done
+          for f in **/*.deb; do
+            case "$(basename "$f")" in desktop-mars-*) continue;; esac
+            mv "$f" desktop-mars-x86_64-unknown-linux-gnu.deb
+          done
+          for f in **/*.rpm; do
+            case "$(basename "$f")" in desktop-mars-*) continue;; esac
+            mv "$f" desktop-mars-x86_64-unknown-linux-gnu.rpm
+          done
+          for f in **/*.AppImage; do
+            case "$(basename "$f")" in desktop-mars-*) continue;; esac
+            mv "$f" desktop-mars-x86_64-unknown-linux-gnu.AppImage
+          done
+          for f in **/*.msi; do
+            case "$(basename "$f")" in desktop-mars-*) continue;; esac
+            mv "$f" desktop-mars-x86_64-pc-windows-msvc.msi
+          done
+          for f in **/*-setup.exe; do
+            case "$(basename "$f")" in desktop-mars-*) continue;; esac
+            mv "$f" desktop-mars-x86_64-pc-windows-msvc-setup.exe
+          done
           for f in **/*.vsix; do mv "$f" extension-vscode-mars.vsix; done
           for f in **/*.tar.gz; do
             # `make package` already emits the canonical name; skip the
