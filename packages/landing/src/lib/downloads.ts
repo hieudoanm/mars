@@ -53,15 +53,11 @@ export const cliDownloads: DownloadItem[] = [
   },
 ];
 
-export const desktopDownloads: DownloadItem[] = [
+export const desktopX64Downloads: DownloadItem[] = [
   {
-    platform: 'macOS',
-    description: 'Apple Silicon and Intel builds',
+    platform: 'macOS (Intel)',
+    description: 'Intel Macs',
     links: [
-      {
-        label: 'Apple Silicon (.dmg)',
-        href: releaseDownloadUrl('desktop-mars-aarch64-apple-darwin.dmg'),
-      },
       {
         label: 'Intel (.dmg)',
         href: releaseDownloadUrl('desktop-mars-x86_64-apple-darwin.dmg'),
@@ -97,6 +93,19 @@ export const desktopDownloads: DownloadItem[] = [
       {
         label: 'AppImage',
         href: releaseDownloadUrl('desktop-mars-x86_64-unknown-linux-gnu.AppImage'),
+      },
+    ],
+  },
+];
+
+export const desktopArmDownloads: DownloadItem[] = [
+  {
+    platform: 'macOS (Apple Silicon)',
+    description: 'Apple Silicon Macs — M1 and later',
+    links: [
+      {
+        label: 'Apple Silicon (.dmg)',
+        href: releaseDownloadUrl('desktop-mars-aarch64-apple-darwin.dmg'),
       },
     ],
   },
@@ -157,6 +166,16 @@ export const browserExtensionDownloads: DownloadItem[] = [
       {
         label: 'MV2 (.zip)',
         href: releaseDownloadUrl('extension-browser-mars-v2.zip'),
+      },
+    ],
+  },
+  {
+    platform: 'Safari',
+    description: 'Safari on macOS — WebExtension build',
+    links: [
+      {
+        label: 'Safari (.zip)',
+        href: releaseDownloadUrl('extension-browser-mars-safari.zip'),
       },
     ],
   },

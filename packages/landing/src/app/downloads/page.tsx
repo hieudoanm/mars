@@ -8,7 +8,8 @@ import { repositoryUrl, siteUrl } from '@/lib/site';
 import {
   browserExtensionDownloads,
   cliDownloads,
-  desktopDownloads,
+  desktopArmDownloads,
+  desktopX64Downloads,
   extensionDownloads,
   type DownloadItem,
 } from '@/lib/downloads';
@@ -19,9 +20,9 @@ import {
   PiCode,
   PiTerminal,
   PiToolbox,
-  PiBrowser,
-  PiFire,
+  PiGoogleChromeLogo,
 } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 
 export const metadata: Metadata = {
   title: 'Downloads',
@@ -48,7 +49,8 @@ export const metadata: Metadata = {
 const sectionShell = 'mx-auto w-full max-w-shell px-6 max-sm-nav:px-4';
 
 const desktopIcons: Record<string, FC> = {
-  macOS: PiAppleLogo,
+  'macOS (Intel)': PiAppleLogo,
+  'macOS (Apple Silicon)': PiAppleLogo,
   Windows: PiWindowsLogo,
   Linux: PiLinuxLogo,
 };
@@ -60,8 +62,9 @@ const extensionIcons: Record<string, FC> = {
 };
 
 const browserExtensionIcons: Record<string, FC> = {
-  Chromium: PiBrowser,
-  Firefox: PiFire,
+  Chromium: PiGoogleChromeLogo,
+  Firefox: FaFirefox,
+  Safari: FaSafari,
 };
 
 const cliIcons: Record<string, FC> = {
@@ -177,9 +180,18 @@ const DownloadsPage: FC & NextPage = () => {
             </p>
           </div>
 
+          <DownloadGrid title='CLI' items={cliDownloads} icons={cliIcons} collapsibleLinks />
+
           <DownloadGrid
-            title='Desktop Application'
-            items={desktopDownloads}
+            title='Desktop (x86_64)'
+            items={desktopX64Downloads}
+            icons={desktopIcons}
+            collapsibleLinks
+          />
+
+          <DownloadGrid
+            title='Desktop (ARM)'
+            items={desktopArmDownloads}
             icons={desktopIcons}
             collapsibleLinks
           />
@@ -196,19 +208,17 @@ const DownloadsPage: FC & NextPage = () => {
             </code>
           </div>
 
-          <DownloadGrid title='CLI' items={cliDownloads} icons={cliIcons} collapsibleLinks />
-
           <DownloadGrid
-            title='Editor Extensions'
-            items={extensionDownloads}
-            icons={extensionIcons}
-          />
-
-          <DownloadGrid
-            title='Browser Extensions'
+            title='Browsers Extensions'
             items={browserExtensionDownloads}
             icons={browserExtensionIcons}
             collapsibleLinks
+          />
+
+          <DownloadGrid
+            title='Editors Extensions'
+            items={extensionDownloads}
+            icons={extensionIcons}
           />
 
           <div className='border-line-2 bg-panel-3 mt-12 rounded-xl border p-7'>
