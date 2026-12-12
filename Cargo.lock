@@ -3262,7 +3262,6 @@ dependencies = [
  "clap",
  "linfa",
  "linfa-clustering",
- "ndarray 0.16.1",
  "ndarray 0.17.2",
  "onnx-protobuf",
  "polars",
