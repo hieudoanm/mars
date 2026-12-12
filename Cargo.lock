@@ -3269,7 +3269,6 @@ dependencies = [
  "polars-lazy",
  "protobuf",
  "rand 0.10.5",
- "rand 0.8.8",
  "regex",
  "serde",
  "serde_json",
