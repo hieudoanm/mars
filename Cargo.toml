@@ -51,8 +51,8 @@ regex = "=1.13.2"
 sha2 = "=0.11.3"
 sqlx = { version = "=0.9.1", features = ["runtime-tokio", "sqlite", "chrono", "uuid", "json"] }
 tokio = { version = "=1.54.2", features = ["full"] }
-tracing = "=0.1.44"
-tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", features = ["env-filter"] }
 
 # onnx-protobuf 0.2.3 pins a protobuf-codegen 3.4 version check that rejects
 # protobuf 3.7.x; vendored copy relaxes the check to the workspace protobuf.
