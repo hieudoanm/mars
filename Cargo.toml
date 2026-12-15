@@ -58,3 +58,4 @@ tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
 # protobuf 3.7.x; vendored copy relaxes the check to the workspace protobuf.
 [patch.crates-io]
 onnx-protobuf = { path = "vendor/onnx-protobuf" }
+sqlx-sqlite = { path = "vendor/sqlx-sqlite" }
