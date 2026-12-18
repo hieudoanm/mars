@@ -50,7 +50,7 @@
     "rimraf": "6.1.5",
     "serve": "14.2.8",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   },
