@@ -1,25 +1,23 @@
-name: CI
+name: CI / Release
 
 on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: false
+        default: latest
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Release
-    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -156,28 +154,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          git push origin :refs/tags/latest || true
+          gh release delete ${{ inputs.tag }} --yes --cleanup-tag 2>/dev/null || true
+          git push origin :refs/tags/${{ inputs.tag }} || true
       - name: Create rolling release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create latest \
-            --title "Project Mars (latest)" \
+          gh release create ${{ inputs.tag }} \
+            --title "Project Mars (${{ inputs.tag }})" \
             --notes-file RELEASE.md \
             --prerelease=false
       - name: Upload desktop bundles to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          find dist -type f -name 'desktop-mars-*' -exec gh release upload latest {} --clobber \;
+          find dist -type f -name 'desktop-mars-*' -exec gh release upload ${{ inputs.tag }} {} --clobber \;
       - name: Upload CLI binaries to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          find dist -type f -name 'cli-mars-*' -exec gh release upload latest {} --clobber \;
+          find dist -type f -name 'cli-mars-*' -exec gh release upload ${{ inputs.tag }} {} --clobber \;
       - name: Upload extensions to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          find dist -type f -name 'extension-*' -exec gh release upload latest {} --clobber \;
+          find dist -type f -name 'extension-*' -exec gh release upload ${{ inputs.tag }} {} --clobber \;
