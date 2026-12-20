@@ -1,0 +1,66 @@
+name: CI / Browser Extensions
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension-browsers:
+    name: Extension - Browsers
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Type check
+        run: pnpm --filter @mars/browser run typecheck
+
+      - name: Lint
+        run: pnpm --filter @mars/browser run lint
+
+      - name: Test
+        run: pnpm --filter @mars/browser run test:coverage
+
+      - name: Build
+        run: pnpm --filter @mars/browser run build
+
+      - name: Package extension
+        run: pnpm --filter @mars/browser run package
+
+      # Requires macOS + Xcode — produces
+      # download/extension-browser-mars-safari.zip (ad-hoc signed).
+      - name: Package Safari extension
+        run: pnpm --filter @mars/browser run safari
+
+      - name: Upload extension artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-browser
+          path: packages/extensions/browsers/download/extension-browser-mars-*
+          if-no-files-found: error

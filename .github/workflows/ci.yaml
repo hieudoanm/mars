@@ -579,54 +579,6 @@ jobs:
           path: packages/extensions/editors/jetbrains/build/distributions/*.zip
           if-no-files-found: error
 
-  extension-browsers:
-    name: Extension - Browsers
-    # macOS is required for the Safari .appex packaging step (xcodebuild).
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Type check
-        run: pnpm --filter @mars/browser run typecheck
-
-      - name: Lint
-        run: pnpm --filter @mars/browser run lint
-
-      - name: Test
-        run: pnpm --filter @mars/browser run test:coverage
-
-      - name: Build
-        run: pnpm --filter @mars/browser run build
-
-      - name: Package extension
-        run: pnpm --filter @mars/browser run package
-
-      # Requires macOS + Xcode — produces
-      # download/extension-browser-mars-safari.zip (ad-hoc signed).
-      - name: Package Safari extension
-        run: pnpm --filter @mars/browser run safari
-
-      - name: Upload extension artifacts
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: extension-browser
-          path: packages/extensions/browsers/download/extension-browser-mars-*
-          if-no-files-found: error
-
   release:
     name: Release
     needs:
@@ -636,7 +588,6 @@ jobs:
       - extension-vscode
       - extension-zed
       - extension-jetbrains
-      - extension-browsers
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -644,48 +595,52 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
       - name: Download CLI artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           pattern: cli-mars-*
           path: dist
           merge-multiple: true
-
       - name: Download desktop artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           pattern: mars-desktop-*
           path: dist
           merge-multiple: true
-
       - name: Download VS Code extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-vscode-vsix
           path: dist
-
       - name: Download Zed extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-zed
           path: dist
-
       - name: Download JetBrains extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-jetbrains-plugin
           path: dist
-
-      - name: Download browser extension artifact
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: extension-browser
-          path: dist
-
+      - name: Download browser extension artifacts (ci-browsers-extensions)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-browsers-extensions.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-browsers-extensions run for ${sha}" >&2
+            exit 1
+          fi
+          gh run download "${run_id}" --name 'extension-browser' --dir dist
       - name: List release assets
         run: find dist -type f | sort
-
       # Tauri bundles and extension packages keep their build-time names
       # ("Project Mars_0.0.1_...", Linguae-style product names with spaces);
       # normalize everything to <component>-mars-<target>.<ext>. Glob by
@@ -733,14 +688,12 @@ jobs:
             mv "$f" "extension-jetbrains-mars-${version}.zip"
           done
           ls -1
-
       - name: Delete existing latest release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest || true
-
       - name: Create rolling release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -749,19 +702,16 @@ jobs:
             --title "Project Mars (latest)" \
             --notes-file RELEASE.md \
             --prerelease=false
-
       - name: Upload desktop bundles to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           find dist -type f -name 'desktop-mars-*' -exec gh release upload latest {} --clobber \;
-
       - name: Upload CLI binaries to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           find dist -type f -name 'cli-mars-*' -exec gh release upload latest {} --clobber \;
-
       - name: Upload extensions to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
