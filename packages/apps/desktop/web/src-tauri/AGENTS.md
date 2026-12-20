@@ -1,6 +1,6 @@
 # mars-tauri — desktop Rust host
 
-Scope: `packages/desktop/src-tauri/**`. Follow the repository-level `AGENTS.md` and `packages/desktop/AGENTS.md` first; these instructions describe the Tauri backend crate specifically.
+Scope: `packages/apps/desktop/web/src-tauri/**`. Follow the repository-level `AGENTS.md` and `packages/apps/desktop/web/AGENTS.md` first; these instructions describe the Tauri backend crate specifically.
 
 ## Responsibilities
 
@@ -14,7 +14,7 @@ language)` and lazily created via `kernel_for`; stdin writers, `python_options`,
   filesystem access — validate paths, stay inside checkpoint directories, and prefer `mars-document` (`load`, `save_atomic`) over raw file I/O.
 - `lab/` is a thin command layer over `mars-lab`; the `Database` `OnceCell`
   in `lab/mod.rs` is the single shared connection — do not open additional connections.
-- The frontend boundary is `packages/desktop/src/lib/kernelService.ts`:
+- The frontend boundary is `packages/apps/desktop/web/src/lib/kernelService.ts`:
   command names and argument casing must match on both sides.
 
 ## Conventions
@@ -43,7 +43,7 @@ Line and function coverage must stay at or above 80% — `make coverage-tauri` e
 
 Tests are integration tests under `tests/` (linking `mars_tauri_lib`) — do not add `#[cfg(test)]` modules inside `src/`. Anything a test exercises must be `pub` and reachable from the crate root (e.g. `pub mod notebook_files`).
 
-End-to-end coverage lives in `packages/desktop/e2e/` (`test:e2e:tauri` via `tauri-driver`, Linux/Windows only).
+End-to-end coverage lives in `packages/apps/desktop/web/e2e/` (`test:e2e:tauri` via `tauri-driver`, Linux/Windows only).
 
 ## Layout
 

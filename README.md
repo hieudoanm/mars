@@ -101,7 +101,7 @@ The repository is a Cargo workspace (`crates/`) plus a pnpm/Turborepo Node works
 | `mars-cli`                                                     | The `mars` binary (notebook, lab, kernel, mcp, tools)  |
 | `mars-mcp`                                                     | MCP server (JSON-RPC over stdio)                       |
 | `mars-lab`                                                     | Mars Lab core + SQLite repositories                    |
-| `mars-tauri` (`packages/desktop/src-tauri`)                    | Tauri host for the desktop app                         |
+| `mars-tauri` (`packages/apps/desktop/web/src-tauri`)           | Tauri host for the desktop app                         |
 
 Notable capabilities:
 
@@ -369,6 +369,6 @@ Contributions help cover development and distribution costs. Thank you for suppo
 [badge-rust]: https://img.shields.io/badge/rust-1.85%2B-orange.svg
 [link-rust]: https://github.com/hieudoanm/mars/blob/master/rust-toolchain.toml
 [badge-desktop]: https://img.shields.io/badge/desktop-Tauri%202-24c8d8.svg
-[link-desktop]: https://github.com/hieudoanm/mars/tree/master/packages/desktop
+[link-desktop]: https://github.com/hieudoanm/mars/tree/master/packages/apps/desktop/web
 [badge-mcp]: https://img.shields.io/badge/MCP-supported-8b5cf6.svg
 [link-mcp]: docs/02-platform/mcp.md

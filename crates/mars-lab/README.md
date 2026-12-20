@@ -28,7 +28,7 @@ Ported from `llm.rs` (`llm-core` + `llm-db`) and consolidated into a single crat
 ## Consumers
 
 - `mars lab …` CLI commands in `mars-cli` (`src/lab.rs`).
-- Tauri commands in `packages/desktop/src-tauri/src/lab.rs` powering the
+- Tauri commands in `packages/apps/desktop/web/src-tauri/src/lab.rs` powering the
   desktop Lab view.
 
 The crate has no HTTP or Tauri dependency, so the same code backs the CLI and the desktop app.

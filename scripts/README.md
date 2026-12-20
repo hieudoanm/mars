@@ -137,7 +137,7 @@ Captures the desktop UI screenshots used in the README into [`assets/demo/png/`]
 ./scripts/sh/screenshot.sh
 ```
 
-- Starts the Vite dev server for `packages/desktop`, then runs
+- Starts the Vite dev server for `packages/apps/desktop/web`, then runs
   [`scripts/js/screenshot.mjs`](js/screenshot.mjs).
 - The capture is driven by Playwright (a desktop dev dependency) and writes:
   - `desktop-welcome.png` (welcome screen and notebook welcome)
@@ -149,7 +149,7 @@ Captures the desktop UI screenshots used in the README into [`assets/demo/png/`]
 - Screenshots are captured at a **1280x640 ratio**.
 - The dev server starts on demand and stops when the script exits.
 - `MARS_SHOT_PORT` overrides the default port 4173.
-- Requires Node.js only — the script runs `npm install` in `packages/desktop`
+- Requires Node.js only — the script runs `npm install` in `packages/apps/desktop/web`
   if Playwright is missing. No Tauri build or Rust toolchain needed.
 
 ## ci/

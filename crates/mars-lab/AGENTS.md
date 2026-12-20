@@ -1,6 +1,6 @@
 # mars-lab — Machine Learning in Rust
 
-Core of Mars Lab: CSV → trained model → ONNX, in pure Rust. Ported from llm.rs (`llm-core` + `llm-db`, consolidated into one crate). Consumed by the `mars lab` CLI (`mars-cli/src/lab.rs`) and the desktop Tauri commands (`packages/desktop/src-tauri/src/lab.rs`). Keep it free of HTTP, Tauri, and CLI concerns — callers own transport and argument parsing.
+Core of Mars Lab: CSV → trained model → ONNX, in pure Rust. Ported from llm.rs (`llm-core` + `llm-db`, consolidated into one crate). Consumed by the `mars lab` CLI (`mars-cli/src/lab.rs`) and the desktop Tauri commands (`packages/apps/desktop/web/src-tauri/src/lab.rs`). Keep it free of HTTP, Tauri, and CLI concerns — callers own transport and argument parsing.
 
 ## Responsibilities
 

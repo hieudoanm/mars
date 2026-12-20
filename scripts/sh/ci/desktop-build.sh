@@ -7,7 +7,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-DESKTOP_DIR="$REPO_ROOT/packages/desktop"
+DESKTOP_DIR="$REPO_ROOT/packages/apps/desktop/web"
 cd "$DESKTOP_DIR"
 
 command -v cargo >/dev/null 2>&1 || {

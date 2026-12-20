@@ -195,5 +195,5 @@ Explore Project Mars's multi-language notebook platform:
 - [Getting started guide](/docs/getting-started)
 - [Runtime documentation](/docs/02-platform/runtime.md)
 - [CLI reference](/docs/02-platform/cli.md)
-- [Desktop application](packages/desktop)
+- [Desktop application](packages/apps/desktop/web)
 - [Extension guides](/docs/extension-vscode.md)

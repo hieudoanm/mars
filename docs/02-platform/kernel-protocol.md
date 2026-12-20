@@ -10,9 +10,9 @@ Inside the desktop app the layers are:
 React UI ──invoke()──> Tauri commands (src-tauri) ──> mars-kernel ──> mars-runtime
 ```
 
-- `packages/desktop/src/lib/kernelService.ts` is the single frontend boundary for
+- `packages/apps/desktop/web/src/lib/kernelService.ts` is the single frontend boundary for
   every Tauri command; components never call `invoke` directly.
-- `packages/desktop/src-tauri/src/lib.rs` registers typed commands that delegate
+- `packages/apps/desktop/web/src-tauri/src/lib.rs` registers typed commands that delegate
   to `mars-kernel`, which owns session lifecycle, execution requests, streaming events, cancellation, and timeouts.
 - `mars-runtime` executes cell code in an isolated subprocess (never in the
   host process) and returns typed `Output` values defined in `mars-core`.

@@ -122,7 +122,7 @@
     {
       "id": "cell-11",
       "cell_type": "markdown",
-      "source": "## Get started with Project Mars\n\nExplore Project Mars's multi-language notebook platform:\n\n- [Getting started guide](/docs/getting-started)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n- [CLI reference](/docs/02-platform/cli.md)\n- [Desktop application](packages/desktop)\n- [Extension guides](/docs/extension-vscode.md)",
+      "source": "## Get started with Project Mars\n\nExplore Project Mars's multi-language notebook platform:\n\n- [Getting started guide](/docs/getting-started)\n- [Runtime documentation](/docs/02-platform/runtime.md)\n- [CLI reference](/docs/02-platform/cli.md)\n- [Desktop application](packages/apps/desktop/web)\n- [Extension guides](/docs/extension-vscode.md)",
       "metadata": {},
       "outputs": []
     }

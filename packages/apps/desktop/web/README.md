@@ -16,7 +16,7 @@ The Project Mars desktop application is the primary notebook experience for Proj
 - Provide CodeMirror Rust/Markdown editing, diagnostics, completion,
   bracket-matching, folding, keyboard shortcuts, undo/redo, autosave, and an unsaved-change confirmation flow.
 
-The default `replay` runtime recompiles accumulated successful code in a separate process. This preserves bindings between cells without running notebook code inside the desktop application process. Earlier side effects are replayed; see the root [runtime documentation](../../docs/02-platform/runtime.md) for the trade-offs and experimental Evcxr option.
+The default `replay` runtime recompiles accumulated successful code in a separate process. This preserves bindings between cells without running notebook code inside the desktop application process. Earlier side effects are replayed; see the root [runtime documentation](../../../../docs/02-platform/runtime.md) for the trade-offs and experimental Evcxr option.
 
 ## Requirements
 
@@ -82,7 +82,7 @@ pnpm --filter @mars/desktop tauri build
 ## Project layout
 
 ```text
-packages/desktop/
+packages/apps/desktop/web/
 ├── src/              React UI, hooks, typed frontend services, and unit tests
 ├── src-tauri/        Tauri host and typed commands backed by Project Mars crates
 ├── public/           Packaged web assets and metadata

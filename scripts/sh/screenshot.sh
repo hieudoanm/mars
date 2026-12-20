@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Capture Project Mars desktop UI screenshots into assets/demo/png/.
 #
-# Starts the Vite dev server for packages/desktop, then delegates the actual
+# Starts the Vite dev server for packages/apps/desktop/web, then delegates the actual
 # capture to scripts/js/screenshot.mjs (Playwright). Screenshots are written at
 # a 1280x640 ratio (2560x1280 px at 2x DPR). Requires Node.js and the desktop
 # dependencies installed (pnpm install --filter @mars/desktop, or npm install
-# in packages/desktop). No Tauri build or Rust toolchain is needed.
+# in packages/apps/desktop/web). No Tauri build or Rust toolchain is needed.
 #
 # Usage: ./scripts/sh/screenshot.sh
 # Env:   MARS_SHOT_PORT  dev-server port (default 4173)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-DESKTOP="$ROOT/packages/desktop"
+DESKTOP="$ROOT/packages/apps/desktop/web"
 OUT="$ROOT/assets/demo/png"
 PORT="${MARS_SHOT_PORT:-4173}"
 BASE="http://127.0.0.1:$PORT"

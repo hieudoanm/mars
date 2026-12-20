@@ -51,14 +51,14 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-coverage-desktop
-          path: packages/desktop/coverage/
+          path: packages/apps/desktop/web/coverage/
           if-no-files-found: warn
 
       - name: Upload desktop coverage to Codecov
         if: always()
         uses: codecov/codecov-action@v7.1.1
         with:
-          files: packages/desktop/coverage/lcov.info
+          files: packages/apps/desktop/web/coverage/lcov.info
           flags: desktop
           fail_ci_if_error: false
   desktop-tauri-e2e:
@@ -99,14 +99,14 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build Tauri app (no bundles)
-        working-directory: packages/desktop
+        working-directory: packages/apps/desktop/web
         run: pnpm exec tauri build --no-bundle
 
       - name: Install tauri-driver
         run: cargo install tauri-driver --locked
 
       - name: Run tauri-driver e2e suite
-        working-directory: packages/desktop
+        working-directory: packages/apps/desktop/web
         run: xvfb-run -a pnpm run test:e2e:tauri
 
       - name: Upload e2e artifacts
@@ -114,7 +114,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-e2e-desktop
-          path: packages/desktop/e2e/artifacts
+          path: packages/apps/desktop/web/e2e/artifacts
           if-no-files-found: ignore
   desktop-tauri-build:
     name: Desktop Tauri - Build (${{ matrix.os }})
@@ -166,7 +166,7 @@ jobs:
 
       - name: Build macOS bundles
         if: runner.os == 'macOS'
-        working-directory: packages/desktop
+        working-directory: packages/apps/desktop/web
         run: pnpm exec tauri build --bundles app,dmg
 
       - name: Zip macOS app bundle
@@ -201,7 +201,7 @@ jobs:
 
       - name: Build Linux bundles
         if: runner.os == 'Linux'
-        working-directory: packages/desktop
+        working-directory: packages/apps/desktop/web
         run: pnpm exec tauri build --bundles deb,rpm,appimage
 
       - name: Rename Linux bundles for release
@@ -221,7 +221,7 @@ jobs:
 
       - name: Build Windows bundles
         if: runner.os == 'Windows'
-        working-directory: packages/desktop
+        working-directory: packages/apps/desktop/web
         run: pnpm exec tauri build --bundles msi,nsis
 
       - name: Rename Windows bundles for release

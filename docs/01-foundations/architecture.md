@@ -58,7 +58,7 @@ mars-runtime ---> isolated rustc/Cargo child process ---> captured outputs
 
 The CLI bypasses the desktop transport but uses the same document, runtime, Jupyter, and renderer crates. The desktop uses Tauri as an adapter rather than placing business logic in the Tauri command handlers.
 
-- `packages/desktop` provides the Tauri/React editor. Its UI orchestration is
+- `packages/apps/desktop/web` provides the Tauri/React editor. Its UI orchestration is
   separated from domain operations: `useNotebookEditor.ts` owns notebook state, selection, history, and mutations; `useNotebookPersistence.ts` owns file state, autosave, and close/open flows; `useKernelExecution.ts` owns runtime execution; and `useNotebookExecutionCommands.ts` owns derived run ranges. `useEditorPreferences.ts` owns persisted editor settings, `notebookOperations.ts` contains pure cell mutations, `kernelService.ts` owns Tauri kernel/file calls, `useKeyboardShortcuts.ts` owns command-mode shortcuts, `diagnostics.ts` translates compiler locations for CodeMirror, and `OutputView.tsx` owns rich output rendering.
 - The optional `packages/extensions/editors/vscode` extension is a thin editor adapter. It provides
   syntax recognition, cell navigation, and CLI-backed preview/export while keeping execution and persistence in Project Mars itself.

@@ -1,7 +1,7 @@
 default_language_version:
   python: python3
 
-exclude: ^(target/|packages/desktop/node_modules/|packages/extensions/editors/vscode/node_modules/|packages/desktop/dist/|packages/extensions/editors/vscode/.*\.vsix$)
+exclude: ^(target/|packages/apps/desktop/web/node_modules/|packages/extensions/editors/vscode/node_modules/|packages/apps/desktop/web/dist/|packages/extensions/editors/vscode/.*\.vsix$)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -43,7 +43,7 @@ repos:
         name: desktop TypeScript build
         entry: npm run build
         language: system
-        files: ^packages/desktop/(src/|index\.html|package(-lock)?\.json|vite\.config\.ts)
+        files: ^packages/apps/desktop/web/(src/|index\.html|package(-lock)?\.json|vite\.config\.ts)
         pass_filenames: false
         require_serial: true
 

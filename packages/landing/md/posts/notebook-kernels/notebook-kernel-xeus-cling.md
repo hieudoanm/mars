@@ -156,6 +156,6 @@ As C++ continues to be important for high-performance computing and systems prog
 ## Get Started
 
 - [Project Mars C++ Runtime](docs/02-platform/runtime-cpp.md) - C++ execution documentation
-- [Project Mars Desktop App](packages/desktop) - Native application
+- [Project Mars Desktop App](packages/apps/desktop/web) - Native application
 - [Project Mars CLI](docs/02-platform/cli.md) - Command-line interface
 - [Getting Started](docs/01-foundations/getting-started.md) - First notebook tutorial

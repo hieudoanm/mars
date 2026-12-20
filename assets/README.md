@@ -110,7 +110,7 @@ Requires `rsvg-convert` (librsvg): `brew install librsvg` on macOS, `apt install
 - **README.md** — logo `branding/svg/logo.svg`, OG banner `branding/png/og.png`,
   Demo section images from `demo/png/`, language icons from `icons/languages/svg/`
 - **Landing site** — package-local copies under `packages/landing/src/assets/`
-- **Desktop app** — package-local copies under `packages/desktop/src/assets/`
+- **Desktop app** — package-local copies under `packages/apps/desktop/web/src/assets/`
 - **VS Code extension** — package-local copies under `packages/extensions/editors/vscode/assets/`
 - **Docs** — see [`docs/06-appendix/branding.md`](../docs/06-appendix/branding.md)
 

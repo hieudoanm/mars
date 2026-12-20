@@ -1,6 +1,6 @@
 # mars-tauri — Project Mars desktop host
 
-Tauri 2 Rust backend for the Project Mars desktop app (`packages/desktop`). It owns everything the React frontend must not: filesystem access, kernel lifecycle, LSP sessions, and Mars Lab persistence. The frontend stays thin — all notebook mutations go through `mars-document`, all execution through `mars-kernel`, all rendering through `mars-renderer`.
+Tauri 2 Rust backend for the Project Mars desktop app (`packages/apps/desktop/web`). It owns everything the React frontend must not: filesystem access, kernel lifecycle, LSP sessions, and Mars Lab persistence. The frontend stays thin — all notebook mutations go through `mars-document`, all execution through `mars-kernel`, all rendering through `mars-renderer`.
 
 ## Responsibilities
 
@@ -47,9 +47,9 @@ The crate is a workspace member, so workspace-wide cargo commands compile it and
 - Kernel state is process-local and keyed by `(session, language)` — do not
   recreate kernels from unrelated UI state.
 - Argument casing must match the frontend callers in
-  `packages/desktop/src/lib/kernelService.ts` (camelCase ↔ snake_case via serde/tauri conventions).
+  `packages/apps/desktop/web/src/lib/kernelService.ts` (camelCase ↔ snake_case via serde/tauri conventions).
 - Validate paths and collisions in Rust; the renderer is untrusted input.
-- See `packages/desktop/AGENTS.md` for the frontend-side contract.
+- See `packages/apps/desktop/web/AGENTS.md` for the frontend-side contract.
 
 ## Layout
 

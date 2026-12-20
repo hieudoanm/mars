@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Path to the compiled Tauri binary under test. Override with
 // MARS_TAURI_APP when running against a different build (e.g. debug).
 const application =
-  process.env.MARS_TAURI_APP ?? path.resolve(__dirname, '../../target/release/mars-tauri');
+  process.env.MARS_TAURI_APP ?? path.resolve(__dirname, '../../../../target/release/mars-tauri');
 
 export const config: WebdriverIO.Config = {
   runner: 'local',

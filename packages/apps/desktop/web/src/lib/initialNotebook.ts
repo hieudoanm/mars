@@ -1,5 +1,5 @@
 import type { Notebook, NotebookCell } from '../types/types';
-import languageTourRaw from '../../../../packages/landing/mars/posts/languages/language-rust.mars?raw';
+import languageTourRaw from '../../../../../../packages/landing/mars/posts/languages/language-rust.mars?raw';
 
 const FALLBACK_NOTEBOOK: Notebook = {
   format_version: 2,

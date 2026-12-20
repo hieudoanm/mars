@@ -1,7 +1,7 @@
 packages:
   - packages/extensions/browsers
   - packages/extensions/editors/vscode
-  - packages/desktop
+  - packages/apps/desktop/web
   - packages/landing
 
 onlyBuiltDependencies:

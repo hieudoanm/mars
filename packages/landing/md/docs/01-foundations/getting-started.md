@@ -142,7 +142,7 @@ The desktop app provides the full notebook experience:
 Launch the desktop app:
 
 ```bash
-cd packages/desktop
+cd packages/apps/desktop/web
 npm run tauri dev
 ```
 

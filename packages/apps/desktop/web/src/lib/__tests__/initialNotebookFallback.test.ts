@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../../../../packages/landing/mars/posts/languages/language-rust.mars?raw', () => ({
-  default: 'not valid json',
-}));
+vi.mock(
+  '../../../../../../../packages/landing/mars/posts/languages/language-rust.mars?raw',
+  () => ({
+    default: 'not valid json',
+  }),
+);
 
 import { createInitialNotebook } from '../initialNotebook';
 
