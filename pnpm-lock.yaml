@@ -276,8 +276,8 @@ importers:
         specifier: 4.0.1
         version: 4.0.1(supports-color@8.1.1)
       vega-embed:
-        specifier: 7.5.0
-        version: 7.5.0(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0)
+        specifier: 8.0.0
+        version: 8.0.0(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0)
     devDependencies:
       '@codemirror/autocomplete':
         specifier: 6.20.4
@@ -3869,9 +3869,6 @@ packages:
     resolution: {integrity: sha512-kNFPyjhh5cKjrUltxs+wFx+ZkbRaxxmZ+X0ZU31SOsxCEtP9VPgtq2teZw1DebupL5GmDaNQ6yKMMVcM41iqDg==}
     engines: {node: '>=8.6.0'}
 
-  fast-json-patch@3.1.1:
-    resolution: {integrity: sha512-vf6IHUX2SBcA+5/+4883dsIjpBTqmfBjmYiWK1savxQmFk4JfBMLa7ynTYOs1Rolp/T1betJxHiGD3g1Mn8lUQ==}
-
   fast-json-patch@3.1.2:
     resolution: {integrity: sha512-Dhr5mVii8hIvjkp0Xdrun9B3GlXe3j+L4Ymv8J0h3Di996xoBi8qSDQ/sqSNKZd1NEqx55ZfcseG1MphW7MkHg==}
 
@@ -6329,8 +6326,8 @@ packages:
   vega-dataflow@6.1.3:
     resolution: {integrity: sha512-ac51FLdYT8XAcDaHt3bQtVAR3UFdKfPMQBhjvBMXp69mdeq2ERfM1u9CUyDQAVZJylkIbWEwDnsp72tIwenPUA==}
 
-  vega-embed@7.5.0:
-    resolution: {integrity: sha512-yMWESpohQ/l9UIRtjZSC73pMjQfaxJSxBc77TFfvWU5ppczdqclyidWK0+hM62uaY+hx4x8TDgFJbwG+MbyGUQ==}
+  vega-embed@8.0.0:
+    resolution: {integrity: sha512-dP0DfeevnqXhqKH4MYL3UUb6hxamLmGDuKE5t4PWSBKiuyVFHquAvIrVyI3R4J9MYO0kPG2Pe40nn+mWPHHpMw==}
     peerDependencies:
       vega: '*'
       vega-lite: '*'
@@ -6411,8 +6408,8 @@ packages:
   vega-time@3.3.0:
     resolution: {integrity: sha512-bm9uMPrGIPQ52jD3Ltr6gUspogDtO0G8pEzLKvLySX84reeShHTH6jOd9YXwISNfuS4LT+cmPr9Ct6TMgvPMOA==}
 
-  vega-tooltip@1.1.1:
-    resolution: {integrity: sha512-slc09Cd+r4RECeHfIsoSTXUfCIJdX6rL0KtJz+fxgejdTAUQJ/eCGZIL83lWTpaY6kWH6ggs9vkK9YaYJWkyhQ==}
+  vega-tooltip@2.0.1:
+    resolution: {integrity: sha512-xvZdk9gJl8nixZinua8u5vLwavoAJHeOBD1OaP+dadyzTeK4MFZxglKObt5lBhv16NqYmtw0Z19ommxD0p/Z7Q==}
 
   vega-transforms@5.2.2:
     resolution: {integrity: sha512-0vlu/36sBbHKw4dN/7BKCUPOzXc2oYObRxGMcROFLk+BwfjE/cqtfuXbLHzOinXtfLOhblmT0Agx+BSYXN8k/Q==}
@@ -10386,8 +10383,6 @@ snapshots:
       merge2: 1.4.1
       micromatch: 4.0.8
 
-  fast-json-patch@3.1.1: {}
-
   fast-json-patch@3.1.2: {}
 
   fast-json-stable-stringify@2.1.0: {}
@@ -13400,9 +13395,9 @@ snapshots:
       vega-loader: 5.1.3
       vega-util: 2.1.3
 
-  vega-embed@7.5.0(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0):
+  vega-embed@8.0.0(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0):
     dependencies:
-      fast-json-patch: 3.1.1
+      fast-json-patch: 3.1.2
       json-stringify-pretty-compact: 4.0.0
       semver: 7.8.6
       tslib: 2.9.1
@@ -13411,7 +13406,7 @@ snapshots:
       vega-lite: 6.5.0(vega@6.4.0)
       vega-schema-url-parser: 3.0.2
       vega-themes: 3.0.0(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0)
-      vega-tooltip: 1.1.1
+      vega-tooltip: 2.0.1
 
   vega-encode@5.2.2:
     dependencies:
@@ -13569,8 +13564,9 @@ snapshots:
       d3-time: 3.1.0
       vega-util: 2.1.3
 
-  vega-tooltip@1.1.1:
+  vega-tooltip@2.0.1:
     dependencies:
+      vega-typings: 2.3.0
       vega-util: 2.1.3
 
   vega-transforms@5.2.2:
