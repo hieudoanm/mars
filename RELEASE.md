@@ -68,8 +68,8 @@ curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aa
 
 | Platform            | Assets                                                        |
 | ------------------- | ------------------------------------------------------------- |
-| macOS Apple Silicon | [.dmg][dmg-arm] · [.app.zip][appzip-arm]                      |
-| macOS Intel         | [.dmg][dmg-intel] · [.app.zip][appzip-intel]                  |
+| macOS Apple Silicon | [.dmg][dmg-arm]                                               |
+| macOS Intel         | [.dmg][dmg-intel]                                             |
 | Linux x86_64        | [.deb][deb] · [.rpm][rpm] · [.AppImage][appimage]             |
 | Linux ARM64         | [.deb][deb-arm] · [.rpm][rpm-arm] · [.AppImage][appimage-arm] |
 | Windows x64         | [.msi][msi] · [NSIS setup (.exe)][nsis]                       |
@@ -82,11 +82,9 @@ Copy-paste downloads:
 ```sh
 # macOS — Apple Silicon
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.dmg
-curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.app.zip
 
 # macOS — Intel
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.dmg
-curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.app.zip
 
 # Linux x86_64
 curl -fLO https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.deb
@@ -198,9 +196,7 @@ Project Mars is pre-1.0 (`0.0.1`) — APIs and formats may change between releas
 [cli-windows]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-x86_64-pc-windows-msvc.exe
 [cli-windows-arm]: https://github.com/hieudoanm/mars/releases/latest/download/cli-mars-aarch64-pc-windows-msvc.exe
 [dmg-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.dmg
-[appzip-arm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-aarch64-apple-darwin.app.zip
 [dmg-intel]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.dmg
-[appzip-intel]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-apple-darwin.app.zip
 [deb]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.deb
 [rpm]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.rpm
 [appimage]: https://github.com/hieudoanm/mars/releases/latest/download/desktop-mars-x86_64-unknown-linux-gnu.AppImage

@@ -159,7 +159,7 @@ mars lab algorithms --task classification   # Mars Lab catalogue
 
 ### B. Desktop users
 
-Download the installer for your OS from [Releases](https://github.com/hieudoanm/mars/releases/latest) (`.dmg`/`.app.zip` for macOS, `.deb`/`.rpm`/`.AppImage` for Linux, `.msi`/NSIS `.exe` for Windows), or install prebuilt via `./scripts/sh/install.sh --release --desktop`. Supported hosts: macOS, Linux, Windows.
+Download the installer for your OS from [Releases](https://github.com/hieudoanm/mars/releases/latest) (`.dmg` for macOS, `.deb`/`.rpm`/`.AppImage` for Linux, `.msi`/NSIS `.exe` for Windows), or install prebuilt via `./scripts/sh/install.sh --release --desktop`. Supported hosts: macOS, Linux, Windows.
 
 > **macOS note:** desktop builds are unsigned — right-click → **Open** on first
 > launch, or `xattr -dr com.apple.quarantine /Applications/Project\ Mars.app`.

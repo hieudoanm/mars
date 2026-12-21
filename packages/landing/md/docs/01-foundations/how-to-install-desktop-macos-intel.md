@@ -25,16 +25,6 @@ The script detects your platform and downloads the matching release asset.
 2. Open the `.dmg` and drag **Project Mars.app** into `/Applications`.
 3. Eject the disk image and launch Project Mars from `/Applications`.
 
-## Option 2: zipped app bundle
-
-If the `.dmg` does not work, download `desktop-mars-x86_64-apple-darwin.app.zip` instead, unzip it, and move
-**Project Mars.app** to `/Applications`:
-
-```sh
-unzip desktop-mars-x86_64-apple-darwin.app.zip
-mv "Project Mars.app" /Applications/   # adjust to the unzipped name
-```
-
 ## First launch (Gatekeeper)
 
 The app is unsigned, so macOS may block the first launch. Either right-click
