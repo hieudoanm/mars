@@ -47,7 +47,7 @@
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "serve": "14.2.8",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
