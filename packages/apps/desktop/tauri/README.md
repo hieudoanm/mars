@@ -82,7 +82,7 @@ pnpm --filter @mars/desktop tauri build
 ## Project layout
 
 ```text
-packages/apps/desktop/web/
+packages/apps/desktop/tauri/
 ├── src/              React UI, hooks, typed frontend services, and unit tests
 ├── src-tauri/        Tauri host and typed commands backed by Project Mars crates
 ├── public/           Packaged web assets and metadata

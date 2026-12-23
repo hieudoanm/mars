@@ -37,7 +37,7 @@ The workspace package names are:
 
 | Package         | Directory                            | Main commands                                |
 | --------------- | ------------------------------------ | -------------------------------------------- |
-| `@mars/desktop` | `packages/apps/desktop/web`          | `dev`, `build`, `check`, `test:e2e`, `tauri` |
+| `@mars/desktop` | `packages/apps/desktop/tauri`        | `dev`, `build`, `check`, `test:e2e`, `tauri` |
 | `@mars/vscode`  | `packages/extensions/editors/vscode` | `check`, `build`, `compile`, `package`       |
 | `@mars/landing` | `packages/landing`                   | `dev`, `build`, `check`, `serve`             |
 
@@ -51,7 +51,7 @@ pnpm turbo run package --filter=@mars/vscode
 
 Use `pnpm run dev` for parallel development servers. The landing page (Next.js) and desktop Vite servers are long-running tasks; stop them with the terminal session that started them.
 
-Use `npm run tauri dev` from `packages/apps/desktop/web` for the native application. The Playwright smoke tests run against Vite; native Tauri launch tests require a platform WebDriver setup. Do not treat browser-only tests as native desktop validation.
+Use `npm run tauri dev` from `packages/apps/desktop/tauri` for the native application. The Playwright smoke tests run against Vite; native Tauri launch tests require a platform WebDriver setup. Do not treat browser-only tests as native desktop validation.
 
 ### Platform prerequisites
 

@@ -4,7 +4,7 @@ set -Eeuo pipefail
 export NODE_NO_WARNINGS=1
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-DESKTOP_DIR="$REPO_ROOT/packages/apps/desktop/web"
+DESKTOP_DIR="$REPO_ROOT/packages/apps/desktop/tauri"
 VSCODE_DIR="$REPO_ROOT/packages/extensions/editors/vscode"
 ZED_DIR="$REPO_ROOT/packages/extensions/editors/zed"
 JETBRAINS_DIR="$REPO_ROOT/packages/extensions/editors/jetbrains"

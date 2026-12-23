@@ -287,7 +287,7 @@ See individual extension directories for contribution guidelines and development
 For the full interactive notebook experience with multi-language support, LSP integration, and rich UI features, consider using the **Project Mars desktop application**:
 
 ```bash
-cd packages/apps/desktop/web
+cd packages/apps/desktop/tauri
 npm install
 npm run tauri dev
 ```

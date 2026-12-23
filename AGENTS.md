@@ -25,7 +25,7 @@ mars/
 │   ├── mars-mcp/            # MCP server (JSON-RPC over stdio)
 │   └── mars-lab/            # Mars Lab core + SQLite repositories
 ├── packages/
-│   ├── desktop/             # Tauri 2 + React desktop app (Notebook + Lab)
+│   ├── apps/desktop/tauri/  # Tauri 2 + React desktop app (Notebook + Lab)
 │   ├── landing/             # Next.js static site + blog + docs
 │   └── extensions/          # VS Code, Zed, JetBrains, browser integrations
 ├── vendor/onnx-protobuf/    # Vendored patch (protobuf 3.7.x compat)

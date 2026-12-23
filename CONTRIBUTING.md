@@ -58,7 +58,7 @@ pnpm --filter @mars/desktop dev
 Run the native Tauri application:
 
 ```bash
-cd packages/apps/desktop/web
+cd packages/apps/desktop/tauri
 npm run tauri dev
 ```
 
@@ -127,7 +127,7 @@ They do not launch the native Tauri shell. Native launch, save/reopen, dialog, a
 
 Keep document management, execution, protocol, rendering, and UI logic in their respective crates or application layers. Do not put persistence or runtime behavior in React components.
 
-Before submitting a change, update `README.md`, `AGENTS.md`, `docs/ROADMAP.md`, or the relevant document when behavior or limitations change — including the per-crate `AGENTS.md`/`README.md` files under `crates/` and `packages/apps/desktop/web/AGENTS.md` for desktop changes. Add focused tests for new runtime, format, protocol, or conversion behavior.
+Before submitting a change, update `README.md`, `AGENTS.md`, `docs/ROADMAP.md`, or the relevant document when behavior or limitations change — including the per-crate `AGENTS.md`/`README.md` files under `crates/` and `packages/apps/desktop/tauri/AGENTS.md` for desktop changes. Add focused tests for new runtime, format, protocol, or conversion behavior.
 
 When changing a public format or command:
 

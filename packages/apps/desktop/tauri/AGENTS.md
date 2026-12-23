@@ -1,6 +1,6 @@
 # Project Mars desktop application
 
-Scope: `packages/apps/desktop/web/**`. Follow the repository-level `AGENTS.md` first; these instructions describe the Tauri desktop client specifically.
+Scope: `packages/apps/desktop/tauri/**`. Follow the repository-level `AGENTS.md` first; these instructions describe the Tauri desktop client specifically.
 
 ## Architecture and ownership
 

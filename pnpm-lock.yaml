@@ -207,7 +207,7 @@ importers:
         specifier: 2.11.17
         version: 2.11.17
 
-  packages/apps/desktop/web:
+  packages/apps/desktop/tauri:
     dependencies:
       '@codemirror/lang-markdown':
         specifier: 6.5.3

@@ -18,7 +18,7 @@ pnpm exec turbo run check
 pnpm exec turbo run build
 pnpm run desktop:e2e
 
-cd packages/apps/desktop/web
+cd packages/apps/desktop/tauri
 npm run tauri info
 npm run tauri build
 ```
@@ -27,13 +27,13 @@ The browser tests validate the Vite/React surface. They do not prove that a nati
 
 ## Building desktop artifacts
 
-From `packages/apps/desktop/web`, build the platform-native bundle:
+From `packages/apps/desktop/tauri`, build the platform-native bundle:
 
 ```bash
 npm run tauri build
 ```
 
-Tauri writes artifacts under `packages/apps/desktop/web/src-tauri/target/release/bundle/`. The exact formats depend on the host and configured Tauri targets:
+Tauri writes artifacts under `packages/apps/desktop/tauri/src-tauri/target/release/bundle/`. The exact formats depend on the host and configured Tauri targets:
 
 - macOS: `.app` and, when configured, `.dmg`
 - Linux: distribution-specific bundles such as `.AppImage`, `.deb`, or `.rpm`
@@ -61,7 +61,7 @@ Do not publish unsigned artifacts as an official release. Configure platform sig
 
 ## Versioning
 
-Keep the application version in `packages/apps/desktop/web/src-tauri/tauri.conf.json` and the package version in `packages/apps/desktop/web/package.json` aligned for a desktop release. Update the workspace/crate version when publishing Rust packages. Record user-visible changes in the release notes and update `docs/ROADMAP.md` when the supported workflow changes.
+Keep the application version in `packages/apps/desktop/tauri/src-tauri/tauri.conf.json` and the package version in `packages/apps/desktop/tauri/package.json` aligned for a desktop release. Update the workspace/crate version when publishing Rust packages. Record user-visible changes in the release notes and update `docs/ROADMAP.md` when the supported workflow changes.
 
 ## Artifact verification
 
