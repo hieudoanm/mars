@@ -16,165 +16,6 @@ pub(crate) fn parse_timestamp(raw: &str) -> DateTime<Utc> {
         .unwrap_or_else(|_| Utc::now())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::domain::ColumnPreview;
-    use chrono::{DateTime, Utc};
-    use uuid::Uuid;
-
-    #[test]
-    fn timestamp_roundtrip() {
-        let dt = DateTime::parse_from_rfc3339("2025-06-15T12:30:45Z")
-            .unwrap()
-            .with_timezone(&Utc);
-        let encoded = timestamp(dt);
-        assert!(encoded.contains("2025-06-15T12:30:45"));
-        let decoded = parse_timestamp(&encoded);
-        assert_eq!(decoded, dt);
-    }
-
-    #[test]
-    fn timestamp_invalid_falls_back_to_now() {
-        let now = timestamp(Utc::now());
-        assert!(now.contains('+') || now.ends_with('Z'));
-    }
-
-    #[test]
-    fn optional_timestamp_none_returns_none() {
-        assert!(optional_timestamp(None).is_none());
-    }
-
-    #[test]
-    fn optional_timestamp_present_parses() {
-        assert!(optional_timestamp(Some("2025-06-15T00:00:00Z")).is_some());
-        assert!(optional_timestamp(Some("not-a-date")).is_some());
-    }
-
-    #[test]
-    fn encode_decode_dataset_row() {
-        let preview = ColumnPreview {
-            name: "age".to_string(),
-            inferred_dtype: "numeric".to_string(),
-            null_count: 0,
-            sample_values: vec![serde_json::json!(25)],
-        };
-        let ds = DatasetRow {
-            id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
-            original_filename: "data.csv".to_string(),
-            sha256: "abc".to_string(),
-            byte_size: 100,
-            storage_key: "key1".to_string(),
-            columns: serde_json::to_string(&vec![preview]).unwrap(),
-            row_count: 10,
-            created_at: "2025-06-15T10:00:00Z".to_string(),
-        };
-        let domain: crate::domain::Dataset = ds.into_domain().unwrap();
-        assert_eq!(
-            domain.id,
-            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
-        );
-        assert_eq!(domain.original_filename, "data.csv");
-        assert_eq!(domain.byte_size, 100);
-    }
-
-    #[test]
-    fn encode_decode_job_row_minimal() {
-        let row = JobRow {
-            id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
-            dataset_id: "123e4567-e89b-12d3-a456-426614174001".to_string(),
-            task_type: "classification".to_string(),
-            algorithm_id: "logistic".to_string(),
-            feature_columns: serde_json::to_string(&vec!["x"]).unwrap(),
-            label_column: None,
-            rl_columns: None,
-            hyperparameters: serde_json::to_string(&serde_json::json!({})).unwrap(),
-            split_ratio: 0.3,
-            random_seed: 42,
-            export_pkl: 1,
-            export_joblib: 0,
-            status: "queued".to_string(),
-            error_code: None,
-            error_message: None,
-            library_versions: None,
-            name: Some("task1".to_string()),
-            tags: serde_json::to_string(&serde_json::json!([])).unwrap(),
-            attempts: 0,
-            max_attempts: 2,
-            next_attempt_at: None,
-            created_at: "2025-06-15T08:00:00Z".to_string(),
-            updated_at: "2025-06-15T08:00:01Z".to_string(),
-        };
-        let domain: crate::domain::Job = row.into_domain().unwrap();
-        assert_eq!(
-            domain.id,
-            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
-        );
-        assert_eq!(
-            domain.dataset_id,
-            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174001").unwrap()
-        );
-        assert_eq!(domain.feature_columns, vec!["x".to_string()]);
-        assert!(domain.export_pkl);
-        assert!(!domain.export_joblib);
-        assert_eq!(domain.max_attempts, 2);
-    }
-
-    #[test]
-    fn encode_decode_metric_row() {
-        let now = "2025-06-15T10:00:00Z".to_string();
-        let row = MetricRow {
-            job_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
-            metrics: serde_json::to_string(&serde_json::json!({"loss": 0.5})).unwrap(),
-            charts: None,
-            created_at: now,
-        };
-        let domain: crate::domain::JobMetric = row.into_domain().unwrap();
-        assert_eq!(
-            domain.job_id,
-            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
-        );
-        assert_eq!(domain.charts, None);
-    }
-
-    #[test]
-    fn encode_decode_artefact_row() {
-        let now = "2025-06-15T10:00:00Z".to_string();
-        let row = ArtefactRow {
-            id: "123e4567-e89b-12d3-a456-426614174002".to_string(),
-            job_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
-            format: "onnx".to_string(),
-            filename: "model.onnx".to_string(),
-            byte_size: 1024,
-            storage_key: "key1".to_string(),
-            created_at: now,
-        };
-        let domain: crate::domain::Artefact = row.into_domain().unwrap();
-        assert_eq!(domain.format, "onnx");
-        assert_eq!(domain.byte_size, 1024);
-    }
-
-    #[test]
-    fn encode_decode_insight_row() {
-        let now = "2025-06-15T10:00:00Z".to_string();
-        let columns = serde_json::to_string(&serde_json::json!([{ "name": "a" }])).unwrap();
-        let warnings =
-            serde_json::to_string(&serde_json::json!([{ "type": "missing", "count": 3 }])).unwrap();
-        let row = InsightRow {
-            dataset_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
-            row_count: 100,
-            column_count: 5,
-            total_missing: 10,
-            columns,
-            warnings,
-            created_at: now,
-        };
-        let domain: crate::domain::DatasetInsight = row.into_domain().unwrap();
-        assert_eq!(domain.row_count, 100);
-        assert_eq!(domain.total_missing, 10);
-    }
-}
-
 pub(crate) fn optional_timestamp(raw: Option<&str>) -> Option<DateTime<Utc>> {
     raw.map(parse_timestamp)
 }
@@ -356,5 +197,164 @@ impl InsightRow {
             warnings: decode_json(&self.warnings, "insight warnings")?,
             created_at: parse_timestamp(&self.created_at),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::domain::ColumnPreview;
+    use chrono::{DateTime, Utc};
+    use uuid::Uuid;
+
+    #[test]
+    fn timestamp_roundtrip() {
+        let dt = DateTime::parse_from_rfc3339("2025-06-15T12:30:45Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let encoded = timestamp(dt);
+        assert!(encoded.contains("2025-06-15T12:30:45"));
+        let decoded = parse_timestamp(&encoded);
+        assert_eq!(decoded, dt);
+    }
+
+    #[test]
+    fn timestamp_invalid_falls_back_to_now() {
+        let now = timestamp(Utc::now());
+        assert!(now.contains('+') || now.ends_with('Z'));
+    }
+
+    #[test]
+    fn optional_timestamp_none_returns_none() {
+        assert!(optional_timestamp(None).is_none());
+    }
+
+    #[test]
+    fn optional_timestamp_present_parses() {
+        assert!(optional_timestamp(Some("2025-06-15T00:00:00Z")).is_some());
+        assert!(optional_timestamp(Some("not-a-date")).is_some());
+    }
+
+    #[test]
+    fn encode_decode_dataset_row() {
+        let preview = ColumnPreview {
+            name: "age".to_string(),
+            inferred_dtype: "numeric".to_string(),
+            null_count: 0,
+            sample_values: vec![serde_json::json!(25)],
+        };
+        let ds = DatasetRow {
+            id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
+            original_filename: "data.csv".to_string(),
+            sha256: "abc".to_string(),
+            byte_size: 100,
+            storage_key: "key1".to_string(),
+            columns: serde_json::to_string(&vec![preview]).unwrap(),
+            row_count: 10,
+            created_at: "2025-06-15T10:00:00Z".to_string(),
+        };
+        let domain: crate::domain::Dataset = ds.into_domain().unwrap();
+        assert_eq!(
+            domain.id,
+            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
+        );
+        assert_eq!(domain.original_filename, "data.csv");
+        assert_eq!(domain.byte_size, 100);
+    }
+
+    #[test]
+    fn encode_decode_job_row_minimal() {
+        let row = JobRow {
+            id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
+            dataset_id: "123e4567-e89b-12d3-a456-426614174001".to_string(),
+            task_type: "classification".to_string(),
+            algorithm_id: "logistic".to_string(),
+            feature_columns: serde_json::to_string(&vec!["x"]).unwrap(),
+            label_column: None,
+            rl_columns: None,
+            hyperparameters: serde_json::to_string(&serde_json::json!({})).unwrap(),
+            split_ratio: 0.3,
+            random_seed: 42,
+            export_pkl: 1,
+            export_joblib: 0,
+            status: "queued".to_string(),
+            error_code: None,
+            error_message: None,
+            library_versions: None,
+            name: Some("task1".to_string()),
+            tags: serde_json::to_string(&serde_json::json!([])).unwrap(),
+            attempts: 0,
+            max_attempts: 2,
+            next_attempt_at: None,
+            created_at: "2025-06-15T08:00:00Z".to_string(),
+            updated_at: "2025-06-15T08:00:01Z".to_string(),
+        };
+        let domain: crate::domain::Job = row.into_domain().unwrap();
+        assert_eq!(
+            domain.id,
+            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
+        );
+        assert_eq!(
+            domain.dataset_id,
+            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174001").unwrap()
+        );
+        assert_eq!(domain.feature_columns, vec!["x".to_string()]);
+        assert!(domain.export_pkl);
+        assert!(!domain.export_joblib);
+        assert_eq!(domain.max_attempts, 2);
+    }
+
+    #[test]
+    fn encode_decode_metric_row() {
+        let now = "2025-06-15T10:00:00Z".to_string();
+        let row = MetricRow {
+            job_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
+            metrics: serde_json::to_string(&serde_json::json!({"loss": 0.5})).unwrap(),
+            charts: None,
+            created_at: now,
+        };
+        let domain: crate::domain::JobMetric = row.into_domain().unwrap();
+        assert_eq!(
+            domain.job_id,
+            Uuid::parse_str("123e4567-e89b-12d3-a456-426614174000").unwrap()
+        );
+        assert_eq!(domain.charts, None);
+    }
+
+    #[test]
+    fn encode_decode_artefact_row() {
+        let now = "2025-06-15T10:00:00Z".to_string();
+        let row = ArtefactRow {
+            id: "123e4567-e89b-12d3-a456-426614174002".to_string(),
+            job_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
+            format: "onnx".to_string(),
+            filename: "model.onnx".to_string(),
+            byte_size: 1024,
+            storage_key: "key1".to_string(),
+            created_at: now,
+        };
+        let domain: crate::domain::Artefact = row.into_domain().unwrap();
+        assert_eq!(domain.format, "onnx");
+        assert_eq!(domain.byte_size, 1024);
+    }
+
+    #[test]
+    fn encode_decode_insight_row() {
+        let now = "2025-06-15T10:00:00Z".to_string();
+        let columns = serde_json::to_string(&serde_json::json!([{ "name": "a" }])).unwrap();
+        let warnings =
+            serde_json::to_string(&serde_json::json!([{ "type": "missing", "count": 3 }])).unwrap();
+        let row = InsightRow {
+            dataset_id: "123e4567-e89b-12d3-a456-426614174000".to_string(),
+            row_count: 100,
+            column_count: 5,
+            total_missing: 10,
+            columns,
+            warnings,
+            created_at: now,
+        };
+        let domain: crate::domain::DatasetInsight = row.into_domain().unwrap();
+        assert_eq!(domain.row_count, 100);
+        assert_eq!(domain.total_missing, 10);
     }
 }
