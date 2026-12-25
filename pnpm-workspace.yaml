@@ -10,6 +10,14 @@ onlyBuiltDependencies:
 minimumReleaseAge: 0
 
 overrides:
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  domutils@>=1.0.0 <=4.0.2: ^4.1.0
+  glob@>=13.0.5 <=14.0.5: ^14.0.6
+  minimatch@>=11.0.6 <=11.0.9: ^11.0.10
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
   # @tailwindcss/typography pins postcss-selector-parser@6.0.10 exactly;
   # force the security-patched 6.1.x line.
   postcss-selector-parser: 7.2.1
+  semver@>=7.0.0 <7.8.6: ^7.8.6
