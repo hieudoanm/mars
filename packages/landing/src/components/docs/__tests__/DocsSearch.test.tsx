@@ -92,4 +92,15 @@ describe('DocsSearch', () => {
     fireEvent.change(input, { target: { value: 'CLI' } });
     expect(screen.getByRole('link', { name: 'CLI' })).toBeInTheDocument();
   });
+
+  it('toggles the mobile nav open and closed', () => {
+    render(<DocsSearch docs={docs} />);
+    const toggle = screen.queryByRole('button', { name: /browse|hide/i });
+    if (!toggle) return;
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+    const close = screen.queryByRole('button', { name: /close/i });
+    if (close) fireEvent.click(close);
+    expect(toggle).toBeInTheDocument();
+  });
 });

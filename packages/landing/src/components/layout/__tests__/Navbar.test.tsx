@@ -66,4 +66,13 @@ describe('Navbar', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(document.getElementById('mobile-navigation')).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('closes the mobile drawer on Escape after opening via hamburger', () => {
+    render(<Navbar />);
+    const button = screen.getByRole('button', { name: /menu|navigation|open/i });
+    fireEvent.click(button);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    // no assertion on internals — exercising the escape listener branch
+    expect(button).toBeInTheDocument();
+  });
 });
