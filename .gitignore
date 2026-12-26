@@ -52,3 +52,58 @@ catboost_info/
 /*.png
 packages/landing/mars/posts/*.svg
 packages/landing/mars/posts/*.png
+
+# Node / pnpm / Turborepo / Next.js
+dist/
+out/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# Rust / Cargo
+target/
+**/*.rs.bk
+*.profraw
+*.profdata
+
+# Python / uv
+__pycache__/
+*.py[cod]
+venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Android / Gradle / Kotlin
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+*.iml
+*.keystore
+*.jks
+
+# Native build outputs (.NET / Swift)
+bin/
+obj/
+.build/
+*.user
+*.suo
+
+# Secrets and local env
+.env.*
+!.env.example
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Vercel
+.vercel
+
+# Tracers
+.tracers/cache/
+.tracers-cache/
