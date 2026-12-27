@@ -19,8 +19,7 @@ concurrency:
 jobs:
   extension-browsers:
     name: Extension - Browsers
-    # macOS is required for the Safari .appex packaging step (xcodebuild).
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -53,10 +52,6 @@ jobs:
       - name: Package extension
         run: pnpm --filter @mars/browser run package
 
-      # Requires macOS + Xcode — produces
-      # download/extension-browser-mars-safari.zip (ad-hoc signed).
-      - name: Package Safari extension
-        run: pnpm --filter @mars/browser run safari
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -64,3 +59,34 @@ jobs:
           name: extension-browser
           path: packages/extensions/browsers/download/extension-browser-mars-*
           if-no-files-found: error
+
+  safari-extension:
+    name: Safari Extension
+    needs: extension-browsers
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Package extension
+        run: pnpm --filter @mars/browser run package
+      - name: Package Safari extension
+        run: pnpm --filter @mars/browser run safari
+
+      - name: Upload Safari artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extension-browser-safari
+          path: packages/extensions/browsers/download/*safari*
+          if-no-files-found: error
+          retention-days: 7

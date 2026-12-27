@@ -101,6 +101,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name 'extension-browser' --dir dist
+          gh run download "${run_id}" --name 'extension-browser-safari' --dir dist
       - name: List release assets
         run: find dist -type f | sort
       # Tauri bundles and extension packages keep their build-time names
