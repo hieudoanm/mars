@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import path from 'path';
 
@@ -21,6 +22,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      'next/font/google': fileURLToPath(
+        new URL('./src/test-stubs/next-font-google.ts', import.meta.url),
+      ),
       '@': path.resolve(__dirname, './src'),
     },
   },
