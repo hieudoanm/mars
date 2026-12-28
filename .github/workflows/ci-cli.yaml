@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,18 +26,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          components: rustfmt, clippy
+          install: 'rust'
 
       # Distinct cache key: this job and cli-coverage build different
       # artifact sets (target/ vs target/llvm-cov-target/) and would
       # otherwise evict each other's entries on save.
-      - name: Cache Cargo dependencies and build outputs
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          key: cli-quality
 
       # src-tauri is a workspace member, so workspace-wide cargo commands
       # compile the Tauri backend and need its system libraries on Linux.
@@ -70,13 +68,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Cargo dependencies and build outputs
-        uses: Swatinem/rust-cache@v2.9.3
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          key: cli-coverage
+          install: 'rust'
 
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@cargo-llvm-cov
@@ -149,13 +144,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          components: rustfmt, clippy
-
-      - name: Cache Cargo dependencies and build outputs
-        uses: Swatinem/rust-cache@v2.9.3
+          install: 'rust'
 
       - name: Build release binary
         run: cargo build --release -p mars --locked
