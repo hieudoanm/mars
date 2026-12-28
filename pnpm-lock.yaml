@@ -403,7 +403,7 @@ importers:
         specifier: 10.2.0
         version: 10.2.0(bare-buffer@3.7.2)(supports-color@8.1.1)(yauzl@3.4.0)
 
-  packages/extensions/browsers:
+  packages/extensions/browsers/typescript:
     dependencies:
       marked:
         specifier: 18.4.4
@@ -5120,8 +5120,8 @@ packages:
     resolution: {integrity: sha512-kXs9Go0cah0qHVV2v389IXQLdLCeE1xfFtjOAF+iobu0OIoG1pje8At2vMHyaPMiPMnG/LWP50twML21eMcAag==}
     engines: {node: '>= 0.4'}
 
-  node-forge@1.4.4:
-    resolution: {integrity: sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==}
+  node-forge@1.5.0:
+    resolution: {integrity: sha512-tgu4P1sZf7VLoFb6MYApMTG1R2wEItBN7GFtY180fgwO7ePGH7yIzRK97YsRiRJJZZTwEFOHnz+naCvz8DJgMQ==}
     engines: {node: '>= 6.13.0'}
 
   node-releases@2.0.65:
@@ -5461,8 +5461,8 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  pupa@3.3.0:
-    resolution: {integrity: sha512-LjgDO2zPtoXP2wJpDjZrGdojii1uqO0cnwKoIoUzkfS98HDmbeiGmYiXo3lXeFlq2xvne1QFQhwYXSUCLKtEuA==}
+  pupa@3.3.1:
+    resolution: {integrity: sha512-Ipw0WvAx3c9+Tdm263nQLdyT5hfA/XrCK0C7k6l1TrtXp7duQUKtv4hJmAIxUdU5nBs9rqxiowC8Jh/DW17gqA==}
     engines: {node: '>=12.20'}
 
   qified@0.10.1:
@@ -7193,7 +7193,7 @@ snapshots:
       '@types/node-forge': 1.3.14
       commander: 15.0.0
       debug: 4.4.3(supports-color@8.1.1)
-      node-forge: 1.4.4
+      node-forge: 1.5.0
       split: 1.0.1
     transitivePeerDependencies:
       - supports-color
@@ -9540,7 +9540,7 @@ snapshots:
   css-tree@3.2.1:
     dependencies:
       mdn-data: 2.27.1
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   css-value@0.0.1: {}
 
@@ -11976,7 +11976,7 @@ snapshots:
       object.entries: 1.1.9
       semver: 6.3.2
 
-  node-forge@1.4.4: {}
+  node-forge@1.5.0: {}
 
   node-releases@2.0.65: {}
 
@@ -12272,7 +12272,7 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  pupa@3.3.0:
+  pupa@3.3.1:
     dependencies:
       escape-goat: 4.0.0
 
@@ -13294,7 +13294,7 @@ snapshots:
       is-installed-globally: 1.0.1
       is-npm: 6.1.0
       latest-version: 9.0.0
-      pupa: 3.3.0
+      pupa: 3.3.1
       semver: 7.8.6
       xdg-basedir: 5.1.0
 

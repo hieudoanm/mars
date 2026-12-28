@@ -19,14 +19,14 @@ pnpm --filter @mars/browser build    # tsc typecheck + esbuild bundle + dist/
 pnpm --filter @mars/browser package  # also produces download/*.zip + *.xpi
 ```
 
-`dist/v3/` is the Manifest V3 build (Chrome, Edge, Firefox ≥ 109). `dist/v2/` is the Manifest V2 build for older browsers.
+`typescript/dist/v3/` is the Manifest V3 build (Chrome, Edge, Firefox ≥ 109). `typescript/dist/v2/` is the Manifest V2 build for older browsers.
 
 ## Install (development)
 
 - Chrome/Edge: `chrome://extensions` → enable Developer mode → "Load unpacked" →
-  select `packages/extensions/browsers/dist/v3`.
+  select `packages/extensions/browsers/typescript/dist/v3`.
 - Firefox: `about:debugging` → "This Firefox" → "Load Temporary Add-on" → select
-  `packages/extensions/browsers/dist/v3/manifest.json`.
+  `packages/extensions/browsers/typescript/dist/v3/manifest.json`.
 
 ## Test
 

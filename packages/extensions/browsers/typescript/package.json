@@ -4,7 +4,6 @@
   "private": true,
   "description": "Browser extension: render .mars notebooks on GitHub as readable markdown",
   "scripts": {
-    "sync": "make sync",
     "build": "make build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -14,8 +13,7 @@
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
     "clean": "rimraf dist .build",
-    "package": "make package",
-    "safari": "make safari"
+    "package": "make package"
   },
   "dependencies": {
     "marked": "18.4.4"

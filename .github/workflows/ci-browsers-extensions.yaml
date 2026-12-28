@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -52,7 +54,6 @@ jobs:
       - name: Package extension
         run: pnpm --filter @mars/browser run package
 
-
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
@@ -81,7 +82,8 @@ jobs:
       - name: Package extension
         run: pnpm --filter @mars/browser run package
       - name: Package Safari extension
-        run: pnpm --filter @mars/browser run safari
+        working-directory: packages/extensions/browsers
+        run: make safari
 
       - name: Upload Safari artifact
         uses: actions/upload-artifact@v7.0.2
