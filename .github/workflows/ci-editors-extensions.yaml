@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-editors-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-editors-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,15 +26,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          install: 'node rust'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -65,14 +62,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache Cargo dependencies and build outputs
-        uses: Swatinem/rust-cache@v2.9.3
-
       - name: Format
         run: cargo fmt -p mars-zed -- --check
 
@@ -86,12 +75,9 @@ jobs:
         run: cargo test -p mars-zed
 
       - name: Coverage
-        run: cargo llvm-cov -p mars-zed --tests --fail-under-lines 80 --fail-under-functions 80
-
-      # rust-toolchain.toml pins the toolchain, so the dtolnay `targets` input
-      # above installs the target for `stable`, not for the pinned channel.
-      - name: Install WASM target
-        run: rustup target add wasm32-wasip1
+        run:
+          cargo llvm-cov -p mars-zed --tests --fail-under-lines 80
+          --fail-under-functions 80
 
       - name: Build WASM extension
         run: cargo build --release --target wasm32-wasip1 -p mars-zed
@@ -127,7 +113,11 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*', 'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
+          key:
+            ${{ runner.os }}-gradle-${{
+            hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*',
+            'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties')
+            }}
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: Build plugin
