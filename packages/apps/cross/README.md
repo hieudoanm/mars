@@ -1,4 +1,4 @@
-# packages/apps/desktop — Project Mars desktop app
+# packages/apps/cross — Project Mars desktop app
 
 `@mars/tauri` — the Project Mars notebook desktop client: React 19 + TypeScript
 frontend with a Tauri 2 Rust host (`mars-tauri`) that owns filesystem access and
