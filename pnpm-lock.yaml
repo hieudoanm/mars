@@ -406,8 +406,8 @@ importers:
   packages/extensions/browsers/typescript:
     dependencies:
       marked:
-        specifier: 18.4.4
-        version: 18.4.4
+        specifier: 18.4.5
+        version: 18.4.5
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -4833,8 +4833,8 @@ packages:
   markdown-table@3.0.4:
     resolution: {integrity: sha512-wiYz4+JrLyb/DqW2hkFJxP7Vd7JuTDm77fvbM8VfEQdmSMqcImWeeRbHwZjBjIFki/VaMK2BhFi7oUUZeM5bqw==}
 
-  marked@18.4.4:
-    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
+  marked@18.4.5:
+    resolution: {integrity: sha512-iabnNqolmUQPpe52I8bWvcPRrqf7Ytl5pxF1Yq3X0A1/+qiCQG0Oj4Pj63WwLuryY0E/Uc6hr852m0VfmKfjlA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -8661,7 +8661,7 @@ snapshots:
       commander: 12.1.0
       hosted-git-info: 4.1.0
       jsonc-parser: 3.3.1
-      marked: 18.4.4
+      marked: 18.4.5
       mime: 1.6.0
       minimatch: 11.0.28
       parse5: 8.1.1
@@ -11360,7 +11360,7 @@ snapshots:
 
   markdown-table@3.0.4: {}
 
-  marked@18.4.4: {}
+  marked@18.4.5: {}
 
   marky@1.3.0: {}
 
@@ -13326,13 +13326,13 @@ snapshots:
     dependencies:
       d3-array: 3.2.4
       vega-dataflow: 6.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-dataflow@6.1.3:
     dependencies:
       vega-format: 2.1.3
       vega-loader: 5.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-embed@8.0.2(vega-lite@6.5.0(vega@6.4.0))(vega@6.4.0):
     dependencies:
@@ -13353,7 +13353,7 @@ snapshots:
       d3-interpolate: 3.0.1
       vega-dataflow: 6.1.3
       vega-scale: 8.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-event-selector@4.0.0: {}
 
@@ -13366,7 +13366,7 @@ snapshots:
     dependencies:
       d3-force: 3.0.0
       vega-dataflow: 6.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-format@2.1.3:
     dependencies:
@@ -13374,7 +13374,7 @@ snapshots:
       d3-format: 3.1.2
       d3-time-format: 4.1.0
       vega-time: 3.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-functions@6.2.0:
     dependencies:
@@ -13389,7 +13389,7 @@ snapshots:
       vega-selections: 6.1.5
       vega-statistics: 2.0.0
       vega-time: 3.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-geo@5.1.3:
     dependencies:
@@ -13400,13 +13400,13 @@ snapshots:
       vega-dataflow: 6.1.3
       vega-projection: 2.1.3
       vega-statistics: 2.0.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-hierarchy@5.1.3:
     dependencies:
       d3-hierarchy: 3.1.2
       vega-dataflow: 6.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-interpreter@2.3.6:
     dependencies:
@@ -13417,7 +13417,7 @@ snapshots:
       vega-canvas: 2.0.0
       vega-dataflow: 6.1.3
       vega-scenegraph: 5.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-lite@6.5.0(vega@6.4.0):
     dependencies:
@@ -13426,7 +13426,7 @@ snapshots:
       vega: 6.4.0
       vega-event-selector: 4.0.0
       vega-expression: 6.2.2
-      vega-util: 2.1.3
+      vega-util: 2.1.7
       yargs: 18.2.0
 
   vega-loader@5.1.3:
@@ -13434,7 +13434,7 @@ snapshots:
       d3-dsv: 3.0.1
       topojson-client: 3.1.0
       vega-format: 2.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-parser@7.1.3:
     dependencies:
@@ -13442,7 +13442,7 @@ snapshots:
       vega-event-selector: 4.0.0
       vega-functions: 6.2.0
       vega-scale: 8.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-projection@2.1.3:
     dependencies:
@@ -13455,12 +13455,12 @@ snapshots:
       d3-array: 3.2.4
       vega-dataflow: 6.1.3
       vega-statistics: 2.0.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-runtime@7.1.3:
     dependencies:
       vega-dataflow: 6.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-scale@8.1.3:
     dependencies:
@@ -13469,7 +13469,7 @@ snapshots:
       d3-scale: 4.0.2
       d3-scale-chromatic: 3.1.0
       vega-time: 3.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-scenegraph@5.3.0:
     dependencies:
@@ -13478,7 +13478,7 @@ snapshots:
       vega-canvas: 2.0.0
       vega-loader: 5.1.3
       vega-scale: 8.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-schema-url-parser@3.0.2: {}
 
@@ -13486,7 +13486,7 @@ snapshots:
     dependencies:
       d3-array: 3.2.4
       vega-expression: 6.2.2
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-statistics@2.0.0:
     dependencies:
@@ -13501,7 +13501,7 @@ snapshots:
     dependencies:
       d3-array: 3.2.4
       d3-time: 3.1.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-tooltip@2.0.1:
     dependencies:
@@ -13514,7 +13514,7 @@ snapshots:
       vega-dataflow: 6.1.3
       vega-statistics: 2.0.0
       vega-time: 3.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-typings@2.3.0:
     dependencies:
@@ -13531,7 +13531,7 @@ snapshots:
     dependencies:
       vega-dataflow: 6.1.3
       vega-scenegraph: 5.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-view@6.2.0:
     dependencies:
@@ -13542,13 +13542,13 @@ snapshots:
       vega-functions: 6.2.0
       vega-runtime: 7.1.3
       vega-scenegraph: 5.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-voronoi@5.1.3:
     dependencies:
       d3-delaunay: 6.0.4
       vega-dataflow: 6.1.3
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega-wordcloud@5.1.3:
     dependencies:
@@ -13556,7 +13556,7 @@ snapshots:
       vega-dataflow: 6.1.3
       vega-scale: 8.1.3
       vega-statistics: 2.0.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
 
   vega@6.4.0:
     dependencies:
@@ -13582,7 +13582,7 @@ snapshots:
       vega-time: 3.3.0
       vega-transforms: 5.2.2
       vega-typings: 2.3.0
-      vega-util: 2.1.3
+      vega-util: 2.1.7
       vega-view: 6.2.0
       vega-view-transforms: 5.2.2
       vega-voronoi: 5.1.3
