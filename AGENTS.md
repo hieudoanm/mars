@@ -25,7 +25,7 @@ mars/
 │   ├── mars-mcp/            # MCP server (JSON-RPC over stdio)
 │   └── mars-lab/            # Mars Lab core + SQLite repositories
 ├── packages/
-│   ├── apps/desktop/tauri/  # Tauri 2 + React desktop app (Notebook + Lab)
+│   ├── apps/cross/tauri/  # Tauri 2 + React desktop app (Notebook + Lab)
 │   ├── landing/             # Next.js static site + blog + docs
 │   └── extensions/          # VS Code, Zed, JetBrains, browser integrations
 ├── vendor/onnx-protobuf/    # Vendored patch (protobuf 3.7.x compat)
@@ -52,15 +52,14 @@ cargo build -p mars-cli   # `mars` binary
 - All Rust crates keep ≥80% line/function coverage (`make coverage` enforces);
   frontend packages keep the same bar.
 - Git hooks (husky + lint-staged + commitlint): prettier on staged
-  JS/TS/JSON/MD/CSS/HTML/YAML, `rustfmt --edition 2024` on staged `.rs`
-  outside `vendor/`; Conventional Commits required. `.prettierignore`
-  excludes `vendor/`, `pnpm-lock.yaml`, generated dirs — do not remove.
+  JS/TS/JSON/MD/CSS/HTML/YAML, `rustfmt --edition 2024` on staged `.rs` outside
+  `vendor/`; Conventional Commits required. `.prettierignore` excludes
+  `vendor/`, `pnpm-lock.yaml`, generated dirs — do not remove.
 - `.pre-commit-config.yaml` is an optional Python pre-commit suite, not
   installed by default.
 - Docs: `README.md` overview; `docs/README.md` index (chapters
-  `01-foundations`…`06-appendix`); `packages/landing/md/docs/` is the
-  curated subset published on the site; `docs/ROADMAP.md` for outstanding
-  work.
+  `01-foundations`…`06-appendix`); `packages/landing/md/docs/` is the curated
+  subset published on the site; `docs/ROADMAP.md` for outstanding work.
 
 ## Validation
 

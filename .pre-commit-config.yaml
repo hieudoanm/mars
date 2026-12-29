@@ -1,7 +1,7 @@
 default_language_version:
   python: python3
 
-exclude: ^(target/|packages/apps/desktop/tauri/node_modules/|packages/extensions/editors/vscode/node_modules/|packages/apps/desktop/tauri/dist/|packages/extensions/editors/vscode/.*\.vsix$)
+exclude: ^(target/|packages/apps/cross/tauri/node_modules/|packages/extensions/editors/vscode/node_modules/|packages/apps/cross/tauri/dist/|packages/extensions/editors/vscode/.*\.vsix$)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -43,7 +43,7 @@ repos:
         name: desktop TypeScript build
         entry: npm run build
         language: system
-        files: ^packages/apps/desktop/tauri/(src/|index\.html|package(-lock)?\.json|vite\.config\.ts)
+        files: ^packages/apps/cross/tauri/(src/|index\.html|package(-lock)?\.json|vite\.config\.ts)
         pass_filenames: false
         require_serial: true
 
@@ -64,7 +64,8 @@ repos:
           'public/mars-logo.svg','public/mars-file-logo.svg','public/mars-og.svg',
           'public/mars-logo.png','public/mars-file-logo.png','public/mars-og.png'];
           missing=[str(root/p) for p in required if not (root/p).is_file()];
-          assert not missing, 'Missing landing page assets: ' + ', '.join(missing)"
+          assert not missing, 'Missing landing page assets: ' + ',
+          '.join(missing)"
         language: system
         files: ^packages/landing/
         pass_filenames: false

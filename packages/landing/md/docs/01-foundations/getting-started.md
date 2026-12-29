@@ -142,14 +142,14 @@ The desktop app provides the full notebook experience:
 Launch the desktop app:
 
 ```bash
-cd packages/apps/desktop/tauri
+cd packages/apps/cross/tauri
 npm run tauri dev
 ```
 
 Or from the workspace:
 
 ```bash
-pnpm --filter @mars/desktop dev
+pnpm --filter @mars/tauri dev
 ```
 
 ## Explore example projects

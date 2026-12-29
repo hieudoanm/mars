@@ -3,7 +3,7 @@
 # ci/desktop-check.sh — Local equivalent of the `desktop-check` CI job.
 #
 # Installs workspace dependencies and runs typecheck, lint, and tests for
-# @mars/desktop.
+# @mars/tauri.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -25,13 +25,13 @@ fi
 echo "==> pnpm install --frozen-lockfile --ignore-scripts"
 CI=1 "${PKG_MGR[@]}" install --frozen-lockfile --ignore-scripts
 
-echo "==> pnpm --filter @mars/desktop typecheck"
-"${PKG_MGR[@]}" --filter @mars/desktop run typecheck
+echo "==> pnpm --filter @mars/tauri typecheck"
+"${PKG_MGR[@]}" --filter @mars/tauri run typecheck
 
-echo "==> pnpm --filter @mars/desktop lint"
-"${PKG_MGR[@]}" --filter @mars/desktop run lint
+echo "==> pnpm --filter @mars/tauri lint"
+"${PKG_MGR[@]}" --filter @mars/tauri run lint
 
-echo "==> pnpm --filter @mars/desktop test"
-"${PKG_MGR[@]}" --filter @mars/desktop run test
+echo "==> pnpm --filter @mars/tauri test"
+"${PKG_MGR[@]}" --filter @mars/tauri run test
 
 echo "desktop-check: OK"

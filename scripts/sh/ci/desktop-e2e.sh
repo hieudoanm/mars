@@ -34,10 +34,10 @@ fi
 echo "==> pnpm install --frozen-lockfile --ignore-scripts"
 CI=1 pnpm install --frozen-lockfile --ignore-scripts
 
-echo "==> pnpm --filter @mars/desktop exec tauri build --no-bundle"
-pnpm --filter @mars/desktop exec tauri build --no-bundle
+echo "==> pnpm --filter @mars/tauri exec tauri build --no-bundle"
+pnpm --filter @mars/tauri exec tauri build --no-bundle
 
-echo "==> xvfb-run -a pnpm --filter @mars/desktop run test:e2e:tauri"
-xvfb-run -a pnpm --filter @mars/desktop run test:e2e:tauri
+echo "==> xvfb-run -a pnpm --filter @mars/tauri run test:e2e:tauri"
+xvfb-run -a pnpm --filter @mars/tauri run test:e2e:tauri
 
 echo "desktop-e2e: OK"

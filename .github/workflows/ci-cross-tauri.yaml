@@ -6,7 +6,7 @@ permissions:
 on:
   push:
     paths:
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - '.ovm.toml'
       - crates/**
       - Cargo.toml
@@ -20,7 +20,7 @@ on:
       - master
   pull_request:
     paths:
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - '.ovm.toml'
       - crates/**
       - Cargo.toml
@@ -57,27 +57,27 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Typecheck
-        run: pnpm --filter @mars/desktop run typecheck
+        run: pnpm --filter @mars/tauri run typecheck
 
       - name: Lint
-        run: pnpm --filter @mars/desktop run lint
+        run: pnpm --filter @mars/tauri run lint
 
       - name: Test
-        run: pnpm --filter @mars/desktop run test:coverage
+        run: pnpm --filter @mars/tauri run test:coverage
 
       - name: Upload desktop coverage report
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-coverage-desktop
-          path: packages/apps/desktop/tauri/coverage/
+          path: packages/apps/cross/tauri/coverage/
           if-no-files-found: warn
 
       - name: Upload desktop coverage to Codecov
         if: always()
         uses: codecov/codecov-action@v7.2.0
         with:
-          files: packages/apps/desktop/tauri/coverage/lcov.info
+          files: packages/apps/cross/tauri/coverage/lcov.info
           flags: desktop
           fail_ci_if_error: false
   desktop-tauri-e2e:
@@ -107,14 +107,14 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build Tauri app (no bundles)
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri build --no-bundle
 
       - name: Install tauri-driver
         run: cargo install tauri-driver --locked
 
       - name: Run tauri-driver e2e suite
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: xvfb-run -a pnpm run test:e2e:tauri
 
       - name: Upload e2e artifacts
@@ -122,7 +122,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-e2e-desktop
-          path: packages/apps/desktop/tauri/e2e/artifacts
+          path: packages/apps/cross/tauri/e2e/artifacts
           if-no-files-found: ignore
   desktop-tauri-build:
     name: Desktop Tauri - Build (${{ matrix.os }})
@@ -163,7 +163,7 @@ jobs:
 
       - name: Build macOS bundles
         if: runner.os == 'macOS'
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri build --bundles dmg
 
       # Both Mac legs produce identically named bundles; rename per-arch
@@ -184,7 +184,7 @@ jobs:
 
       - name: Build Linux bundles
         if: runner.os == 'Linux'
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri build --bundles deb,rpm,appimage
 
       - name: Rename Linux bundles for release
@@ -204,7 +204,7 @@ jobs:
 
       - name: Build Windows bundles
         if: runner.os == 'Windows'
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri build --bundles msi,nsis
 
       - name: Rename Windows bundles for release

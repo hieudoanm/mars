@@ -343,7 +343,7 @@ integration, and rich UI features, consider using the **Project Mars desktop
 application**:
 
 ```bash
-cd packages/apps/desktop/tauri
+cd packages/apps/cross/tauri
 npm install
 npm run tauri dev
 ```

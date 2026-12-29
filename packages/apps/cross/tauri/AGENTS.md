@@ -1,6 +1,6 @@
 # Project Mars desktop application
 
-Scope: `packages/apps/desktop/tauri/**`. Follow the repository-level `AGENTS.md` first; these instructions describe the Tauri desktop client specifically.
+Scope: `packages/apps/cross/tauri/**`. Follow the repository-level `AGENTS.md` first; these instructions describe the Tauri desktop client specifically.
 
 ## Architecture and ownership
 
@@ -46,10 +46,10 @@ Scope: `packages/apps/desktop/tauri/**`. Follow the repository-level `AGENTS.md`
 Run the smallest relevant checks from the repository root:
 
 ```bash
-pnpm --filter @mars/desktop check
-pnpm --filter @mars/desktop lint
-pnpm --filter @mars/desktop test
-pnpm --filter @mars/desktop build
+pnpm --filter @mars/tauri check
+pnpm --filter @mars/tauri lint
+pnpm --filter @mars/tauri test
+pnpm --filter @mars/tauri build
 cargo fmt --all --check
 cargo clippy -p mars-tauri --all-targets -- -D warnings
 cargo test -p mars-tauri
@@ -57,6 +57,6 @@ cargo test -p mars-tauri
 
 `mars-tauri` line/function coverage must stay at or above 80% (`make coverage-tauri`); keep the same bar for frontend test coverage.
 
-Run `pnpm --filter @mars/desktop test:e2e` for changed end-user notebook flows when the local browser/runtime prerequisites are available.
+Run `pnpm --filter @mars/tauri test:e2e` for changed end-user notebook flows when the local browser/runtime prerequisites are available.
 
-`pnpm --filter @mars/desktop test:e2e:tauri` runs the true end-to-end suite (`e2e/*.e2e.ts` via `wdio.conf.ts`) against the real Tauri binary through `tauri-driver`. It requires a built `target/release/mars-tauri` (or `MARS_TAURI_APP`), `tauri-driver` on PATH (`cargo install tauri-driver`), and a display (use `xvfb-run` on headless Linux). WebDriver automation of the webview is only supported on Linux and Windows — not macOS. Do not commit `dist/`, `coverage/`, `e2e/artifacts/`, or other generated build artifacts.
+`pnpm --filter @mars/tauri test:e2e:tauri` runs the true end-to-end suite (`e2e/*.e2e.ts` via `wdio.conf.ts`) against the real Tauri binary through `tauri-driver`. It requires a built `target/release/mars-tauri` (or `MARS_TAURI_APP`), `tauri-driver` on PATH (`cargo install tauri-driver`), and a display (use `xvfb-run` on headless Linux). WebDriver automation of the webview is only supported on Linux and Windows — not macOS. Do not commit `dist/`, `coverage/`, `e2e/artifacts/`, or other generated build artifacts.

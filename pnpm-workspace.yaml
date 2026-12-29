@@ -1,7 +1,7 @@
 packages:
   - packages/extensions/browsers/typescript
   - packages/extensions/editors/vscode
-  - packages/apps/desktop/tauri
+  - packages/apps/cross/tauri
   - packages/landing
 
 onlyBuiltDependencies:

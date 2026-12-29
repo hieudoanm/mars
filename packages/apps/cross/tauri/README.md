@@ -37,13 +37,13 @@ pnpm install
 Launch the native application:
 
 ```bash
-pnpm --filter @mars/desktop tauri dev
+pnpm --filter @mars/tauri tauri dev
 ```
 
 For browser-only UI work, run Vite instead:
 
 ```bash
-pnpm --filter @mars/desktop dev
+pnpm --filter @mars/tauri dev
 ```
 
 The browser mode cannot perform native Tauri file or kernel operations unless those APIs are mocked. Native development is the correct path for testing open/save and execution end to end.
@@ -53,16 +53,16 @@ The browser mode cannot perform native Tauri file or kernel operations unless th
 Run targeted frontend checks:
 
 ```bash
-pnpm --filter @mars/desktop check
-pnpm --filter @mars/desktop lint
-pnpm --filter @mars/desktop test
-pnpm --filter @mars/desktop build
+pnpm --filter @mars/tauri check
+pnpm --filter @mars/tauri lint
+pnpm --filter @mars/tauri test
+pnpm --filter @mars/tauri build
 ```
 
 Run the browser smoke suite when UI flows change:
 
 ```bash
-pnpm --filter @mars/desktop test:e2e
+pnpm --filter @mars/tauri test:e2e
 ```
 
 Validate the host from the repository root:
@@ -76,13 +76,13 @@ cargo test -p mars-tauri
 Create a platform bundle with:
 
 ```bash
-pnpm --filter @mars/desktop tauri build
+pnpm --filter @mars/tauri tauri build
 ```
 
 ## Project layout
 
 ```text
-packages/apps/desktop/tauri/
+packages/apps/cross/tauri/
 ├── src/              React UI, hooks, typed frontend services, and unit tests
 ├── src-tauri/        Tauri host and typed commands backed by Project Mars crates
 ├── public/           Packaged web assets and metadata

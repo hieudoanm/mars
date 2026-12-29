@@ -35,18 +35,21 @@ Rebuilds and installs every Project Mars component.
 ./scripts/sh/install.sh
 ```
 
-Equivalent to `./scripts/sh/install.sh --all`. Each run builds fresh artifacts — it does not reuse an existing VSIX or desktop bundle.
+Equivalent to `./scripts/sh/install.sh --all`. Each run builds fresh artifacts —
+it does not reuse an existing VSIX or desktop bundle.
 
 What it does:
 
-1. Checks for required dependencies (Rust/Cargo, Node.js/pnpm, JDK for JetBrains)
+1. Checks for required dependencies (Rust/Cargo, Node.js/pnpm, JDK for
+   JetBrains)
 2. Installs the workspace JavaScript dependencies
 3. Builds the CLI from source with `cargo build --release --locked`
 4. Installs `mars` to `~/.local/bin/mars` (and `~/.cargo/bin/mars` when present)
 5. Rebuilds and installs the VS Code extension via `code`
 6. Builds and stages the Zed extension (`wasm32-wasip1`)
 7. Builds and installs the JetBrains plugin into JetBrains IDE config dirs
-8. Builds and installs the Tauri desktop app to `/Applications` or `~/Applications`
+8. Builds and installs the Tauri desktop app to `/Applications` or
+   `~/Applications`
 
 ### Installing a single target
 
@@ -65,7 +68,9 @@ What it does:
 
 ### Installing prebuilt release assets
 
-`--release` skips all source builds and downloads the matching assets from the latest GitHub release (`releases/latest/download/<asset>`), using the `<component>-mars-<target>` naming scheme:
+`--release` skips all source builds and downloads the matching assets from the
+latest GitHub release (`releases/latest/download/<asset>`), using the
+`<component>-mars-<target>` naming scheme:
 
 ```bash
 ./scripts/sh/install.sh --release              # everything, prebuilt
@@ -74,13 +79,15 @@ What it does:
 ```
 
 - Platform is auto-detected (`cli-mars-x86_64-unknown-linux-gnu`,
-  `cli-mars-aarch64-apple-darwin`, `cli-mars-x86_64-apple-darwin`, `cli-mars-x86_64-pc-windows-msvc.exe`).
+  `cli-mars-aarch64-apple-darwin`, `cli-mars-x86_64-apple-darwin`,
+  `cli-mars-x86_64-pc-windows-msvc.exe`).
 - Desktop: macOS installs the `.dmg`'s `.app` to `/Applications` (or
-  `~/Applications`); Linux installs the `.AppImage` as `~/.local/bin/mars-desktop`.
+  `~/Applications`); Linux installs the `.AppImage` as
+  `~/.local/bin/mars-desktop`.
 - Only `curl` is required up front; `code` for `--vscode`, `unzip` for
   `--jetbrains`. No Rust/Node/JDK toolchain needed.
-- The JetBrains zip name embeds a version, so its URL is resolved via the
-  GitHub API — an API outage makes that target fail while others still work.
+- The JetBrains zip name embeds a version, so its URL is resolved via the GitHub
+  API — an API outage makes that target fail while others still work.
 
 Optional Cargo features go through `MARS_CARGO_FEATURES`:
 
@@ -98,7 +105,8 @@ MARS_CARGO_FEATURES=experimental-evcxr ./scripts/sh/install.sh
 - Tauri desktop prerequisites — needed for `--desktop`; see
   [`docs/05-development/development.md`](../docs/05-development/development.md)
 
-On macOS, `--desktop` produces `Project Mars.app` (installed) plus a DMG under `target/release/bundle/` (left in place for distribution).
+On macOS, `--desktop` produces `Project Mars.app` (installed) plus a DMG under
+`target/release/bundle/` (left in place for distribution).
 
 ### Notes
 
@@ -123,7 +131,8 @@ Fast installer for local development.
 - Accepts the same target flags as `install.sh` (`--cli`, `--vscode`,
   `--desktop`, `--zed`, `--jetbrains`, `--all`).
 - CLI builds happen from the working tree with stale-build detection
-  (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, or any `crates/**/*.rs` newer than the binary triggers a rebuild).
+  (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, or any `crates/**/*.rs`
+  newer than the binary triggers a rebuild).
 - Honors `MARS_CARGO_FEATURES` for the CLI build.
 - `INSTALL_DIR` overrides the install prefix (default `~/.local/bin`).
 - Mirrors the binary to `~/.cargo/bin/mars` when that directory exists.
@@ -131,13 +140,14 @@ Fast installer for local development.
 
 ## screenshot.sh
 
-Captures the desktop UI screenshots used in the README into [`assets/demo/png/`](../assets/demo/png/):
+Captures the desktop UI screenshots used in the README into
+[`assets/demo/png/`](../assets/demo/png/):
 
 ```bash
 ./scripts/sh/screenshot.sh
 ```
 
-- Starts the Vite dev server for `packages/apps/desktop/tauri`, then runs
+- Starts the Vite dev server for `packages/apps/cross/tauri`, then runs
   [`scripts/js/screenshot.mjs`](js/screenshot.mjs).
 - The capture is driven by Playwright (a desktop dev dependency) and writes:
   - `desktop-welcome.png` (welcome screen and notebook welcome)
@@ -149,18 +159,21 @@ Captures the desktop UI screenshots used in the README into [`assets/demo/png/`]
 - Screenshots are captured at a **1280x640 ratio**.
 - The dev server starts on demand and stops when the script exits.
 - `MARS_SHOT_PORT` overrides the default port 4173.
-- Requires Node.js only — the script runs `npm install` in `packages/apps/desktop/tauri`
-  if Playwright is missing. No Tauri build or Rust toolchain needed.
+- Requires Node.js only — the script runs `npm install` in
+  `packages/apps/cross/tauri` if Playwright is missing. No Tauri build or Rust
+  toolchain needed.
 
 ## ci/
 
-Local equivalents of the jobs in [`.github/workflows/ci.yaml`](../.github/workflows/ci.yaml) — one script per job:
+Local equivalents of the jobs in
+[`.github/workflows/ci.yaml`](../.github/workflows/ci.yaml) — one script per
+job:
 
 | Script                       | CI job                | What it runs                                                                                                    |
 | ---------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `ci/cli-check.sh`            | `cli-check`           | `cargo fmt --check`, `clippy --workspace -D warnings`, `cargo test --workspace` (installs webkit deps on Linux) |
 | `ci/cli-build.sh`            | `cli-build`           | `cargo build --release -p mars --locked`, renames binary to the target triple                                   |
-| `ci/desktop-check.sh`        | `desktop-check`       | `pnpm install` + typecheck/lint/test for `@mars/desktop`                                                        |
+| `ci/desktop-check.sh`        | `desktop-check`       | `pnpm install` + typecheck/lint/test for `@mars/tauri`                                                          |
 | `ci/desktop-e2e.sh`          | `desktop-e2e`         | Tauri `--no-bundle` build + tauri-driver suite under Xvfb (Linux only; needs `webkit2gtk-driver`)               |
 | `ci/desktop-build.sh`        | `desktop-build`       | Host-OS Tauri bundles (dmg / deb,rpm,appimage / msi,nsis)                                                       |
 | `ci/landing-build.sh`        | `landing-build`       | `@mars/landing` typecheck/lint/test/build → `out/`                                                              |
@@ -181,4 +194,5 @@ Local equivalents of the jobs in [`.github/workflows/ci.yaml`](../.github/workfl
 ## demo-sessions/
 
 - `demo-sessions/mars.json` is the terminal-session script consumed by
-  `assets/demo/svg-to-gif.sh` to produce the README demo assets under `assets/demo/`.
+  `assets/demo/svg-to-gif.sh` to produce the README demo assets under
+  `assets/demo/`.
