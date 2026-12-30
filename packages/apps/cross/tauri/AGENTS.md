@@ -53,6 +53,7 @@ pnpm --filter @mars/tauri build
 cargo fmt --all --check
 cargo clippy -p mars-tauri --all-targets -- -D warnings
 cargo test -p mars-tauri
+pnpm e2e:screenshots  # capture production screenshots into screenshots/ (run `pnpm build` first)
 ```
 
 `mars-tauri` line/function coverage must stay at or above 80% (`make coverage-tauri`); keep the same bar for frontend test coverage.
