@@ -114,28 +114,7 @@ Demo assets live in [`assets/demo/`](assets/demo/) and are regenerated with
 
 ---
 
-## Features & architecture
-
-The repository is a Cargo workspace (`crates/`) plus a pnpm/Turborepo Node
-workspace (`packages/`). Domain logic lives in Rust; the desktop frontend stays
-thin.
-
-| Crate                                                          | Responsibility                                         |
-| -------------------------------------------------------------- | ------------------------------------------------------ |
-| `mars-core`                                                    | Shared domain types, IDs, errors                       |
-| `mars-document`                                                | `.mars` notebook model, validation, atomic persistence |
-| `mars-runtime` + `mars-runtime-{python,r,julia,cpp,sql,evcxr}` | Per-language execution backends                        |
-| `mars-kernel`                                                  | Session lifecycle, language dispatch, cancellation     |
-| `mars-protocol`                                                | Typed frontend↔kernel messages                         |
-| `mars-renderer`                                                | HTML / Markdown / slides / PDF / `.ipynb` export       |
-| `mars-jupyter`                                                 | `.ipynb` import/export                                 |
-| `mars-lsp`                                                     | rust-analyzer LSP client for the editor                |
-| `mars-cli`                                                     | The `mars` binary (notebook, lab, kernel, mcp, tools)  |
-| `mars-mcp`                                                     | MCP server (JSON-RPC over stdio)                       |
-| `mars-lab`                                                     | Mars Lab core + SQLite repositories                    |
-| `mars-tauri` (`packages/apps/cross/tauri/src-tauri`)           | Tauri host for the desktop app                         |
-
-Notable capabilities:
+## Features
 
 - **Native `.mars` format** — versioned JSON with stable cell IDs, metadata
   (comments, attachments, previews, SQL tables), migrations, and atomic saves.
@@ -416,22 +395,7 @@ between releases.
 
 ## Contributing
 
-Mars is a personal project, but it is built to be picked up. Good first
-contributions:
-
-- **Bug reports and docs fixes** —
-  [Issues](https://github.com/hieudoanm/mars/issues)
-- **Runtime/language integrations** — new `RuntimeBackend` implementations
-- **Mars Lab** — algorithms, metrics, ONNX export improvements
-- **Architecture discussions** —
-  [Discussions](https://github.com/hieudoanm/mars/discussions) if enabled,
-  otherwise Issues
-
-Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first — it covers the
-toolchain, workspace conventions, and the Rust coverage gate (80% lines and
-functions).
-
----
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support Mars
 
