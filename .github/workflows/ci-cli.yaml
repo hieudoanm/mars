@@ -128,15 +128,6 @@ jobs:
             lcov.info
             coverage/html/
           if-no-files-found: warn
-
-      - name: Upload Rust coverage to Codecov
-        if: always()
-        uses: codecov/codecov-action@v7.2.0
-        with:
-          files: lcov.info
-          flags: rust
-          fail_ci_if_error: false
-
   cli-build:
     name: CLI - Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

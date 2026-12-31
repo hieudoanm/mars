@@ -72,14 +72,6 @@ jobs:
           name: test-coverage-desktop
           path: packages/apps/cross/tauri/coverage/
           if-no-files-found: warn
-
-      - name: Upload desktop coverage to Codecov
-        if: always()
-        uses: codecov/codecov-action@v7.2.0
-        with:
-          files: packages/apps/cross/tauri/coverage/lcov.info
-          flags: desktop
-          fail_ci_if_error: false
   desktop-tauri-e2e:
     name: Desktop Tauri - E2E (tauri-driver)
     runs-on: ubuntu-latest
