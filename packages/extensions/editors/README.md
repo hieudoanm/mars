@@ -13,8 +13,8 @@ native `.mars` notebook support that delegates execution to the `mars` CLI.
 
 ```bash
 # VS Code
-pnpm --filter mars-vscode build
-pnpm --filter mars-vscode package        # vsix
+pnpm --filter @mars/mars-vscode build
+pnpm --filter @mars/mars-vscode package        # vsix
 
 # Zed
 make -C packages/extensions/editors/zed package

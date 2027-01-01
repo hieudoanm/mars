@@ -95,11 +95,11 @@ Cell editing uses VS Code's standard notebook commands and shortcuts (`Shift+Ent
 ## Development and packaging
 
 ```bash
-pnpm --filter mars-vscode check
-pnpm --filter mars-vscode lint
-pnpm --filter mars-vscode test
-pnpm --filter mars-vscode build
-pnpm --filter mars-vscode package
+pnpm --filter @mars/mars-vscode check
+pnpm --filter @mars/mars-vscode lint
+pnpm --filter @mars/mars-vscode test
+pnpm --filter @mars/mars-vscode build
+pnpm --filter @mars/mars-vscode package
 ```
 
 Compilation writes the extension to `out/`; packaging writes `vsix/mars-vscode.vsix`. These are generated artifacts and are not committed. See [AGENTS.md](AGENTS.md) for notebook conversion and extension-host rules.

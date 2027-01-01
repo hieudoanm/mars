@@ -26,8 +26,8 @@
     "landing:dev": "turbo run dev --filter @mars/landing",
     "desktop:build": "turbo run build --filter=@mars/tauri",
     "desktop:e2e": "turbo run test:e2e --filter=@mars/tauri",
-    "vscode:compile": "turbo run check --filter=mars-vscode",
-    "vscode:package": "turbo run package --filter=mars-vscode",
+    "vscode:compile": "turbo run check --filter=@mars/mars-vscode",
+    "vscode:package": "turbo run package --filter=@mars/mars-vscode",
     "prepare": "husky || true"
   },
   "lint-staged": {

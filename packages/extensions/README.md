@@ -57,7 +57,7 @@ Or from source:
 ```bash
 cd packages/extensions/editors/vscode
 pnpm install
-pnpm --filter mars-vscode package
+pnpm --filter @mars/mars-vscode package
 code --install-extension vsix/mars-vscode.vsix
 ```
 
@@ -291,11 +291,11 @@ Legend:
 ```bash
 cd packages/extensions/editors/vscode
 pnpm install
-pnpm --filter mars-vscode check
-pnpm --filter mars-vscode lint
-pnpm --filter mars-vscode test
-pnpm --filter mars-vscode build
-pnpm --filter mars-vscode package
+pnpm --filter @mars/mars-vscode check
+pnpm --filter @mars/mars-vscode lint
+pnpm --filter @mars/mars-vscode test
+pnpm --filter @mars/mars-vscode build
+pnpm --filter @mars/mars-vscode package
 ```
 
 ### Zed Extension

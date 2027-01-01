@@ -43,7 +43,7 @@ Run a specific package task with a Turbo filter:
 ```bash
 pnpm turbo run build --filter=@mars/landing
 pnpm turbo run check --filter=@mars/tauri
-pnpm turbo run check --filter=mars-vscode
+pnpm turbo run check --filter=@mars/mars-vscode
 ```
 
 The Rust workspace is validated independently:

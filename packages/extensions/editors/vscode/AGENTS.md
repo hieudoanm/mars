@@ -35,12 +35,12 @@ Scope: `packages/extensions/editors/vscode/**`. Follow the repository-level `AGE
 Run scoped checks from the repository root:
 
 ```bash
-pnpm --filter mars-vscode check
-pnpm --filter mars-vscode lint
-pnpm --filter mars-vscode test
-pnpm --filter mars-vscode build
+pnpm --filter @mars/mars-vscode check
+pnpm --filter @mars/mars-vscode lint
+pnpm --filter @mars/mars-vscode test
+pnpm --filter @mars/mars-vscode build
 ```
 
 Keep test coverage at or above 80% for new and changed code.
 
-Run `pnpm --filter mars-vscode package` when modifying manifest contributions, packaging assets, or release behaviour. Do not commit generated `out/`, `vsix/`, coverage, or packaged `.vsix` files.
+Run `pnpm --filter @mars/mars-vscode package` when modifying manifest contributions, packaging assets, or release behaviour. Do not commit generated `out/`, `vsix/`, coverage, or packaged `.vsix` files.

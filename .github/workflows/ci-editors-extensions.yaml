@@ -57,19 +57,19 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Type check
-        run: pnpm --filter mars-vscode run typecheck
+        run: pnpm --filter @mars/mars-vscode run typecheck
 
       - name: Lint
-        run: pnpm --filter mars-vscode run lint
+        run: pnpm --filter @mars/mars-vscode run lint
 
       - name: Test
-        run: pnpm --filter mars-vscode run test:coverage
+        run: pnpm --filter @mars/mars-vscode run test:coverage
 
       - name: Build
-        run: pnpm --filter mars-vscode run build
+        run: pnpm --filter @mars/mars-vscode run build
 
       - name: Package VSIX
-        run: pnpm --filter mars-vscode run package
+        run: pnpm --filter @mars/mars-vscode run package
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v7.0.2
